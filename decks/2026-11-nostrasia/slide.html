@@ -417,6 +417,7 @@
   /* ---- 締め ---- */
   .slide.statement.thanks h1.title { font-size: 88px; }
   .thanks-tags { margin: 36px 0 0; font-family: var(--font-mono); font-size: 32px; font-weight: 700; color: var(--accent-dark); word-spacing: 0.5em; }
+  .thanks-url { margin: 12px 0 0; font-family: var(--font-mono); font-size: 26px; color: var(--ink-soft); }
   .thanks-by { margin: 14px 0 0; font-size: 28px; font-weight: 700; }
   .thanks-by span { margin-left: 0.5em; font-family: var(--font-mono); color: var(--muted); font-weight: 400; }
 
@@ -452,11 +453,13 @@
     gap: 0 8px;
     padding: 12px 24px 12px 20px;
     border-radius: 14px;
-    background: var(--card-bg);
+    background: #efedf6;   /* 白地との境目が投影でも見えるよう、薄い紫がかったグレー */
   }
+  /* 症状の段は箱が広いので本文を大きくする */
+  .fx > .fx-row:first-child > .fx-label:first-child + .fx-body { font-size: 28px; line-height: 1.45; }
   /* 原因の段が無い枚は、1 段目を 2 段ぶんに広げる */
   .fx-row.span { grid-row: span 2; row-gap: 14px; }
-  .fx-label { padding-top: 6px; font-size: 20px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.2; color: var(--muted); white-space: nowrap; }
+  .fx-label { padding-top: 6px; font-size: 22px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.2; color: var(--ink-soft); white-space: nowrap; }
   .fx-body { min-width: 0; font-size: 24px; line-height: 1.5; }
   .fx-body p { margin: 0; }
   .fx-body .num { font-family: var(--font-mono); font-size: 1.25em; font-weight: 800; line-height: 1; color: var(--accent-dark); }
@@ -482,7 +485,7 @@
     line-height: 1;
     color: rgba(124,58,237,0.25);
   }
-  .aside { position: absolute; top: 86px; right: 80px; margin: 0; font-size: 20px; color: var(--muted); }
+  .aside { position: absolute; top: 80px; right: 80px; margin: 0; font-size: 24px; color: var(--ink-soft); }
 
   /* 時間軸の図（遡ると歯抜け）。寸法は px。左が古い */
   .gapfig { position: relative; width: 960px; height: 166px; }
@@ -499,6 +502,7 @@
     font-weight: 700;
     white-space: nowrap;
   }
+  .gf-got.two { flex-direction: column; font-size: 17px; line-height: 1.15; }   /* 箱に 2 行で入れる */
   .gf-got { background: rgba(15,118,110,0.14); border: 2px solid rgba(15,118,110,0.6); color: var(--teal); }
   .gf-miss {
     border: 2px dashed #b45309;
@@ -524,10 +528,10 @@
   .steps.six .arrow-r { margin: 0 4px 0 2px; }
 
   /* 言い回しの before → after */
-  .ba-before { color: var(--muted); font-size: 22px; line-height: 1.45; }
-  .ba-before s { text-decoration-thickness: 2px; text-decoration-color: rgba(107,114,128,0.8); }
-  .ba-after { margin-top: 6px !important; font-size: 28px; font-weight: 900; line-height: 1.35; }
-  .ba-arrow { margin-right: 0.4em; color: var(--accent); }
+  .ba { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 4px 14px; }
+  .ba-tag { padding: 1px 8px; border-radius: 6px; background: #fff; font-size: 18px; font-weight: 700; line-height: 1.4; color: var(--ink-soft); }
+  .ba-before { color: var(--ink-soft); font-size: 24px; line-height: 1.45; }
+  .ba-after { font-size: 28px; font-weight: 900; line-height: 1.35; color: var(--ink); }
   /* 短い項目を 1 段に流して並べる */
   .fx-body.inline p:not(.memo) { display: inline; margin-right: 1.2em; white-space: nowrap; }
 
@@ -750,7 +754,7 @@
       <p class="figure"><b>1,584</b> コミット</p>
       <p class="figure">issue <b>469</b> 件</p>
     </div>
-    <p class="figures-note">あるクライアントでの数字。最多は 1 日 196 コミット</p>
+    <p class="figures-note">1 つのクライアントでの数字。最多は 1 日 196 コミット</p>
     <p class="intro-line">うまくいった話ではなく、転んだ話をします</p>
   </section>
 
@@ -764,7 +768,7 @@
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/relay</div>
     <p class="kicker"><span>//</span> RELAY</p>
     <div class="fx-head">
-      <h2 class="section-title">最初に damus と nos.lol につなぎに行く</h2>
+      <h2 class="section-title">最初に relay.damus.io と nos.lol につなぎに行く</h2>
     </div>
     <div class="fx">
       <div class="fx-row">
@@ -772,14 +776,14 @@
         <div class="fx-body">
           <p>既定リレーが <span class="mono">relay.damus.io</span> と <span class="mono">nos.lol</span> の直書き</p>
           <p>フォローが 0 人だと、authors なしで全リレーの kind 1 を流す</p>
-          <p>日本語の投稿が埋もれる</p>
+          <p>世界中の投稿に、日本語の投稿が埋もれる</p>
         </div>
       </div>
       <div class="fx-row">
         <span class="fx-label">原因</span>
         <div class="fx-body">
-          <p>よく見るリレーをそのまま書く</p>
-          <p>「空だと寂しい」と、頼んでいないフォールバックを足す</p>
+          <p>既定リレーを指定しなかった</p>
+          <p>頼んでいないフォールバック（グローバル表示）を足していた</p>
         </div>
       </div>
       <div class="fx-row ask">
@@ -840,8 +844,8 @@
           <!-- 時間軸: 5 時間前 = 230px、今 = 960px（1 時間 = 146px） -->
           <div class="gapfig">
             <p class="gf-lane" style="top: 0;">リレー A<small>投稿が多い</small></p>
-            <div class="gf-got" style="top: 0; left: 814px; width: 146px;">直近 1 時間</div>
-            <div class="gf-miss" style="top: 0; left: 230px; width: 584px;">1〜5 時間前は取られない</div>
+            <div class="gf-got two" style="top: 0; left: 814px; width: 146px;"><span>limit 件 =</span><span>直近 1 時間</span></div>
+            <div class="gf-miss" style="top: 0; left: 230px; width: 584px;">1〜5 時間前は取得されない</div>
             <p class="gf-lane" style="top: 60px;">リレー B<small>投稿が少ない</small></p>
             <div class="gf-got" style="top: 60px; left: 230px; width: 730px;">5 時間分</div>
             <span class="gf-axis" style="left: 230px; width: 730px;"></span>
@@ -889,7 +893,7 @@
       <div class="fx-row">
         <span class="fx-label">原因</span>
         <div class="fx-body">
-          <p>見た pubkey を全部 authors に入れる。約 <b class="num">1,000</b> 件を超えると REQ ごと拒否。<br>開発機（677 件）では再現しない</p>
+          <p>見た pubkey を全部 authors に入れる。約 <b class="num">1,000</b> 件を超えると、<br>リレーによっては REQ ごと拒否。開発機（677 件）では再現しない</p>
         </div>
       </div>
       <div class="fx-row ask">
@@ -945,17 +949,16 @@
       <div class="fx-row">
         <span class="fx-label">症状</span>
         <div class="fx-body list">
-          <p>返信の e タグが 1 本だけで root が落ちる（NIP-10）</p>
-          <p>kind 6 にリレー URL がない（NIP-18 の MUST）</p>
-          <p>kind 1 以外のリポストも kind 6（正しくは kind 16 + k タグ）</p>
-          <p>メンションに p タグがなく、bot が反応しない</p>
+          <p>返信の e タグが常に reply 1 本。root が付かない（NIP-10）</p>
+          <p>kind 6 の e タグにリレー URL がない（NIP-18 の MUST）</p>
+          <p>kind 1 以外のリポストも kind 6（NIP-18 では kind 16 + k タグ）</p>
         </div>
       </div>
       <div class="fx-row">
         <span class="fx-label">原因</span>
         <div class="fx-body">
-          <p>受け取る側のクライアントが寛容なので、壊れて見えない</p>
-          <p>ほかのクライアントからの指摘で発覚</p>
+          <p>NIP の本文を読ませずに実装させた</p>
+          <p>受け取る側が寛容で、壊れて見えない</p>
         </div>
       </div>
       <div class="fx-row ask">
@@ -980,7 +983,7 @@
       <div class="fx-row">
         <span class="fx-label">症状</span>
         <div class="fx-body">
-          <p>自分の kind 3 を受信する前にフォローすると、p タグ 1 本だけの kind 3 で上書きする</p>
+          <p>自分の kind 3 を受信する前にフォローすると、<br>p タグ 1 本だけの kind 3 で上書きする</p>
           <p>ミュート・ブックマーク・絵文字リストでも同じ</p>
         </div>
       </div>
@@ -1007,7 +1010,7 @@
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nip</div>
     <p class="kicker"><span>//</span> NIP <span class="option-tag">OPTION</span></p>
     <div class="fx-head">
-      <h2 class="section-title">仕様の「待つ」を読み飛ばす</h2>
+      <h2 class="section-title">処理中（202）の URL でそのまま投稿する</h2>
     </div>
     <div class="fx">
       <div class="fx-row">
@@ -1021,7 +1024,7 @@
       <div class="fx-row">
         <span class="fx-label">原因</span>
         <div class="fx-body">
-          <p>本筋だけ実装して、脇道（Delayed Processing、OK false）を落とす</p>
+          <p>成功時だけ実装して、202 と OK false を扱っていない</p>
         </div>
       </div>
       <div class="fx-row ask">
@@ -1052,8 +1055,8 @@
       <div class="fx-row">
         <span class="fx-label">原因</span>
         <div class="fx-body">
-          <p>正常系しか書かない</p>
-          <p>ライブラリが検証していると思い込む</p>
+          <p>kind 5 だけ、署名検証の前に処理していた</p>
+          <p>ライブラリが検証済みだと思っていた</p>
         </div>
       </div>
       <div class="fx-row ask">
@@ -1072,10 +1075,6 @@
     <p class="aside">このスライドも紫です</p>
     <div class="fx-head">
       <h2 class="section-title">UI がとにかくダサい</h2>
-      <div class="stats">
-        <p class="stat"><small>区切り線</small><b>49</b>か所</p>
-        <p class="stat"><small>枠線</small><b>8</b>か所</p>
-      </div>
     </div>
     <div class="fx">
       <div class="fx-row">
@@ -1083,14 +1082,13 @@
         <div class="fx-body">
           <p>放っておくと紫のアクセントとグラデーション</p>
           <p>禁止しても、色を指定していない部品から既定の紫が漏れる</p>
-          <p>1px の線で区切りたがる</p>
+          <p>1px の線で区切りたがる（区切り線 <b class="num">49</b> か所、枠線 <b class="num">8</b> か所）</p>
         </div>
       </div>
       <div class="fx-row">
         <span class="fx-label">原因</span>
         <div class="fx-body">
-          <p>UI ライブラリの既定色</p>
-          <p>「Nostr = 紫」</p>
+          <p>UI ライブラリの既定色が紫</p>
         </div>
       </div>
       <div class="fx-row ask">
@@ -1123,9 +1121,9 @@
           <div class="steps six">
             <div class="step"><span class="no">①</span><p>「トークンに<br>まとめて」と<br>頼む</p></div>
             <span class="arrow-r" aria-hidden="true"></span>
-            <div class="step"><span class="no">②</span><p>値を名前に<br>置き換えた<br>だけ</p></div>
+            <div class="step"><span class="no">②</span><p>AI: 値を<br>名前に置き<br>換えただけ</p></div>
             <span class="arrow-r" aria-hidden="true"></span>
-            <div class="step miss"><span class="no">③</span><p>revert</p></div>
+            <div class="step miss"><span class="no">③</span><p>見た目が<br>変わらず<br>revert</p></div>
             <span class="arrow-r" aria-hidden="true"></span>
             <div class="step"><span class="no">④</span><p>今の値を<br>数えさせる</p></div>
             <span class="arrow-r" aria-hidden="true"></span>
@@ -1188,8 +1186,10 @@
       <div class="fx-row span">
         <span class="fx-label">症状</span>
         <div class="fx-body">
-          <p class="ba-before"><s>文字だけでなく、アイコンやボタン・余白を含めた画面全体の大きさを変えられます。「標準」がこれまでのサイズです。</s></p>
-          <p class="ba-after"><span class="ba-arrow" aria-hidden="true">→</span>文字・アイコン・余白を含む画面全体の大きさ。</p>
+          <div class="ba">
+            <span class="ba-tag">前</span><p class="ba-before">文字だけでなく、アイコンやボタン・余白を含めた画面全体の大きさを変えられます。「標準」がこれまでのサイズです。</p>
+            <span class="ba-tag">後</span><p class="ba-after">文字・アイコン・余白を含む画面全体の大きさ。</p>
+          </div>
         </div>
         <span class="fx-label">そのほか</span>
         <div class="fx-body list inline">
@@ -1203,7 +1203,7 @@
         <span class="fx-label">指示</span>
         <div class="fx-body">
           <p>画面の文言は、その画面で実際に起きることだけを書く。</p>
-          <p>何がどう変わったかを書く</p>
+          <p>コミットの題は「改善」ではなく、何がどう変わったかを書く</p>
         </div>
       </div>
     </div>
@@ -1228,7 +1228,7 @@
       <div class="fx-row">
         <span class="fx-label">原因</span>
         <div class="fx-body">
-          <p>見た目を実際に見ていない</p>
+          <p>画面を開いて見ていない</p>
           <p>テスト結果を grep で判定していた</p>
         </div>
       </div>
@@ -1249,7 +1249,7 @@
     <h2 class="section-title">書いていないのに毎回言っていた</h2>
     <ol class="agenda">
       <li><span class="no">01</span><span class="head">「直して」と言うと反対側に振り切る<span class="sub">→ 直す点と残す点を一緒に言う</span></span></li>
-      <li><span class="no">02</span><span class="head">頼んでいない親切と、決まっていないことの穴埋め<span class="sub">→ 足す前に理由を聞く</span></span></li>
+      <li><span class="no">02</span><span class="head">頼んでいない機能を足す。未定の項目を埋める<span class="sub">→ 足す前に理由を聞く</span></span></li>
       <li><span class="no">03</span><span class="head">リレーは誰かのサーバー<span class="sub">→ 試すなら手元に立てる</span></span></li>
     </ol>
   </section>
@@ -1260,9 +1260,9 @@
     <p class="kicker"><span>//</span> OUTRO</p>
     <h2 class="section-title">まとめ</h2>
     <ol class="agenda">
-      <li><span class="no">01</span><span class="head">AI は「いちばんよく見た答え」を書く。<br>リレーも色も言い回しも</span></li>
-      <li><span class="no">02</span><span class="head">NIP は本文を読ませる。決めるのは自分</span></li>
-      <li><span class="no">03</span><span class="head">「確認しました」は、<br>スクリーンショットと終了コードで受け取る</span></li>
+      <li><span class="no">01</span><span class="head">放っておくと、いちばんよく見る答えになる。<br>既定リレーも、紫も、文言も</span></li>
+      <li><span class="no">02</span><span class="head">NIP は本文を読ませて、MUST を引用させる</span></li>
+      <li><span class="no">03</span><span class="head">「確認しました」は信じない。<br>スクリーンショットと終了コードを見る</span></li>
     </ol>
   </section>
 
@@ -1322,6 +1322,7 @@
     <p class="kicker"><span>//</span> OUTRO</p>
     <h1 class="title center"><span class="grad">ありがとうございました</span><span class="cursor" aria-hidden="true"></span></h1>
     <p class="thanks-tags after">#nostrasia2026 #nostrism</p>
+    <p class="thanks-url after">nostrism.shino3.net</p>
     <p class="thanks-by after">Shino3<span>@shino3.net</span></p>
   </section>
 
