@@ -201,15 +201,6 @@
     padding-left: 0;
   }
   .slide .body p.note::before { content: none; }
-  /* 一行だけ強く言いたいとき */
-  .slide .body p.punch {
-    margin-top: 22px;
-    padding: 14px 22px;
-    border-left: 3px solid var(--cyan);
-    background: linear-gradient(90deg, var(--accent-soft), transparent 80%);
-    font-weight: 700;
-  }
-  .slide .body p.punch::before { content: none; }
   /* 注記（左に紫の線）。スライドの下端に寄せる */
   .memo {
     margin: auto 0 0;
@@ -221,18 +212,7 @@
     line-height: 1.5;
     color: var(--ink-soft);
   }
-  /* 注意書き（左にアンバーの線） */
-  .notes {
-    margin: auto 0 0;
-    padding: 10px 20px;
-    border-left: 4px solid var(--amber);
-    border-radius: 0 10px 10px 0;
-    background: rgba(217,119,6,0.08);
-    font-size: 22px;
-    line-height: 1.5;
-    color: var(--ink-soft);
-  }
-  .memo b, .notes b { color: var(--ink); }
+  .memo b { color: var(--ink); }
 
   /* SVG はアイコンや線・箱の図に使う。ただし SVG の <text> は Android Chrome の
      文字自動拡大で巨大化することがあり、text-size-adjust でも止まらない。
@@ -252,25 +232,6 @@
     line-height: 1.15;
     margin: 0;
     white-space: nowrap;
-  }
-  /* 章の英語名を薄い輪郭文字で敷く */
-  .slide.statement > .bg-word {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 0;
-    font-family: var(--font-mono);
-    font-weight: 800;
-    font-size: 176px;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(11,20,38,0.06);
-    pointer-events: none;
-    user-select: none;
   }
   /* 点滅するブロックカーソル（文字ではなく箱で描く。フォントに左右されない） */
   .cursor {
@@ -412,174 +373,6 @@
     border-left: 13px solid var(--muted);
   }
 
-  /* ---- 頭字語（Nostr とは） ---- */
-  .acronym { margin: 0 0 30px; font-family: var(--font-mono); font-size: 36px; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.01em; }
-  .acronym b { color: var(--accent); font-weight: 800; }
-
-  /* ---- 構成図: HTML の箱と CSS の線で描く（寸法は 1280x720 前提の px） ---- */
-  .arch { position: relative; width: 1120px; height: 400px; }
-  .node {
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 10px 14px;
-    border: 2px solid #cbd5e1;
-    border-radius: 14px;
-    background: #fff;
-    font-size: 26px;
-    font-weight: 800;
-    line-height: 1.3;
-    box-shadow: var(--shadow);
-  }
-  .node small { display: block; margin-top: 4px; font-size: 19px; font-weight: 400; color: var(--ink-soft); }
-  .node.me { border: 3px solid var(--accent); background: var(--accent-soft); font-size: 32px; }
-  .node.me small { color: var(--accent-dark); font-weight: 700; font-size: 22px; }
-  .node.relay { position: static; height: 62px; border-color: rgba(15,118,110,0.55); color: var(--teal); font-size: 24px; }
-  .relays { position: absolute; display: flex; flex-direction: column; gap: 14px; }
-  .relays-cap { text-align: center; font-size: 20px; color: var(--ink); }
-  /* 同じ役割の箱をまとめる薄い枠。矢印は枠に当てる */
-  .relays.group { padding: 16px; border: 2px solid rgba(15,118,110,0.28); border-radius: 18px; background: rgba(15,118,110,0.04); }
-  .line { position: absolute; background: var(--muted); }
-  .line.v { width: 3px; margin-left: -1.5px; }
-  .line.h { height: 3px; margin-top: -1.5px; }
-  /* 矢印の先端。left/top は先端の座標 */
-  .ahead { position: absolute; width: 0; height: 0; }
-  .ahead.down { margin-left: -9px; margin-top: -13px; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 13px solid var(--muted); }
-  .ahead.up { margin-left: -9px; border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 13px solid var(--muted); }
-  .ahead.right { margin-top: -9px; margin-left: -13px; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 13px solid var(--muted); }
-  .ahead.left { margin-top: -9px; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-right: 13px solid var(--muted); }
-  .edge-label { position: absolute; font-size: 21px; font-weight: 700; line-height: 1.35; color: var(--ink-soft); text-align: center; }
-  .arch-note { position: absolute; right: 0; bottom: 0; margin: 0; font-size: 20px; color: var(--ink); }
-
-  /* ---- コード / JSON（等幅で大きく） ---- */
-  .code {
-    margin: 0;
-    padding: 22px 28px;
-    border-radius: 14px;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    font-family: var(--font-mono);
-    font-size: 26px;
-    line-height: 1.5;
-    color: var(--ink);
-    white-space: pre;
-    overflow: hidden;
-  }
-  .code.lg { font-size: 30px; }
-  .code .k { color: var(--accent-dark); }     /* キー・キーワード */
-  .code .s { color: var(--teal); }            /* 文字列 */
-  .code .n { color: #b45309; }                /* 数値・真偽値 */
-  .code .p { color: var(--muted); }           /* 記号 */
-  .code .cut { padding: 0 4px; border-radius: 4px; background: rgba(124,58,237,0.14); color: var(--accent-dark); font-weight: 700; }
-  .two-col.json { grid-template-columns: 1.35fr 1fr; gap: 48px; }
-  .side p { margin: 0 0 20px; font-size: 28px; line-height: 1.6; font-weight: 700; }
-  .side p.sub { font-size: 21px; font-weight: 400; color: var(--ink-soft); }
-  .side .cut { padding: 0 4px; border-radius: 4px; background: rgba(124,58,237,0.14); color: var(--accent-dark); font-family: var(--font-mono); font-weight: 700; }
-
-  /* ---- 署名の検証（左 → 右） ---- */
-  .verify {
-    display: grid;
-    grid-template-columns: 230px 40px 1.5fr 40px 1fr 40px 1.1fr;
-    align-items: stretch;
-  }
-  .verify .step { min-height: 178px; display: flex; flex-direction: column; justify-content: center; }
-  .verify .step p { font-size: 23px; }
-  .verify .step code { display: block; margin-bottom: 8px; font-family: var(--font-mono); font-size: 19px; font-weight: 700; line-height: 1.45; color: var(--accent-dark); }
-  .verdict { display: grid; grid-template-columns: max-content 1fr; gap: 14px 20px; align-items: baseline; margin: 56px 0 0; font-size: 24px; line-height: 1.5; }
-  .verdict dt { padding: 2px 14px; border-radius: 8px; font-size: 20px; font-weight: 700; }
-  .verdict dd { margin: 0; }
-  .verdict .yes { color: var(--teal); background: rgba(15,118,110,0.10); }
-  .verdict .no { color: #b45309; background: rgba(217,119,6,0.12); }
-
-  /* ---- リレーとのやりとり（向き + メッセージ） ---- */
-  .wire { display: grid; grid-template-columns: 250px 1fr; gap: 18px 20px; align-items: center; margin-top: 6px; }
-  .wire .dir { font-size: 22px; font-weight: 700; white-space: nowrap; }
-  .wire .dir.out { color: var(--accent-dark); }
-  .wire .dir.in { color: var(--teal); }
-  .wire code {
-    display: block;
-    padding: 14px 22px;
-    border-radius: 12px;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    font-family: var(--font-mono);
-    font-size: 28px;
-    white-space: pre;
-  }
-  .wire code .ph { color: var(--muted); }
-
-  /* ---- 表 ---- */
-  .tbl { width: 100%; border-collapse: collapse; font-size: 24px; line-height: 1.45; }
-  .tbl th, .tbl td { padding: 12px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--card-border); }
-  .tbl thead th { font-family: var(--font-mono); font-size: 17px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); border-bottom: 2px solid #cbd5e1; padding-top: 4px; padding-bottom: 8px; }
-  .tbl tbody th { font-weight: 700; white-space: nowrap; }
-  .tbl .mono { font-family: var(--font-mono); }
-  .tbl .kind { font-family: var(--font-mono); font-weight: 700; color: var(--accent-dark); }
-  .tbl a, .tbl .url { color: var(--accent-dark); font-family: var(--font-mono); font-weight: 700; text-decoration: none; }
-  .tbl.roomy { font-size: 26px; }
-  .tbl.roomy th, .tbl.roomy td { padding-top: 20px; padding-bottom: 20px; }
-  .lead-line { margin: 0 0 18px; font-size: 26px; font-weight: 700; }
-  .lead-line b { color: var(--accent-dark); font-family: var(--font-mono); }
-  /* ActivityPub / AT Protocol / Nostr の比較。Nostr の列だけ地を敷く */
-  .tbl.cmp { font-size: 23px; line-height: 1.4; table-layout: fixed; }
-  .tbl.cmp th, .tbl.cmp td { padding: 11px 18px; }
-  .tbl.cmp thead th:first-child { width: 190px; }
-  .tbl.cmp thead th { font-family: var(--font-sans); font-size: 21px; letter-spacing: 0; color: var(--ink); }
-  .tbl.cmp tbody th { width: 190px; white-space: normal; font-size: 21px; color: var(--ink-soft); }
-  .tbl.cmp .hl { background: var(--accent-soft); }
-  .tbl.cmp tbody td.hl { font-weight: 700; }
-  .tbl.cmp thead th { vertical-align: bottom; padding-top: 0; padding-bottom: 8px; }
-  .tbl.cmp thead small { display: block; font-size: 20px; color: var(--muted); }
-  .tbl.cmp td small { display: block; margin-top: 2px; font-size: 20px; line-height: 1.4; color: var(--ink-soft); font-weight: 400; }
-  .tbl.cmp thead .hl { color: var(--accent-dark); }
-
-  /* ---- タイムライン（日付 / 線上の点 / 出来事） ---- */
-  .timeline {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    margin: 0;
-    flex: 1;
-    align-content: center;
-    font-size: 24px;
-    line-height: 1.4;
-  }
-  .timeline dt, .timeline dd { margin: 0; padding: 10px 0; }
-  .timeline dt {
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
-    text-align: right;
-    padding-right: 34px;
-  }
-  .timeline dd {
-    position: relative;
-    padding-left: 40px;
-    border-left: 2px solid rgba(11,20,38,0.12);
-    font-weight: 700;
-  }
-  .timeline dd::before {
-    content: "";
-    position: absolute;
-    left: -8px;
-    top: calc(10px + 0.7em - 7px);
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 2px solid var(--cyan);
-  }
-  .timeline dt.hot { color: var(--cyan); }
-  .timeline dd.hot { color: var(--accent-dark); }
-  .timeline dd.hot::before {
-    background: var(--accent);
-    border-color: #c4b5fd;
-    box-shadow: 0 0 0 5px rgba(124,58,237,0.18);
-  }
-
   /* ---- QR ---- */
   .qr-box {
     width: 320px;
@@ -627,64 +420,116 @@
   .thanks-by { margin: 14px 0 0; font-size: 28px; font-weight: 700; }
   .thanks-by span { margin-left: 0.5em; font-family: var(--font-mono); color: var(--muted); font-weight: 400; }
 
-  /* ---- 方式ごとの小さな構成図を横に並べる（中央集権型との違い・分散の 3 方式） ----
-     .fig の中は .arch と同じく絶対配置（寸法は px）。箱は .node、線は .line / .ahead を使う */
-  .panels { display: grid; gap: 20px; flex: 1; min-height: 0; }
-  .panels.two { grid-template-columns: 1fr 1fr; gap: 40px; }
-  .panels.three { grid-template-columns: repeat(3, 1fr); }
-  .panel {
-    display: flex;
-    flex-direction: column;
-    padding: 14px 20px 16px;
-    border: 1px solid var(--card-border);
+  /* ---- 数字を 3 つ横に並べる（導入） ---- */
+  .figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: auto; }
+  .figure {
+    margin: 0;
+    padding: 30px 28px 26px;
     border-radius: 16px;
-    background: rgba(248,250,252,0.9);
+    background: var(--card-bg);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
   }
-  .panels.three .panel { padding: 14px 16px 16px; }
-  .panel.hl { border: 2px solid var(--accent); background: var(--accent-soft); }
-  .panel-head { margin: 0 0 12px; font-size: 26px; font-weight: 900; line-height: 1.3; white-space: nowrap; }
-  .panel-head small { font-size: 18px; font-weight: 700; color: var(--muted); }
-  .panel.hl .panel-head { color: var(--accent-dark); }
-  .panel-cap { margin: auto 0 0; padding-top: 12px; border-top: 1px dashed #cbd5e1; font-size: 20px; line-height: 1.5; color: var(--ink-soft); }
-  .panel.hl .panel-cap { border-top-color: rgba(124,58,237,0.35); color: var(--ink); font-weight: 700; }
-  .panels.three .fig .node { padding-top: 2px; padding-bottom: 2px; }
-  .panels.three .panel-cap { font-size: 22px; line-height: 1.45; color: var(--ink); }
-  .fig { position: relative; flex: none; margin: 0 auto; }
-  .fig .node { padding: 4px 10px; border-radius: 10px; font-size: 20px; font-weight: 700; line-height: 1.25; box-shadow: none; }
-  .fig .node small { margin-top: 2px; font-size: 16px; }
-  .fig .node.relay { position: absolute; height: auto; padding: 4px 6px; font-size: 19px; white-space: nowrap; background: #fff; }
-  .fig .node.user { border-color: var(--accent); color: var(--accent-dark); }
-  .fig .node.user small { color: var(--accent-dark); font-weight: 700; }
-  /* 同じ種類の箱が複数あることを、後ろに重ねた枠で示す */
-  .fig .node.many { box-shadow: 6px -6px 0 -2px #fff, 6px -6px 0 0 #cbd5e1; }
-  /* 事業者のサーバー（中に機能の箱を並べる） */
-  .fig .node.host { justify-content: center; gap: 28px; padding: 14px 18px; border-color: #94a3b8; font-size: 22px; font-weight: 800; }
-  .host-items { display: flex; gap: 12px; width: 100%; }
-  .host-items span { flex: 1; padding: 12px 4px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: var(--card-bg); font-size: 19px; font-weight: 700; }
-  .fig .edge-label { font-size: 18px; }
-  /* 図の下に置く一言（キャプションと同じ大きさ） */
-  .panel-note { margin: 10px 0 0; font-size: 22px; font-weight: 700; line-height: 1.45; text-align: center; color: var(--teal); }
+  .figure b { margin: 0 0.12em; font-family: var(--font-mono); font-size: 84px; font-weight: 800; color: var(--accent-dark); letter-spacing: -0.02em; }
+  .figures-note { margin: 16px 0 0; font-size: 20px; color: var(--muted); }
+  .intro-line { margin: auto 0 0; font-size: 34px; font-weight: 900; line-height: 1.4; }
 
-  /* ---- 署名する単位（方式 / 署名の範囲 / 何に / 誰の鍵か） ---- */
-  .tbl.sigunit { font-size: 22px; line-height: 1.45; }
-  .tbl.sigunit th, .tbl.sigunit td { padding: 7px 16px; vertical-align: middle; }
-  .tbl.sigunit thead th { vertical-align: bottom; padding-top: 0; padding-bottom: 8px; font-family: var(--font-sans); font-size: 20px; letter-spacing: 0.02em; }
-  .tbl.sigunit tbody th { width: 180px; font-size: 23px; line-height: 1.3; }
-  .tbl.sigunit tbody th small { display: block; margin-top: 2px; font-size: 20px; font-weight: 700; color: var(--muted); }
-  .tbl.sigunit td small { display: block; font-size: 20px; color: var(--ink-soft); }
-  .tbl.sigunit .unit-col { width: 150px; }
-  .tbl.sigunit .key-col { width: 300px; }
-  .tbl.sigunit tr.hl th, .tbl.sigunit tr.hl td { background: var(--accent-soft); }
-  .tbl.sigunit tr.hl th { color: var(--accent-dark); }
-  .tbl.sigunit tr.hl td { font-weight: 700; }
-  /* 署名の範囲の図。紫の枠 = 1 つの署名がかかる範囲、灰色 = 中身 */
-  .unit { display: flex; align-items: center; justify-content: flex-start; gap: 8px; height: 50px; }
-  .u-sig { display: flex; flex-direction: column; justify-content: center; gap: 4px; height: 50px; padding: 6px; border: 3px solid var(--accent); border-radius: 9px; background: #fff; }
-  .u-sig.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-  .u-rec { display: block; height: 8px; border-radius: 3px; background: #cbd5e1; }
-  .u-sig.grid .u-rec { height: auto; border-radius: 4px; }
-  .unit-label { display: block; margin-top: 6px; font-size: 20px; font-weight: 700; line-height: 1.3; white-space: nowrap; color: var(--accent-dark); }
-  .memo.lg { font-size: 25px; font-weight: 700; color: var(--ink); padding: 14px 24px; }
+  /* ---- 失敗 1 つ = 1 枚（症状 / 原因 / 指示）----
+     3 段の高さは固定。どの枚でも同じ位置に同じ段が来る */
+  .fx-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; height: 58px; margin-bottom: 14px; }
+  .slide.fail h2.section-title { margin: 0; font-size: 40px; line-height: 1.25; white-space: nowrap; }
+  .stats { display: flex; gap: 32px; }
+  .stat { margin: 0; font-size: 26px; font-weight: 700; line-height: 1; white-space: nowrap; }
+  .stat small { margin-right: 0.4em; font-size: 22px; color: var(--ink-soft); }
+  .stat b { margin-right: 0.12em; font-family: var(--font-mono); font-size: 58px; font-weight: 800; color: var(--accent-dark); letter-spacing: -0.02em; }
+  .fx { flex: 1; min-height: 0; display: grid; grid-template-rows: 1fr 96px 132px; gap: 10px; }
+  .fx-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    align-content: start;
+    gap: 0 8px;
+    padding: 12px 24px 12px 20px;
+    border-radius: 14px;
+    background: var(--card-bg);
+  }
+  /* 原因の段が無い枚は、1 段目を 2 段ぶんに広げる */
+  .fx-row.span { grid-row: span 2; row-gap: 14px; }
+  .fx-label { padding-top: 6px; font-size: 20px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.2; color: var(--muted); white-space: nowrap; }
+  .fx-body { min-width: 0; font-size: 24px; line-height: 1.5; }
+  .fx-body p { margin: 0; }
+  .fx-body .num { font-family: var(--font-mono); font-size: 1.25em; font-weight: 800; line-height: 1; color: var(--accent-dark); }
+  .fx-body .memo { margin-top: 12px; padding-left: 20px; }
+  .fx-body .memo::before { content: none; }
+  /* AI への指示。引用の箱 */
+  .fx-row.ask {
+    position: relative;
+    padding: 10px 22px 12px 12px;
+    background: var(--accent-soft);
+    border: 2px solid rgba(124,58,237,0.45);
+    border-left: 8px solid var(--accent);
+  }
+  .fx-row.ask .fx-label { color: var(--accent-dark); }
+  .fx-row.ask .fx-body { font-weight: 700; line-height: 1.42; color: var(--ink); }
+  .fx-row.ask .fx-body::before {
+    content: "“";
+    position: absolute;
+    right: 22px;
+    top: -6px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 96px;
+    line-height: 1;
+    color: rgba(124,58,237,0.25);
+  }
+  .aside { position: absolute; top: 86px; right: 80px; margin: 0; font-size: 20px; color: var(--muted); }
+
+  /* 時間軸の図（遡ると歯抜け）。寸法は px。左が古い */
+  .gapfig { position: relative; width: 960px; height: 166px; }
+  .gf-lane { position: absolute; left: 0; margin: 0; width: 210px; font-size: 22px; font-weight: 800; line-height: 1.3; }
+  .gf-lane small { display: block; font-size: 20px; font-weight: 400; line-height: 1.3; color: var(--ink-soft); }
+  .gf-got, .gf-miss {
+    position: absolute;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .gf-got { background: rgba(15,118,110,0.14); border: 2px solid rgba(15,118,110,0.6); color: var(--teal); }
+  .gf-miss {
+    border: 2px dashed #b45309;
+    color: #b45309;
+    background: repeating-linear-gradient(135deg, rgba(217,119,6,0.14) 0 8px, transparent 8px 16px);
+  }
+  .gf-axis { position: absolute; top: 124px; height: 2px; background: var(--muted); }
+  .gf-tick { position: absolute; top: 118px; width: 2px; height: 14px; margin-left: -1px; background: var(--muted); }
+  .gf-until { position: absolute; top: -6px; height: 130px; margin-left: -1px; border-left: 2px dashed var(--accent); }
+  .gf-t { position: absolute; top: 136px; margin: 0; font-size: 20px; line-height: 1.4; color: var(--ink-soft); white-space: nowrap; transform: translateX(-50%); }
+  .gf-t.start { transform: none; }
+  .gf-t.end { transform: translateX(-100%); }
+
+  /* 6 段の手順（経緯） */
+  /* ラベルの列まで広げて、ラベル（経緯）はその上の行に置く */
+  .fx-body.wide { grid-column: 1 / -1; }
+  .steps.six { grid-template-columns: minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr); margin-top: 0; }
+  .steps.six .step { min-height: 0; padding: 12px 10px 14px 12px; box-shadow: none; }
+  .steps.six .step .no { font-size: 26px; margin-bottom: 8px; }
+  .steps.six .step p { font-size: 22px; line-height: 1.4; }
+  .steps.six .step.miss { border-top-color: #b45309; }
+  .steps.six .step.miss .no { color: #b45309; }
+  .steps.six .arrow-r { margin: 0 4px 0 2px; }
+
+  /* 言い回しの before → after */
+  .ba-before { color: var(--muted); font-size: 22px; line-height: 1.45; }
+  .ba-before s { text-decoration-thickness: 2px; text-decoration-color: rgba(107,114,128,0.8); }
+  .ba-after { margin-top: 6px !important; font-size: 28px; font-weight: 900; line-height: 1.35; }
+  .ba-arrow { margin-right: 0.4em; color: var(--accent); }
+  /* 短い項目を 1 段に流して並べる */
+  .fx-body.inline p:not(.memo) { display: inline; margin-right: 1.2em; white-space: nowrap; }
 
   /* =========================================================
      ツールバー（印刷時は消える）
@@ -886,7 +731,7 @@
   <!-- ========== 2. 自己紹介 ========== -->
   <section class="slide" data-slide="2">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/intro</div>
-    <p class="kicker"><span>//</span> 01 INTRO</p>
+    <p class="kicker"><span>//</span> INTRO</p>
     <h2 class="section-title">自己紹介</h2>
     <div class="body lg list">
       <p><span class="grad" style="font-weight: 900;">Shino3</span>（しのさん） <span class="mono accent">@shino3.net</span></p>
@@ -895,417 +740,536 @@
     </div>
   </section>
 
-  <!-- ========== 3. 今日の話 ========== -->
+  <!-- ========== 3. 何をしてきたか ========== -->
   <section class="slide" data-slide="3">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/intro</div>
-    <p class="kicker"><span>//</span> 01 INTRO</p>
-    <h2 class="section-title">アジェンダ</h2>
+    <p class="kicker"><span>//</span> INTRO</p>
+    <h2 class="section-title">AI で Nostr アプリを作りまくった</h2>
+    <div class="figures">
+      <p class="figure"><b>5</b> か月</p>
+      <p class="figure"><b>1,584</b> コミット</p>
+      <p class="figure">issue <b>469</b> 件</p>
+    </div>
+    <p class="figures-note">あるクライアントでの数字。最多は 1 日 196 コミット</p>
+    <p class="intro-line">うまくいった話ではなく、転んだ話をします</p>
+  </section>
+
+  <!--
+    4〜17 枚目は「失敗 1 つ = 1 枚」。.fx の中に 症状 / 原因 / 指示 の 3 段を同じ高さで置く。
+    原因が無い枚（14・16）は、1 段目を 2 段ぶんに広げて（.fx-row.span）経緯などを入れる。
+    大きな数字は見出しの右（.stat）に置く
+  -->
+  <!-- ========== 4. 既定リレー ========== -->
+  <section class="slide fail" data-slide="4">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/relay</div>
+    <p class="kicker"><span>//</span> RELAY</p>
+    <div class="fx-head">
+      <h2 class="section-title">最初に damus と nos.lol につなぎに行く</h2>
+    </div>
+    <div class="fx">
+      <div class="fx-row">
+        <span class="fx-label">症状</span>
+        <div class="fx-body">
+          <p>既定リレーが <span class="mono">relay.damus.io</span> と <span class="mono">nos.lol</span> の直書き</p>
+          <p>フォローが 0 人だと、authors なしで全リレーの kind 1 を流す</p>
+          <p>日本語の投稿が埋もれる</p>
+        </div>
+      </div>
+      <div class="fx-row">
+        <span class="fx-label">原因</span>
+        <div class="fx-body">
+          <p>よく見るリレーをそのまま書く</p>
+          <p>「空だと寂しい」と、頼んでいないフォールバックを足す</p>
+        </div>
+      </div>
+      <div class="fx-row ask">
+        <span class="fx-label">指示</span>
+        <div class="fx-body">
+          <p>既定リレーは利用者の言語で分ける。</p>
+          <p>フォローが空なら REQ を出さない。</p>
+          <p>フォールバックを足す前に聞く</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. 消したリレー ========== -->
+  <section class="slide fail" data-slide="5">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/relay</div>
+    <p class="kicker"><span>//</span> RELAY</p>
+    <div class="fx-head">
+      <h2 class="section-title">消したリレーにつなぎ続ける</h2>
+      <p class="stat"><small>3 か月で</small><b>3</b>回</p>
+    </div>
+    <div class="fx">
+      <div class="fx-row">
+        <span class="fx-label">症状</span>
+        <div class="fx-body">
+          <p>設定から消しても接続している</p>
+          <p>接続一覧には出ない</p>
+        </div>
+      </div>
+      <div class="fx-row">
+        <span class="fx-label">原因</span>
+        <div class="fx-body">
+          <p>プロフィール取得用のリレーがコードに直書き</p>
+          <p>一時接続を開いたまま閉じない</p>
+        </div>
+      </div>
+      <div class="fx-row ask">
+        <span class="fx-label">指示</span>
+        <div class="fx-body">
+          <p>直書きのリレーを全部列挙する。</p>
+          <p>REQ を閉じたら接続も閉じる</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 6. 遡ると歯抜け（時間軸の図。左が古い） ========== -->
+  <section class="slide fail" data-slide="6">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/relay</div>
+    <p class="kicker"><span>//</span> RELAY <span class="option-tag">OPTION</span></p>
+    <div class="fx-head">
+      <h2 class="section-title">遡ると歯抜けになる</h2>
+    </div>
+    <div class="fx">
+      <div class="fx-row">
+        <span class="fx-label">症状</span>
+        <div class="fx-body">
+          <!-- 時間軸: 5 時間前 = 230px、今 = 960px（1 時間 = 146px） -->
+          <div class="gapfig">
+            <p class="gf-lane" style="top: 0;">リレー A<small>投稿が多い</small></p>
+            <div class="gf-got" style="top: 0; left: 814px; width: 146px;">直近 1 時間</div>
+            <div class="gf-miss" style="top: 0; left: 230px; width: 584px;">1〜5 時間前は取られない</div>
+            <p class="gf-lane" style="top: 60px;">リレー B<small>投稿が少ない</small></p>
+            <div class="gf-got" style="top: 60px; left: 230px; width: 730px;">5 時間分</div>
+            <span class="gf-axis" style="left: 230px; width: 730px;"></span>
+            <span class="gf-tick" style="left: 230px;"></span>
+            <span class="gf-tick" style="left: 814px;"></span>
+            <span class="gf-tick" style="left: 960px;"></span>
+            <span class="gf-until" style="left: 230px;"></span>
+            <p class="gf-t start" style="left: 230px;">5 時間前 = 次の until</p>
+            <p class="gf-t" style="left: 814px;">1 時間前</p>
+            <p class="gf-t end" style="left: 960px;">今</p>
+          </div>
+        </div>
+      </div>
+      <div class="fx-row">
+        <span class="fx-label">原因</span>
+        <div class="fx-body">
+          <p>全リレーに同じ REQ を投げる</p>
+        </div>
+      </div>
+      <div class="fx-row ask">
+        <span class="fx-label">指示</span>
+        <div class="fx-body">
+          <p>リレーごとに、どこまで取れたかを持つ。</p>
+          <p>全リレーが取り終えた所までしか並べない</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 7. REQ が太る ========== -->
+  <section class="slide fail" data-slide="7">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/relay</div>
+    <p class="kicker"><span>//</span> RELAY <span class="option-tag">OPTION</span></p>
+    <div class="fx-head">
+      <h2 class="section-title">REQ が太ってリレーに断られる</h2>
+    </div>
+    <div class="fx">
+      <div class="fx-row">
+        <span class="fx-label">症状</span>
+        <div class="fx-body">
+          <p>プロフィールが更新されない</p>
+          <p>長く使っている端末だけで起きる</p>
+        </div>
+      </div>
+      <div class="fx-row">
+        <span class="fx-label">原因</span>
+        <div class="fx-body">
+          <p>見た pubkey を全部 authors に入れる。約 <b class="num">1,000</b> 件を超えると REQ ごと拒否。<br>開発機（677 件）では再現しない</p>
+        </div>
+      </div>
+      <div class="fx-row ask">
+        <span class="fx-label">指示</span>
+        <div class="fx-body">
+          <p>authors は 500 件ずつ。</p>
+          <p>必要な分だけ聞いて CLOSE する</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 8. テストが公開リレーをたたく ========== -->
+  <section class="slide fail" data-slide="8">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/relay</div>
+    <p class="kicker"><span>//</span> RELAY <span class="option-tag">OPTION</span></p>
+    <div class="fx-head">
+      <h2 class="section-title">テストが公開リレーをたたく</h2>
+    </div>
+    <div class="fx">
+      <div class="fx-row">
+        <span class="fx-label">症状</span>
+        <div class="fx-body">
+          <p>動作確認中に、AI が使い捨ての鍵で kind 1 を本番のリレーへ投稿した</p>
+          <p>リレーが不調の日はテスト全体が落ちる</p>
+          <p class="memo">リレーは誰かが動かしているサーバー</p>
+        </div>
+      </div>
+      <div class="fx-row">
+        <span class="fx-label">原因</span>
+        <div class="fx-body">
+          <p>「動かして確かめる」を本物のリレーでやる</p>
+        </div>
+      </div>
+      <div class="fx-row ask">
+        <span class="fx-label">指示</span>
+        <div class="fx-body">
+          <p>テストはテスト内で立てたリレーを使う。</p>
+          <p>確認では Event を発行しない</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 9. NIP 違反の Event ========== -->
+  <section class="slide fail" data-slide="9">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nip</div>
+    <p class="kicker"><span>//</span> NIP</p>
+    <div class="fx-head">
+      <h2 class="section-title">NIP 違反の Event を送ってしまう</h2>
+    </div>
+    <div class="fx">
+      <div class="fx-row">
+        <span class="fx-label">症状</span>
+        <div class="fx-body list">
+          <p>返信の e タグが 1 本だけで root が落ちる（NIP-10）</p>
+          <p>kind 6 にリレー URL がない（NIP-18 の MUST）</p>
+          <p>kind 1 以外のリポストも kind 6（正しくは kind 16 + k タグ）</p>
+          <p>メンションに p タグがなく、bot が反応しない</p>
+        </div>
+      </div>
+      <div class="fx-row">
+        <span class="fx-label">原因</span>
+        <div class="fx-body">
+          <p>受け取る側のクライアントが寛容なので、壊れて見えない</p>
+          <p>ほかのクライアントからの指摘で発覚</p>
+        </div>
+      </div>
+      <div class="fx-row ask">
+        <span class="fx-label">指示</span>
+        <div class="fx-body">
+          <p>実装の前に NIP の本文を読み、MUST / SHOULD を引用する。</p>
+          <p>発行する全 kind を表にして、必須タグと突き合わせる</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 10. フォローリストが 1 人 ========== -->
+  <section class="slide fail" data-slide="10">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nip</div>
+    <p class="kicker"><span>//</span> NIP</p>
+    <div class="fx-head">
+      <h2 class="section-title">フォローリストが 1 人になる</h2>
+      <p class="stat"><small>同じ形で</small><b>5</b>回</p>
+    </div>
+    <div class="fx">
+      <div class="fx-row">
+        <span class="fx-label">症状</span>
+        <div class="fx-body">
+          <p>自分の kind 3 を受信する前にフォローすると、p タグ 1 本だけの kind 3 で上書きする</p>
+          <p>ミュート・ブックマーク・絵文字リストでも同じ</p>
+        </div>
+      </div>
+      <div class="fx-row">
+        <span class="fx-label">原因</span>
+        <div class="fx-body">
+          <p>「手元の状態 + 1 件」で Event を組み立てる</p>
+          <p>知らないタグは捨てる</p>
+        </div>
+      </div>
+      <div class="fx-row ask">
+        <span class="fx-label">指示</span>
+        <div class="fx-body">
+          <p>置き換え型の Event は、書く前に最新版を取り直す。</p>
+          <p>取れなければ発行しない。</p>
+          <p>知らないタグと content は残す</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 11. 仕様の「待つ」 ========== -->
+  <section class="slide fail" data-slide="11">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nip</div>
+    <p class="kicker"><span>//</span> NIP <span class="option-tag">OPTION</span></p>
+    <div class="fx-head">
+      <h2 class="section-title">仕様の「待つ」を読み飛ばす</h2>
+    </div>
+    <div class="fx">
+      <div class="fx-row">
+        <span class="fx-label">症状</span>
+        <div class="fx-body">
+          <p>画像サーバーが 202（処理中）を返しているのに、その URL で投稿する</p>
+          <p>相手には FILE NOT FOUND の画像が出る</p>
+          <p>リレーの OK を見ずに「送信済み」と表示する</p>
+        </div>
+      </div>
+      <div class="fx-row">
+        <span class="fx-label">原因</span>
+        <div class="fx-body">
+          <p>本筋だけ実装して、脇道（Delayed Processing、OK false）を落とす</p>
+        </div>
+      </div>
+      <div class="fx-row ask">
+        <span class="fx-label">指示</span>
+        <div class="fx-body">
+          <p>失敗時の応答（202、OK false、タイムアウト）を列挙して、</p>
+          <p>それぞれ何を出すか決める</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 12. 受け取る側の検証 ========== -->
+  <section class="slide fail" data-slide="12">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nip</div>
+    <p class="kicker"><span>//</span> NIP <span class="option-tag">OPTION</span></p>
+    <div class="fx-head">
+      <h2 class="section-title">受け取る側の検証を省く</h2>
+    </div>
+    <div class="fx">
+      <div class="fx-row">
+        <span class="fx-label">症状</span>
+        <div class="fx-body">
+          <p>署名を確かめる前に kind 5（削除）を適用していた</p>
+          <p>偽の削除 1 件で、手元のフォローリストが消える</p>
+        </div>
+      </div>
+      <div class="fx-row">
+        <span class="fx-label">原因</span>
+        <div class="fx-body">
+          <p>正常系しか書かない</p>
+          <p>ライブラリが検証していると思い込む</p>
+        </div>
+      </div>
+      <div class="fx-row ask">
+        <span class="fx-label">指示</span>
+        <div class="fx-body">
+          <p>NIP の「してはいけない」を表にして、実装が見ているかを埋める</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 13. UI がダサい ========== -->
+  <section class="slide fail" data-slide="13">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/ui</div>
+    <p class="kicker"><span>//</span> UI</p>
+    <p class="aside">このスライドも紫です</p>
+    <div class="fx-head">
+      <h2 class="section-title">UI がとにかくダサい</h2>
+      <div class="stats">
+        <p class="stat"><small>区切り線</small><b>49</b>か所</p>
+        <p class="stat"><small>枠線</small><b>8</b>か所</p>
+      </div>
+    </div>
+    <div class="fx">
+      <div class="fx-row">
+        <span class="fx-label">症状</span>
+        <div class="fx-body">
+          <p>放っておくと紫のアクセントとグラデーション</p>
+          <p>禁止しても、色を指定していない部品から既定の紫が漏れる</p>
+          <p>1px の線で区切りたがる</p>
+        </div>
+      </div>
+      <div class="fx-row">
+        <span class="fx-label">原因</span>
+        <div class="fx-body">
+          <p>UI ライブラリの既定色</p>
+          <p>「Nostr = 紫」</p>
+        </div>
+      </div>
+      <div class="fx-row ask">
+        <span class="fx-label">指示</span>
+        <div class="fx-body">
+          <p>モノクロ。グラデーション禁止。</p>
+          <p>既定色が出る部品を列挙して上書きする。</p>
+          <p>区切りは線ではなく面と余白で</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 14. サイズがバラバラ（原因の段の代わりに経緯の手順） ========== -->
+  <section class="slide fail" data-slide="14">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/ui</div>
+    <p class="kicker"><span>//</span> UI</p>
+    <div class="fx-head">
+      <h2 class="section-title">ボタンや文字のサイズがバラバラ</h2>
+      <p class="stat"><small>フォントサイズ</small><b>17</b>種類</p>
+    </div>
+    <div class="fx">
+      <div class="fx-row span">
+        <span class="fx-label">症状</span>
+        <div class="fx-body">
+          <p><span class="mono">11 / 12 / 12.5 / 13</span> が混在</p>
+        </div>
+        <span class="fx-label">経緯</span>
+        <div class="fx-body wide">
+          <div class="steps six">
+            <div class="step"><span class="no">①</span><p>「トークンに<br>まとめて」と<br>頼む</p></div>
+            <span class="arrow-r" aria-hidden="true"></span>
+            <div class="step"><span class="no">②</span><p>値を名前に<br>置き換えた<br>だけ</p></div>
+            <span class="arrow-r" aria-hidden="true"></span>
+            <div class="step miss"><span class="no">③</span><p>revert</p></div>
+            <span class="arrow-r" aria-hidden="true"></span>
+            <div class="step"><span class="no">④</span><p>今の値を<br>数えさせる</p></div>
+            <span class="arrow-r" aria-hidden="true"></span>
+            <div class="step"><span class="no">⑤</span><p>3 案を比べて<br>1 案を選ぶ</p></div>
+            <span class="arrow-r" aria-hidden="true"></span>
+            <div class="step goal"><span class="no">⑥</span><p>29 ファイル<br>に適用</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="fx-row ask">
+        <span class="fx-label">指示</span>
+        <div class="fx-body">
+          <p>まず今の値を数えて表にする。案を 3 つ出す。</p>
+          <p>決めるのは自分。決めたら生の数値は禁止</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 15. そろっていない ========== -->
+  <section class="slide fail" data-slide="15">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/ui</div>
+    <p class="kicker"><span>//</span> UI <span class="option-tag">OPTION</span></p>
+    <div class="fx-head">
+      <h2 class="section-title">そろえたつもりでそろっていない</h2>
+    </div>
+    <div class="fx">
+      <div class="fx-row">
+        <span class="fx-label">症状</span>
+        <div class="fx-body list">
+          <p>カスタム絵文字が普通の絵文字の <b class="num">77%</b> の大きさ（dp と sp の混在）</p>
+          <p>太字の設定が日本語だけ効かない</p>
+          <p>文字サイズの設定がダイアログの中だけ効かない</p>
+        </div>
+      </div>
+      <div class="fx-row">
+        <span class="fx-label">原因</span>
+        <div class="fx-body">
+          <p>部品ごとに数値を手打ち</p>
+          <p>確認を英語の文章でやっていた</p>
+        </div>
+      </div>
+      <div class="fx-row ask">
+        <span class="fx-label">指示</span>
+        <div class="fx-body">
+          <p>確認は日本語、最大の文字サイズ、いちばん狭い幅で行う</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 16. AI が作った言い回し（原因の段の代わりに「そのほか」） ========== -->
+  <section class="slide fail" data-slide="16">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/copy</div>
+    <p class="kicker"><span>//</span> COPY</p>
+    <div class="fx-head">
+      <h2 class="section-title">どう見ても AI が作った言い回し</h2>
+    </div>
+    <div class="fx">
+      <div class="fx-row span">
+        <span class="fx-label">症状</span>
+        <div class="fx-body">
+          <p class="ba-before"><s>文字だけでなく、アイコンやボタン・余白を含めた画面全体の大きさを変えられます。「標準」がこれまでのサイズです。</s></p>
+          <p class="ba-after"><span class="ba-arrow" aria-hidden="true">→</span>文字・アイコン・余白を含む画面全体の大きさ。</p>
+        </div>
+        <span class="fx-label">そのほか</span>
+        <div class="fx-body list inline">
+          <p>未実装の画面に「この項目は準備中です」</p>
+          <p>コミットの題に「強化」「改善」「最適化」</p>
+          <p>issue の題に絵文字</p>
+          <p class="memo">「直して」と言うと反対側に振り切る。直す点と残す点を一緒に言う</p>
+        </div>
+      </div>
+      <div class="fx-row ask">
+        <span class="fx-label">指示</span>
+        <div class="fx-body">
+          <p>画面の文言は、その画面で実際に起きることだけを書く。</p>
+          <p>何がどう変わったかを書く</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 17. 「確認しました」 ========== -->
+  <section class="slide fail" data-slide="17">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/process</div>
+    <p class="kicker"><span>//</span> PROCESS</p>
+    <div class="fx-head">
+      <h2 class="section-title">「確認しました」を信じると本番が壊れる</h2>
+    </div>
+    <div class="fx">
+      <div class="fx-row">
+        <span class="fx-label">症状</span>
+        <div class="fx-body">
+          <p>CSS が漏れて本番の画面が崩れた</p>
+          <p>差分のレビューとテストは通っていた</p>
+          <p>落ちたテストが 1 日に <b class="num">2</b> 回 main に入った</p>
+        </div>
+      </div>
+      <div class="fx-row">
+        <span class="fx-label">原因</span>
+        <div class="fx-body">
+          <p>見た目を実際に見ていない</p>
+          <p>テスト結果を grep で判定していた</p>
+        </div>
+      </div>
+      <div class="fx-row ask">
+        <span class="fx-label">指示</span>
+        <div class="fx-body">
+          <p>見た目を変えたらスクリーンショットを見てからマージする。</p>
+          <p>判定は終了コードで。作ったのとは別のモデルにも見せる</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 18. 毎回言っていたこと ========== -->
+  <section class="slide" data-slide="18">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/process</div>
+    <p class="kicker"><span>//</span> PROCESS <span class="option-tag">OPTION</span></p>
+    <h2 class="section-title">書いていないのに毎回言っていた</h2>
     <ol class="agenda">
-      <li><span class="no">01</span><span class="head">分散の仕組み<span class="sub">中央集権型・ActivityPub・AT Protocol との違い</span></span></li>
-      <li><span class="no">02</span><span class="head">署名の仕組み<span class="sub">Event 単体で検証できる</span></span></li>
-      <li><span class="no">03</span><span class="head">作り方<span class="sub">NIP-01、AI 駆動開発の流れ、Nostrism</span></span></li>
+      <li><span class="no">01</span><span class="head">「直して」と言うと反対側に振り切る<span class="sub">→ 直す点と残す点を一緒に言う</span></span></li>
+      <li><span class="no">02</span><span class="head">頼んでいない親切と、決まっていないことの穴埋め<span class="sub">→ 足す前に理由を聞く</span></span></li>
+      <li><span class="no">03</span><span class="head">リレーは誰かのサーバー<span class="sub">→ 試すなら手元に立てる</span></span></li>
     </ol>
   </section>
 
-  <!-- ========== 4. Nostr とは ========== -->
-  <section class="slide" data-slide="4">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/decentralized</div>
-    <p class="kicker"><span>//</span> 02 DECENTRALIZED</p>
-    <h2 class="section-title">Nostr とは</h2>
-    <p class="acronym"><b>N</b>otes and <b>O</b>ther <b>S</b>tuff <b>T</b>ransmitted by <b>R</b>elays</p>
-    <div class="body lg list">
-      <p>プロトコル。構成要素は<span class="grad" style="font-weight: 900;">クライアントとリレー</span></p>
-      <p>ユーザー = 公開鍵、投稿 = 署名つき JSON（Event）</p>
-      <p>リレーもクライアントも、誰でも実装できる</p>
-    </div>
-  </section>
-
-  <!-- ========== 5. 中央集権型との違い（左右 2 つの図） ========== -->
-  <section class="slide tight" data-slide="5">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/decentralized</div>
-    <p class="kicker"><span>//</span> 02 DECENTRALIZED</p>
-    <h2 class="section-title">中央集権型との違い</h2>
-    <div class="panels two">
-      <div class="panel">
-        <p class="panel-head">中央集権型</p>
-        <div class="fig" style="width: 480px; height: 300px;">
-          <div class="node host" style="left: 30px; top: 0; width: 420px; height: 196px;">
-            事業者のサーバー
-            <div class="host-items"><span>アカウント</span><span>投稿</span><span>タイムライン</span></div>
-          </div>
-          <div class="node user" style="left: 140px; top: 238px; width: 200px; height: 62px;">ユーザー</div>
-          <!-- ユーザー ⇄ 事業者のサーバー -->
-          <span class="line v" style="left: 240px; top: 209px; height: 16px;"></span>
-          <span class="ahead up" style="left: 240px; top: 196px;"></span>
-          <span class="ahead down" style="left: 240px; top: 238px;"></span>
-        </div>
-        <p class="panel-cap">ID もデータも事業者の中。<br>サービス終了や凍結で、まとめて使えなくなる</p>
-      </div>
-      <div class="panel hl">
-        <p class="panel-head">Nostr</p>
-        <div class="fig" style="width: 480px; height: 300px;">
-          <div class="node relay" style="left: 15px; top: 0; width: 130px; height: 56px;">リレー</div>
-          <div class="node relay" style="left: 175px; top: 0; width: 130px; height: 56px;">リレー</div>
-          <div class="node relay" style="left: 335px; top: 0; width: 130px; height: 56px;">リレー</div>
-          <div class="node" style="left: 140px; top: 140px; width: 200px; height: 56px;">クライアント</div>
-          <div class="node user" style="left: 140px; top: 238px; width: 200px; height: 62px;">ユーザー<small>秘密鍵は手元</small></div>
-          <!-- クライアント ⇄ 3 つのリレー（縦の幹から横に分ける） -->
-          <span class="line v" style="left: 240px; top: 69px; height: 58px;"></span>
-          <span class="line h" style="left: 80px; top: 98px; width: 320px;"></span>
-          <span class="line v" style="left: 80px; top: 69px; height: 29px;"></span>
-          <span class="line v" style="left: 400px; top: 69px; height: 29px;"></span>
-          <span class="ahead up" style="left: 80px; top: 56px;"></span>
-          <span class="ahead up" style="left: 240px; top: 56px;"></span>
-          <span class="ahead up" style="left: 400px; top: 56px;"></span>
-          <span class="ahead down" style="left: 240px; top: 140px;"></span>
-          <!-- ユーザー ⇄ クライアント -->
-          <span class="line v" style="left: 240px; top: 209px; height: 16px;"></span>
-          <span class="ahead up" style="left: 240px; top: 196px;"></span>
-          <span class="ahead down" style="left: 240px; top: 238px;"></span>
-        </div>
-        <p class="panel-cap">ID は公開鍵。<br>データは自分で選んだ複数のリレーに置く</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 6. 「分散」の 3 方式（3 カラムの構成図。段の位置を揃えている） ========== -->
-  <section class="slide tight" data-slide="6">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/decentralized</div>
-    <p class="kicker"><span>//</span> 02 DECENTRALIZED</p>
-    <h2 class="section-title">「分散」の 3 方式</h2>
-    <div class="panels three">
-      <div class="panel">
-        <p class="panel-head">ActivityPub<small>（Mastodon）</small></p>
-        <div class="fig" style="width: 320px; height: 244px;">
-          <div class="node many" style="left: 60px; top: 0; width: 200px; height: 34px;">他のサーバー</div>
-          <div class="node" style="left: 60px; top: 142px; width: 200px; height: 34px;">所属サーバー</div>
-          <div class="node user" style="left: 60px; top: 210px; width: 200px; height: 34px;">ユーザー</div>
-          <!-- 所属サーバー ⇄ 他のサーバー -->
-          <span class="line v" style="left: 160px; top: 47px; height: 82px;"></span>
-          <span class="ahead up" style="left: 160px; top: 34px;"></span>
-          <span class="ahead down" style="left: 160px; top: 142px;"></span>
-          <span class="edge-label" style="left: 176px; top: 76px;">連合</span>
-          <!-- ユーザー ⇄ 所属サーバー -->
-          <span class="line v" style="left: 160px; top: 189px; height: 8px;"></span>
-          <span class="ahead up" style="left: 160px; top: 176px;"></span>
-          <span class="ahead down" style="left: 160px; top: 210px;"></span>
-        </div>
-        <p class="panel-cap">サーバー同士が連合。<br>アカウントはサーバーに属する</p>
-      </div>
-      <div class="panel">
-        <p class="panel-head">AT Protocol<small>（Bluesky）</small></p>
-        <div class="fig" style="width: 320px; height: 244px;">
-          <div class="node" style="left: 60px; top: 0; width: 200px; height: 34px;">AppView</div>
-          <div class="node" style="left: 60px; top: 68px; width: 200px; height: 34px;">Relay</div>
-          <div class="node many" style="left: 60px; top: 142px; width: 200px; height: 34px;">PDS</div>
-          <div class="node user" style="left: 60px; top: 210px; width: 200px; height: 34px;">ユーザー</div>
-          <!-- ユーザー ⇄ PDS ⇄ Relay ⇄ AppView（PDS の上の矢印は、後ろに重ねた枠に当てる） -->
-          <span class="line v" style="left: 160px; top: 47px; height: 8px;"></span>
-          <span class="ahead up" style="left: 160px; top: 34px;"></span>
-          <span class="ahead down" style="left: 160px; top: 68px;"></span>
-          <span class="line v" style="left: 160px; top: 115px; height: 8px;"></span>
-          <span class="ahead up" style="left: 160px; top: 102px;"></span>
-          <span class="ahead down" style="left: 160px; top: 136px;"></span>
-          <span class="line v" style="left: 160px; top: 189px; height: 8px;"></span>
-          <span class="ahead up" style="left: 160px; top: 176px;"></span>
-          <span class="ahead down" style="left: 160px; top: 210px;"></span>
-        </div>
-        <p class="panel-cap">データは PDS。Relay が集め、<br>AppView が表示用にまとめる。<br>ID は DID</p>
-      </div>
-      <div class="panel hl">
-        <p class="panel-head">Nostr</p>
-        <div class="fig" style="width: 320px; height: 244px;">
-          <div class="node relay" style="left: 0; top: 0; width: 96px; height: 34px;">リレー A</div>
-          <div class="node relay" style="left: 112px; top: 0; width: 96px; height: 34px;">リレー B</div>
-          <div class="node relay" style="left: 224px; top: 0; width: 96px; height: 34px;">リレー C</div>
-          <div class="node" style="left: 60px; top: 142px; width: 200px; height: 34px;">クライアント</div>
-          <div class="node user" style="left: 60px; top: 210px; width: 200px; height: 34px;">ユーザー</div>
-          <!-- クライアント ⇄ リレー A / B / C -->
-          <span class="line h" style="left: 48px; top: 85px; width: 224px;"></span>
-          <span class="line v" style="left: 48px; top: 47px; height: 38px;"></span>
-          <span class="line v" style="left: 160px; top: 47px; height: 82px;"></span>
-          <span class="line v" style="left: 272px; top: 47px; height: 38px;"></span>
-          <span class="ahead up" style="left: 48px; top: 34px;"></span>
-          <span class="ahead up" style="left: 160px; top: 34px;"></span>
-          <span class="ahead up" style="left: 272px; top: 34px;"></span>
-          <span class="ahead down" style="left: 160px; top: 142px;"></span>
-          <!-- ユーザー ⇄ クライアント -->
-          <span class="line v" style="left: 160px; top: 189px; height: 8px;"></span>
-          <span class="ahead up" style="left: 160px; top: 176px;"></span>
-          <span class="ahead down" style="left: 160px; top: 210px;"></span>
-        </div>
-        <p class="panel-note">リレー同士の連携は仕様にない</p>
-        <p class="panel-cap">クライアントが複数のリレーに<br>直接つなぐ。ID は公開鍵</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 7. ActivityPub / AT Protocol との比較（3 列。Nostr の列だけ地を敷く） ========== -->
-  <section class="slide tight" data-slide="7">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/decentralized</div>
-    <p class="kicker"><span>//</span> 02 DECENTRALIZED</p>
-    <h2 class="section-title">ActivityPub / AT Protocol との比較</h2>
-    <table class="tbl cmp">
-      <thead><tr><th></th><th>ActivityPub<small>（Mastodon）</small></th><th>AT Protocol<small>（Bluesky）</small></th><th class="hl">Nostr</th></tr></thead>
-      <tbody>
-        <tr><th>識別子</th><td class="mono">@user@server</td><td>DID + ハンドル</td><td class="hl">公開鍵（npub）</td></tr>
-        <tr><th>データの保存先</th><td>所属サーバーと配送先</td><td>PDS のリポジトリ</td><td class="hl">自分で選んだリレー</td></tr>
-        <tr><th>サーバー停止時</th><td>そのサーバーのアカウントが使えない</td><td>別の PDS へ移行できる<small>（停止後は自分の rotation key とバックアップが必要）</small></td><td class="hl">別のリレーで継続</td></tr>
-        <tr><th>ログイン手段を失ったら</th><td>メールでパスワード再設定</td><td>メールでパスワード再設定。rotation key を自分で持つこともできる</td><td class="hl">秘密鍵を失うと復旧できない</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- ========== 8. 投稿は 7 フィールドのイベント ========== -->
-  <section class="slide" data-slide="8">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/signature</div>
-    <p class="kicker"><span>//</span> 03 SIGNATURE</p>
-    <h2 class="section-title">Event の構造</h2>
-    <div class="two-col json">
-<pre class="code"><span class="p">{</span>
-  <span class="k">"id"</span>: <span class="s">"0ba63949<span class="cut">…</span>bb61140f"</span>,
-  <span class="k">"pubkey"</span>: <span class="s">"79be667e<span class="cut">…</span>16f81798"</span>,
-  <span class="k">"created_at"</span>: <span class="n">1700000000</span>,
-  <span class="k">"kind"</span>: <span class="n">1</span>,
-  <span class="k">"tags"</span>: <span class="p">[]</span>,
-  <span class="k">"content"</span>: <span class="s">"Hello, Nostr!"</span>,
-  <span class="k">"sig"</span>: <span class="s">"5d481607<span class="cut">…</span>638fe772"</span>
-<span class="p">}</span></pre>
-      <div class="side">
-        <p>構造は <span class="accent">NIP-01</span>、<br>kind 1 の定義は <span class="accent">NIP-10</span></p>
-        <p class="sub"><span class="cut">…</span> は途中を省略。<br>id と pubkey は 64 桁、sig は 128 桁の 16 進数</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 9. 署名で確かめられること ========== -->
-  <section class="slide" data-slide="9">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/signature</div>
-    <p class="kicker"><span>//</span> 03 SIGNATURE</p>
-    <h2 class="section-title">id と署名の検証</h2>
-    <div class="verify">
-      <div class="step"><p>受信した Event</p></div>
-      <span class="arrow-r" aria-hidden="true"></span>
-      <div class="step"><code>[0, pubkey, created_at,<br>&nbsp;kind, tags, content]</code><p>を JSON にして SHA-256</p></div>
-      <span class="arrow-r" aria-hidden="true"></span>
-      <div class="step"><p>id と一致するか</p></div>
-      <span class="arrow-r" aria-hidden="true"></span>
-      <div class="step goal"><p>pubkey で sig を検証<span class="sub">BIP-340</span></p></div>
-    </div>
-    <dl class="verdict">
-      <dt class="yes">検証できる</dt><dd>改ざんされていない。この鍵で署名された</dd>
-      <dt class="no">検証できない</dt><dd>内容の真偽、リレーが全件返したか、最新版かどうか</dd>
-    </dl>
-  </section>
-
-  <!-- ========== 10. 署名する単位の違い（Nostr の行を強調） ========== -->
-  <section class="slide tight" data-slide="10">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/signature</div>
-    <p class="kicker"><span>//</span> 03 SIGNATURE</p>
-    <h2 class="section-title">何に署名するか</h2>
-    <table class="tbl sigunit">
-      <thead><tr><th>方式</th><th class="unit-col">署名の範囲</th><th>署名の対象</th><th class="key-col">誰の鍵か</th></tr></thead>
-      <tbody>
-        <tr>
-          <th>ActivityPub<small>Mastodon</small></th>
-          <td><span class="unit" aria-hidden="true"><span class="u-sig" style="width: 124px;"><i class="u-rec" style="width: 60%; background: #94a3b8;"></i><i class="u-rec"></i><i class="u-rec"></i></span></span><span class="unit-label">リクエスト 1 回</span></td>
-          <td>主にサーバー間の HTTP リクエストに署名<small>（HTTP Signatures）</small></td>
-          <td>アカウントごとの鍵をサーバーが保持</td>
-        </tr>
-        <tr>
-          <th>AT Protocol<small>Bluesky</small></th>
-          <td><span class="unit" aria-hidden="true"><span class="u-sig grid" style="width: 124px;"><i class="u-rec"></i><i class="u-rec"></i><i class="u-rec"></i><i class="u-rec"></i></span></span><span class="unit-label">リポジトリ全体</span></td>
-          <td>リポジトリのコミットに署名<small>（レコードはコミットからの証明で検証）</small></td>
-          <td>署名鍵は通常 PDS が保持</td>
-        </tr>
-        <tr class="hl">
-          <th>Nostr</th>
-          <td><span class="unit" aria-hidden="true"><span class="u-sig" style="width: 36px;"><i class="u-rec"></i><i class="u-rec"></i></span><span class="u-sig" style="width: 36px;"><i class="u-rec"></i><i class="u-rec"></i></span><span class="u-sig" style="width: 36px;"><i class="u-rec"></i><i class="u-rec"></i></span></span><span class="unit-label">Event 1 件ずつ</span></td>
-          <td>Event 1 件ごとに署名</td>
-          <td>鍵はユーザーが管理<small>（NIP-07 / NIP-46 / NIP-55）</small></td>
-        </tr>
-      </tbody>
-    </table>
-    <p class="memo lg">Nostr は Event 1 件に署名が入っている。<br>どのリレーから届いても、その 1 件だけで検証できる</p>
-  </section>
-
-  <!-- ========== 11. リレーから読む ========== -->
-  <section class="slide" data-slide="11">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
-    <p class="kicker"><span>//</span> 04 PROTOCOL</p>
-    <h2 class="section-title">購読: REQ → EVENT → EOSE</h2>
-    <div class="wire">
-      <span class="dir out">→ クライアントから</span><code>["REQ","demo",{"kinds":[1],"limit":1}]</code>
-      <span class="dir in">← リレーから</span><code>["EVENT","demo",{ <span class="ph">…8 枚目の Event…</span> }]</code>
-      <span class="dir in">← リレーから</span><code>["EOSE","demo"]</code>
-    </div>
-    <p class="memo"><b>EOSE</b> = 保存済み Event の終端。以降はリアルタイムで届く</p>
-  </section>
-
-  <!-- ========== 12. リレーへ投稿する ========== -->
-  <section class="slide" data-slide="12">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
-    <p class="kicker"><span>//</span> 04 PROTOCOL <span class="option-tag">OPTION</span></p>
-    <h2 class="section-title">投稿: EVENT → OK</h2>
-    <div class="wire">
-      <span class="dir out">→ クライアントから</span><code>["EVENT", { <span class="ph">…Event…</span> }]</code>
-      <span class="dir in">← リレーから</span><code>["OK","0ba63949…",true,""]</code>
-    </div>
-    <p class="notes">拒否時は <b>false</b> と理由（<span class="mono">blocked:</span> / <span class="mono">rate-limited:</span> など）。保存の保証はリレー次第</p>
-  </section>
-
-  <!-- ========== 13. フィルタと kind の区分 ========== -->
-  <section class="slide" data-slide="13">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
-    <p class="kicker"><span>//</span> 04 PROTOCOL <span class="option-tag">OPTION</span></p>
-    <h2 class="section-title">filter と kind</h2>
-    <p class="lead-line">filter の中は <b>AND</b>、複数の filter は <b>OR</b></p>
-    <table class="tbl">
-      <thead><tr><th>区分</th><th>kind の範囲</th><th>リレーの扱い</th></tr></thead>
-      <tbody>
-        <tr><td class="kind">regular</td><td class="mono">1, 2, 4〜44, 1000〜9999</td><td>すべて保存</td></tr>
-        <tr><td class="kind">replaceable</td><td class="mono">0, 3, 10000〜19999</td><td>pubkey + kind ごとに最新のみ</td></tr>
-        <tr><td class="kind">ephemeral</td><td class="mono">20000〜29999</td><td>保存しない</td></tr>
-        <tr><td class="kind">addressable</td><td class="mono">30000〜39999</td><td>kind + pubkey + d タグごとに最新のみ</td></tr>
-      </tbody>
-    </table>
-    <p class="notes">保存するかどうかはリレーの実装次第</p>
-  </section>
-
-  <!-- ========== 14. 鍵を預けずに署名する ========== -->
-  <section class="slide" data-slide="14">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
-    <p class="kicker"><span>//</span> 04 PROTOCOL</p>
-    <h2 class="section-title">署名: NIP-07</h2>
-<pre class="code lg"><span class="k">const</span> pubkey = <span class="k">await</span> window.nostr.getPublicKey()
-<span class="k">const</span> event  = <span class="k">await</span> window.nostr.signEvent({
-  kind: <span class="n">1</span>, created_at, tags: [], content
-})</pre>
-    <div class="body list" style="margin-top: 26px;">
-      <p>アプリは<span class="grad" style="font-weight: 900;">秘密鍵を保持しない</span>。パスワード認証も不要</p>
-      <p>リモート署名は <span class="accent" style="font-weight: 700;">NIP-46</span>、Android の署名アプリは <span class="accent" style="font-weight: 700;">NIP-55</span></p>
-    </div>
-  </section>
-
-  <!-- ========== 15. 自分で書くのはクライアントだけ（構成図） ========== -->
-  <section class="slide" data-slide="15">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
-    <p class="kicker"><span>//</span> 04 PROTOCOL</p>
-    <h2 class="section-title">実装するのはクライアントだけ</h2>
-    <div class="arch">
-      <div class="node" style="left: 0; top: 0; width: 300px; height: 96px;">静的ホスティング<small>HTML / JS を置くだけ</small></div>
-      <div class="node me" style="left: 360px; top: 130px; width: 300px; height: 130px;">クライアント<small>ここだけ実装</small></div>
-      <div class="relays group" style="left: 846px; top: 52px; width: 274px;">
-        <div class="node relay">リレー A</div>
-        <div class="node relay">リレー B</div>
-        <div class="node relay">リレー C</div>
-        <div class="relays-cap">運営は第三者</div>
-      </div>
-      <div class="node" style="left: 0; top: 300px; width: 300px; height: 100px;">署名器<small>NIP-07 の拡張 / NIP-46</small></div>
-
-      <!-- 静的ホスティング → クライアント -->
-      <span class="line h" style="left: 300px; top: 48px; width: 210px;"></span>
-      <span class="line v" style="left: 510px; top: 48px; height: 70px;"></span>
-      <span class="ahead down" style="left: 510px; top: 130px;"></span>
-      <span class="edge-label" style="left: 330px; top: 8px; width: 150px;">配信</span>
-
-      <!-- クライアント ⇄ リレー（3 つを囲む枠に当てる） -->
-      <span class="line h" style="left: 673px; top: 195px; width: 160px;"></span>
-      <span class="ahead left" style="left: 660px; top: 195px;"></span>
-      <span class="ahead right" style="left: 846px; top: 195px;"></span>
-      <span class="edge-label" style="left: 660px; top: 122px; width: 186px;">WebSocket で<br>読み書き</span>
-
-      <!-- 署名器 ⇄ クライアント -->
-      <span class="line h" style="left: 313px; top: 350px; width: 197px;"></span>
-      <span class="line v" style="left: 510px; top: 273px; height: 77px;"></span>
-      <span class="ahead up" style="left: 510px; top: 260px;"></span>
-      <span class="ahead left" style="left: 300px; top: 350px;"></span>
-      <span class="edge-label" style="left: 320px; top: 362px; width: 170px;">署名を頼む</span>
-
-      <p class="arch-note">Web クライアントの構成例</p>
-    </div>
-  </section>
-
-  <!-- ========== 16. 「サーバーなし」の条件 ========== -->
-  <section class="slide" data-slide="16">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
-    <p class="kicker"><span>//</span> 04 PROTOCOL</p>
-    <h2 class="section-title">サーバーサイドなしで作れる範囲</h2>
-    <div class="body list">
-      <p>リレーには運営者がいる。保存は保証されず、拒否もある</p>
-      <p>読みにいくリレーの選択が難しい（NIP-65）</p>
-      <p>検索・通知・メディアは別の仕組みが必要（NIP-50、Blossom など）</p>
-      <p>秘密鍵を失うと復旧できない</p>
-      <p class="punch">正確には「サーバーサイドを自前で実装しなくていい」</p>
-    </div>
-  </section>
-
-  <!-- ========== 17. 相談からベータ配布まで ========== -->
-  <section class="slide" data-slide="17">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/build</div>
-    <p class="kicker"><span>//</span> 05 BUILD</p>
-    <h2 class="section-title">AI 駆動開発の流れ</h2>
-    <div class="steps">
-      <div class="step"><span class="no">①</span><p>作りたいものを AI に相談する</p></div>
-      <span class="arrow-r" aria-hidden="true"></span>
-      <div class="step"><span class="no">②</span><p>仕様書を詰める<span class="sub">使う NIP を選定</span></p></div>
-      <span class="arrow-r" aria-hidden="true"></span>
-      <div class="step"><span class="no">③</span><p>UI モックを 5 案つくって比較</p></div>
-      <span class="arrow-r" aria-hidden="true"></span>
-      <div class="step"><span class="no">④</span><p>良い点・悪い点を反映して 1 案に</p></div>
-      <span class="arrow-r" aria-hidden="true"></span>
-      <div class="step goal"><span class="no">⑤</span><p>実装してベータリリース<span class="sub">TestFlight / Play</span></p></div>
-    </div>
-    <p class="notes"><b>AI は古い仕様で実装しがち。</b>NIP の本文を読ませる</p>
-  </section>
-
-  <!-- ========== 18. 使う NIP を選ぶ ========== -->
-  <section class="slide" data-slide="18">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/build</div>
-    <p class="kicker"><span>//</span> 05 BUILD <span class="option-tag">OPTION</span></p>
-    <h2 class="section-title">NIP の選定</h2>
-    <div class="body lg list">
-      <p>短文投稿なら <span class="grad" style="font-weight: 900;">NIP-01 + NIP-10 + NIP-07</span></p>
-      <p>README の一覧で非推奨（<s>取り消し線</s>）を先に確認</p>
-      <p>kind 1 の定義は 2025-01-13 に NIP-10 へ移動</p>
-      <p>一覧 96 件のうち 13 件が非推奨（2026-11-28 時点）</p>
-    </div>
-  </section>
-
-  <!-- ========== 19. どこを読むか ========== -->
+  <!-- ========== 19. まとめ ========== -->
   <section class="slide" data-slide="19">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/build</div>
-    <p class="kicker"><span>//</span> 05 BUILD <span class="option-tag">OPTION</span></p>
-    <h2 class="section-title">仕様とドキュメント</h2>
-    <table class="tbl roomy">
-      <tbody>
-        <tr><th>仕様（正本）</th><td><span class="url">github.com/nostr-protocol/nips</span></td></tr>
-        <tr><th>日本語訳</th><td><span class="url">github.com/nostr-jp/nips-ja</span></td></tr>
-        <tr><th>入門</th><td><span class="url">nostr.how</span>（日本語あり）・<span class="url">nostr.org</span></td></tr>
-        <tr><th>LLM 向け</th><td><span class="url">nostrbook.dev</span>（llms.txt あり）</td></tr>
-      </tbody>
-    </table>
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/wrap-up</div>
+    <p class="kicker"><span>//</span> OUTRO</p>
+    <h2 class="section-title">まとめ</h2>
+    <ol class="agenda">
+      <li><span class="no">01</span><span class="head">AI は「いちばんよく見た答え」を書く。<br>リレーも色も言い回しも</span></li>
+      <li><span class="no">02</span><span class="head">NIP は本文を読ませる。決めるのは自分</span></li>
+      <li><span class="no">03</span><span class="head">「確認しました」は、<br>スクリーンショットと終了コードで受け取る</span></li>
+    </ol>
   </section>
 
-  <!-- ========== 20. Nostr の歩み ========== -->
+  <!-- ========== 20. Nostrism ========== -->
   <section class="slide" data-slide="20">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/build</div>
-    <p class="kicker"><span>//</span> 05 BUILD <span class="option-tag">OPTION</span></p>
-    <h2 class="section-title">Nostr の年表</h2>
-    <dl class="timeline">
-      <dt>2018-01</dt><dd>ActivityPub が W3C 勧告に</dd>
-      <dt>2019-12</dt><dd>Twitter が分散型の標準への資金提供を表明（Bluesky）</dd>
-      <dt class="hot">2020-11</dt><dd class="hot">fiatjaf が最初の README を公開。名前は「Profiles (provisory name)」</dd>
-      <dt>2022-10</dt><dd>Bluesky が AT Protocol を発表</dd>
-      <dt class="hot">2022-12</dt><dd class="hot">Jack Dorsey が約 14 BTC を支援と報道</dd>
-      <dt class="hot">2023-01 末</dt><dd class="hot">Damus が App Store の審査を通過。2 月に日本でも話題に</dd>
-    </dl>
-  </section>
-
-  <!-- ========== 21. Nostrism ========== -->
-  <section class="slide" data-slide="21">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nostrism</div>
-    <p class="kicker"><span>//</span> 06 NOSTRISM</p>
+    <p class="kicker"><span>//</span> NOSTRISM</p>
     <h2 class="section-title">Nostrism</h2>
     <div class="two-col logo-left">
       <div class="logo-stack">
@@ -1326,10 +1290,10 @@
     </div>
   </section>
 
-  <!-- ========== 22. ベータ版に参加してください ========== -->
-  <section class="slide tight" data-slide="22">
+  <!-- ========== 21. ベータ版に参加してください ========== -->
+  <section class="slide tight" data-slide="21">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nostrism</div>
-    <p class="kicker"><span>//</span> 06 NOSTRISM</p>
+    <p class="kicker"><span>//</span> NOSTRISM</p>
     <div class="qr-head">
       <h2 class="section-title">Nostrism ベータ版</h2>
       <p class="qr-foot"><b>#nostrism</b>不具合・要望は GitHub の issue へ<span class="repo">github.com/ShinoharaTa/nostr-andloid-native-client</span></p>
@@ -1353,21 +1317,9 @@
     </div>
   </section>
 
-  <!-- ========== 23. まとめ ========== -->
-  <section class="slide" data-slide="23">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/wrap-up</div>
-    <p class="kicker"><span>//</span> 07 OUTRO</p>
-    <h2 class="section-title">まとめ</h2>
-    <ol class="agenda">
-      <li><span class="no">01</span><span class="head">ID は公開鍵、データは複数のリレー</span></li>
-      <li><span class="no">02</span><span class="head">署名は Event 単位。リレーを信用しなくても改ざんは見抜ける</span></li>
-      <li><span class="no">03</span><span class="head">サーバーサイドを自前で持たずに、<br>クライアントから作り始められる</span></li>
-    </ol>
-  </section>
-
-  <!-- ========== 24. おわり ========== -->
-  <section class="slide statement thanks" data-slide="24">
-    <p class="kicker"><span>//</span> 07 OUTRO</p>
+  <!-- ========== 22. おわり ========== -->
+  <section class="slide statement thanks" data-slide="22">
+    <p class="kicker"><span>//</span> OUTRO</p>
     <h1 class="title center"><span class="grad">ありがとうございました</span><span class="cursor" aria-hidden="true"></span></h1>
     <p class="thanks-tags after">#nostrasia2026 #nostrism</p>
     <p class="thanks-by after">Shino3<span>@shino3.net</span></p>
