@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI 時代のNostr アプリの作り方 — Nostrasia 2026</title>
+<!-- フォントは Google Fonts。オフラインで読めなくても --font-sans / --font-mono の fallback で日本語は出る -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap">
+<style>
+  /* =========================================================
+     テーマ（白地の「ターミナル / IDE」。プロジェクタで読めるよう明るい配色）
+     ========================================================= */
+  :root {
+    --s: 1;                   /* スライドの表示倍率。JS が上書きする */
+    /* アクセントは Nostr の紫。--accent / --cyan と --grad を同系で揃える。
+       白地で 4.5:1 を割らないよう、グラデーションの終端も #9333ea までにしている */
+    --accent: #7c3aed;        /* 紫。見出しの強調・ツールバー（白地で 5.7:1） */
+    --accent-dark: #6d28d9;   /* ボタンのホバー */
+    --accent-soft: #f3edff;   /* 淡い背景 */
+    --cyan: #6d28d9;          /* サブアクセント（濃い紫）。箇条書きの ▸・キッカー */
+    --lime: #15803d;          /* 記号用（プロンプトの $ など。濃い緑）。少しだけ使う */
+    --teal: #0f766e;          /* リレー側・JSON の文字列 */
+    --amber: #d97706;         /* 注意書きの線 */
+    --yellow: #a16207;        /* OPTION タグ（濃いアンバー） */
+
+    --bg: #ffffff;
+    --bg-grad: linear-gradient(135deg, #ffffff 0%, #f6f2ff 100%); /* スライドの地 */
+    --ink: #0b1426;           /* 本文 */
+    --ink-soft: #4a5568;      /* 入れ子の箇条書きなど */
+    --muted: #6b7280;         /* 注記・ラベル */
+    --card-bg: #f8fafc;
+    --card-border: #e2e8f0;
+    --grad: linear-gradient(90deg, #7c3aed 0%, #9333ea 100%);
+    --shadow: 0 10px 30px rgba(124,58,237,0.08), 0 2px 6px rgba(0,0,0,0.04);
+
+    /* 日本語は Noto Sans JP、無ければ OS の日本語フォントへ落ちる */
+    --font-sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Meiryo", "IPAPGothic", system-ui, sans-serif;
+    /* 等幅は JetBrains Mono。日本語が混ざったときのために日本語フォントも後ろに並べる */
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", monospace;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;   /* iOS の文字自動拡大を止める */
+    text-size-adjust: 100%;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: #eef2f7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* =========================================================
+     デッキのレイアウト
+     ========================================================= */
+  .deck {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 32px 16px 100px;
+  }
+
+  /* .frame は JS が各 .slide を包む普通のブロック。幅は画面に合わせて縮み、
+     中の .slide は 1280x720 のまま .frame の幅に合わせて transform で縮小される。
+     位置決めは .frame（通常のレイアウト）に任せるのでズレる余地がない */
+  .frame {
+    width: min(1280px, 100%);
+    aspect-ratio: 16 / 9;
+    position: relative;
+    flex: none;
+  }
+  .slide {
+    /* 常に 1280x720 でレイアウトし、画面に収まるよう丸ごと縮小する。
+       文字サイズが端末の最小フォント設定や自動拡大に左右されないための方式 */
+    width: 1280px;
+    height: 720px;
+    /* 倍率 --s は :root に既定値 1 があり、末尾の JS（fitScale）が .frame の実測幅から
+       上書きする。ここ（.slide 自身）に --s を書くと JS の値より優先されるので書かないこと */
+    transform: scale(var(--s));
+    transform-origin: top left;
+    /* 地: 白→淡い紫のグラデーションに 40px の薄いグリッド線、左上・右下にごく淡い紫 */
+    --glow-a: radial-gradient(760px 520px at 0% 0%, rgba(124,58,237,0.06), transparent 70%);
+    --glow-b: radial-gradient(720px 500px at 100% 100%, rgba(124,58,237,0.04), transparent 70%);
+    --glow-c: linear-gradient(transparent, transparent);
+    background-color: var(--bg);
+    background-image:
+      var(--glow-c), var(--glow-a), var(--glow-b),
+      linear-gradient(rgba(11,20,38,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11,20,38,0.04) 1px, transparent 1px),
+      var(--bg-grad);
+    background-size: auto, auto, auto, 40px 40px, 40px 40px, auto;
+    background-position: center, 0 0, 0 0, -1px -1px, -1px -1px, 0 0;
+    color: var(--ink);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    /* 上は窓のバー（44px）のぶん広い。下はツールバー（下中央）と重ならないよう 90px 空ける */
+    padding: 84px 80px 90px;
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    word-break: auto-phrase;   /* 日本語を文節で折り返す（対応していないブラウザでは通常の折り返し） */
+  }
+
+  /* ---- 窓の枠（ターミナル窓風のバー） ---- */
+  .win {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 20px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--card-border);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .win i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+  .win i:nth-child(2) { background: #febc2e; }
+  .win i:nth-child(3) { background: #28c840; margin-right: 14px; }
+
+  /* ---- 共通パーツ ---- */
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--cyan);
+    margin: 0 0 8px;
+  }
+  .kicker span { color: var(--muted); }
+  /* 10 分枠では飛ばすスライドの目印 */
+  .kicker .option-tag { margin-left: 12px; padding: 2px 10px; border: 1px solid rgba(161,98,7,0.6); border-radius: 6px; color: var(--yellow); font-size: 0.85em; }
+
+  h1.title {
+    font-size: 72px;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin: 0 0 24px;
+    color: var(--ink);
+  }
+  h1.title.center { text-align: center; }
+
+  h2.section-title {
+    font-size: 50px;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    margin: 0 0 26px;
+    color: var(--ink);
+  }
+  .slide.tight h2.section-title { font-size: 42px; margin-bottom: 16px; }
+
+  /* 紫 → 濃い紫のグラデーション文字 */
+  .grad {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  .accent { color: var(--cyan); }
+  .mono { font-family: var(--font-mono); }
+
+  .body {
+    font-size: 26px;
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  .body.lg { font-size: 28px; }
+  .body.dense { font-size: 24px; line-height: 1.6; }
+  .slide .body p { margin: 0 0 14px; }
+  /* 箇条書き。記号は紫の ▸ */
+  .list p, .bullets li { position: relative; padding-left: 1.25em; }
+  .list p::before, .bullets li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+  }
+  .slide .body p.note, .note-text {
+    font-size: 20px;
+    color: var(--muted);
+    padding-left: 0;
+  }
+  .slide .body p.note::before { content: none; }
+  /* 一行だけ強く言いたいとき */
+  .slide .body p.punch {
+    margin-top: 22px;
+    padding: 14px 22px;
+    border-left: 3px solid var(--cyan);
+    background: linear-gradient(90deg, var(--accent-soft), transparent 80%);
+    font-weight: 700;
+  }
+  .slide .body p.punch::before { content: none; }
+  /* 注記（左に紫の線）。スライドの下端に寄せる */
+  .memo {
+    margin: auto 0 0;
+    padding: 10px 20px;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    background: var(--accent-soft);
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  /* 注意書き（左にアンバーの線） */
+  .notes {
+    margin: auto 0 0;
+    padding: 10px 20px;
+    border-left: 4px solid var(--amber);
+    border-radius: 0 10px 10px 0;
+    background: rgba(217,119,6,0.08);
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .memo b, .notes b { color: var(--ink); }
+
+  /* SVG はアイコンや線・箱の図に使う。ただし SVG の <text> は Android Chrome の
+     文字自動拡大で巨大化することがあり、text-size-adjust でも止まらない。
+     図の中の文字は SVG ではなく HTML の要素として置くこと */
+
+  /* ---- 種別: statement（扉・締め） ---- */
+  .slide.statement {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 56px 80px 90px;
+  }
+  .slide.statement > * { position: relative; z-index: 1; }
+  .slide.statement .kicker { font-size: 22px; margin-bottom: 22px; }
+  .slide.statement h1.title {
+    font-size: 104px;
+    line-height: 1.15;
+    margin: 0;
+    white-space: nowrap;
+  }
+  /* 章の英語名を薄い輪郭文字で敷く */
+  .slide.statement > .bg-word {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 0;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 176px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(11,20,38,0.06);
+    pointer-events: none;
+    user-select: none;
+  }
+  /* 点滅するブロックカーソル（文字ではなく箱で描く。フォントに左右されない） */
+  .cursor {
+    display: inline-block;
+    width: 0.4em;
+    height: 0.86em;
+    margin-left: 0.14em;
+    vertical-align: -0.06em;
+    background: var(--cyan);
+    animation: blink 1.1s steps(1, end) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  /* 扉の出現: fade + 少し上へ */
+  .slide.statement .kicker,
+  .slide.statement h1.title,
+  .slide.statement .after {
+    animation: rise 600ms var(--ease-out) both;
+  }
+  .slide.statement h1.title { animation-delay: 80ms; }
+  .slide.statement .after { animation-delay: 200ms; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* ---- 種別: cover（表紙） ---- */
+  .slide.cover {
+    --glow-a: radial-gradient(900px 620px at 0% 0%, rgba(124,58,237,0.09), transparent 70%);
+    --glow-b: radial-gradient(820px 560px at 100% 100%, rgba(168,85,247,0.07), transparent 70%);
+    justify-content: center;
+    padding: 84px 96px 90px;
+  }
+  .slide.cover h1.title {
+    font-size: 92px;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 36px;
+  }
+  .slide.cover h1.title .grad { padding-bottom: 0.08em; }
+  .cover-event {
+    font-family: var(--font-mono);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--cyan);
+    margin: 0;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .cover-by {
+    margin: 14px 0 0;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .cover-code {
+    position: absolute;
+    right: 80px;
+    top: 66px;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: rgba(74,85,104,0.55);
+    white-space: pre;
+  }
+  .cover-code .k { color: rgba(124,58,237,0.85); }
+  .cover-code .s { color: rgba(15,118,110,0.75); }
+  .cover-code .n { color: rgba(180,83,9,0.75); }
+
+  /* ---- 種別: 2カラム（本文 + 画像） ---- */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+    flex: 1;
+    align-items: center;
+  }
+  .col-text p {
+    font-size: 26px;
+    line-height: 1.7;
+    color: var(--ink);
+    margin: 0 0 12px;
+  }
+  .two-col.logo-left { grid-template-columns: 2fr 3fr; }
+  .logo-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    align-self: stretch;
+    border-radius: 20px;
+    background: radial-gradient(closest-side, rgba(124,58,237,0.10), transparent);
+  }
+  .app-icon { display: block; width: 260px; height: 260px; border-radius: 22%; box-shadow: 0 14px 36px rgba(11,20,38,0.22); }
+
+  /* ---- 番号つきの 3 行（今日の話・まとめ） ---- */
+  .agenda { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .agenda li {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    align-items: baseline;
+    padding: 20px 28px;
+    border-radius: 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+  }
+  .agenda .no { font-family: var(--font-mono); font-size: 30px; font-weight: 800; color: var(--cyan); }
+  .agenda .head { font-size: 34px; font-weight: 900; line-height: 1.35; }
+  .agenda .sub { display: block; margin-top: 4px; font-size: 24px; color: var(--ink-soft); font-weight: 400; }
+
+  /* ---- 横並びの手順（箱と矢印） ---- */
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr 40px 1fr 40px 1fr 40px 1fr;
+    align-items: stretch;
+    margin-top: 10px;
+  }
+  .step {
+    padding: 20px 18px;
+    min-height: 250px;
+    border: 1px solid var(--card-border);
+    border-top: 4px solid var(--accent);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: var(--shadow);
+  }
+  .step.goal { background: var(--accent-soft); border-color: rgba(124,58,237,0.45); border-top-color: var(--accent); }
+  .step .no { display: block; font-size: 34px; font-weight: 900; line-height: 1; color: var(--cyan); margin-bottom: 14px; }
+  .step p { margin: 0; font-size: 25px; font-weight: 700; line-height: 1.5; }
+  .step .sub { display: block; margin-top: 8px; font-size: 19px; font-weight: 400; color: var(--ink-soft); }
+  .arrow-r { position: relative; align-self: center; height: 3px; margin: 0 6px 0 4px; background: var(--muted); }
+  .arrow-r::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    top: -8px;
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+    border-left: 13px solid var(--muted);
+  }
+
+  /* ---- 頭字語（Nostr とは） ---- */
+  .acronym { margin: 0 0 30px; font-family: var(--font-mono); font-size: 36px; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.01em; }
+  .acronym b { color: var(--accent); font-weight: 800; }
+
+  /* ---- 構成図: HTML の箱と CSS の線で描く（寸法は 1280x720 前提の px） ---- */
+  .arch { position: relative; width: 1120px; height: 400px; }
+  .node {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    background: #fff;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.3;
+    box-shadow: var(--shadow);
+  }
+  .node small { display: block; margin-top: 4px; font-size: 19px; font-weight: 400; color: var(--ink-soft); }
+  .node.me { border: 3px solid var(--accent); background: var(--accent-soft); font-size: 32px; }
+  .node.me small { color: var(--accent-dark); font-weight: 700; font-size: 22px; }
+  .node.relay { position: static; height: 62px; border-color: rgba(15,118,110,0.55); color: var(--teal); font-size: 24px; }
+  .relays { position: absolute; display: flex; flex-direction: column; gap: 14px; }
+  .relays-cap { text-align: center; font-size: 20px; color: var(--ink-soft); }
+  .line { position: absolute; background: var(--muted); }
+  .line.v { width: 3px; margin-left: -1.5px; }
+  .line.h { height: 3px; margin-top: -1.5px; }
+  /* 矢印の先端。left/top は先端の座標 */
+  .ahead { position: absolute; width: 0; height: 0; }
+  .ahead.down { margin-left: -9px; margin-top: -13px; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 13px solid var(--muted); }
+  .ahead.up { margin-left: -9px; border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 13px solid var(--muted); }
+  .ahead.right { margin-top: -9px; margin-left: -13px; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 13px solid var(--muted); }
+  .ahead.left { margin-top: -9px; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-right: 13px solid var(--muted); }
+  .edge-label { position: absolute; font-size: 21px; font-weight: 700; line-height: 1.35; color: var(--ink-soft); text-align: center; }
+  .arch-note { position: absolute; right: 0; bottom: 0; margin: 0; font-size: 20px; color: var(--muted); }
+
+  /* ---- コード / JSON（等幅で大きく） ---- */
+  .code {
+    margin: 0;
+    padding: 22px 28px;
+    border-radius: 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    font-family: var(--font-mono);
+    font-size: 26px;
+    line-height: 1.5;
+    color: var(--ink);
+    white-space: pre;
+    overflow: hidden;
+  }
+  .code.lg { font-size: 30px; }
+  .code .k { color: var(--accent-dark); }     /* キー・キーワード */
+  .code .s { color: var(--teal); }            /* 文字列 */
+  .code .n { color: #b45309; }                /* 数値・真偽値 */
+  .code .p { color: var(--muted); }           /* 記号 */
+  .code .cut { padding: 0 4px; border-radius: 4px; background: rgba(124,58,237,0.14); color: var(--accent-dark); font-weight: 700; }
+  .two-col.json { grid-template-columns: 1.35fr 1fr; gap: 48px; }
+  .side p { margin: 0 0 20px; font-size: 28px; line-height: 1.6; font-weight: 700; }
+  .side p.sub { font-size: 21px; font-weight: 400; color: var(--ink-soft); }
+  .side .cut { padding: 0 4px; border-radius: 4px; background: rgba(124,58,237,0.14); color: var(--accent-dark); font-family: var(--font-mono); font-weight: 700; }
+
+  /* ---- 署名の検証（左 → 右） ---- */
+  .verify {
+    display: grid;
+    grid-template-columns: 230px 40px 1.5fr 40px 1fr 40px 1.1fr;
+    align-items: stretch;
+  }
+  .verify .step { min-height: 178px; display: flex; flex-direction: column; justify-content: center; }
+  .verify .step p { font-size: 23px; }
+  .verify .step code { display: block; margin-bottom: 8px; font-family: var(--font-mono); font-size: 19px; font-weight: 700; line-height: 1.45; color: var(--accent-dark); }
+  .verdict { display: grid; grid-template-columns: max-content 1fr; gap: 14px 20px; align-items: baseline; margin: 56px 0 0; font-size: 24px; line-height: 1.5; }
+  .verdict dt { padding: 2px 14px; border-radius: 8px; font-size: 20px; font-weight: 700; }
+  .verdict dd { margin: 0; }
+  .verdict .yes { color: var(--teal); background: rgba(15,118,110,0.10); }
+  .verdict .no { color: #b45309; background: rgba(217,119,6,0.12); }
+
+  /* ---- リレーとのやりとり（向き + メッセージ） ---- */
+  .wire { display: grid; grid-template-columns: 250px 1fr; gap: 18px 20px; align-items: center; margin-top: 6px; }
+  .wire .dir { font-size: 22px; font-weight: 700; white-space: nowrap; }
+  .wire .dir.out { color: var(--accent-dark); }
+  .wire .dir.in { color: var(--teal); }
+  .wire code {
+    display: block;
+    padding: 14px 22px;
+    border-radius: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    font-family: var(--font-mono);
+    font-size: 28px;
+    white-space: pre;
+  }
+  .wire code .ph { color: var(--muted); }
+
+  /* ---- 表 ---- */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 24px; line-height: 1.45; }
+  .tbl th, .tbl td { padding: 12px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--card-border); }
+  .tbl thead th { font-family: var(--font-mono); font-size: 17px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); border-bottom: 2px solid #cbd5e1; padding-top: 4px; padding-bottom: 8px; }
+  .tbl tbody th { font-weight: 700; white-space: nowrap; }
+  .tbl .mono { font-family: var(--font-mono); }
+  .tbl .kind { font-family: var(--font-mono); font-weight: 700; color: var(--accent-dark); }
+  .tbl a, .tbl .url { color: var(--accent-dark); font-family: var(--font-mono); font-weight: 700; text-decoration: none; }
+  .tbl.roomy { font-size: 26px; }
+  .tbl.roomy th, .tbl.roomy td { padding-top: 20px; padding-bottom: 20px; }
+  .lead-line { margin: 0 0 18px; font-size: 26px; font-weight: 700; }
+  .lead-line b { color: var(--accent-dark); font-family: var(--font-mono); }
+  /* 4 つの設計の比較。Nostr の列だけ地を敷く */
+  .tbl.cmp { font-size: 19px; line-height: 1.4; table-layout: fixed; }
+  .tbl.cmp th, .tbl.cmp td { padding: 9px 12px; }
+  .tbl.cmp thead th { font-family: var(--font-sans); font-size: 18px; letter-spacing: 0; color: var(--ink); }
+  .tbl.cmp tbody th { width: 140px; white-space: normal; font-size: 18px; color: var(--ink-soft); }
+  .tbl.cmp .hl { background: var(--accent-soft); }
+  .tbl.cmp thead .hl { color: var(--accent-dark); }
+
+  /* ---- タイムライン（日付 / 線上の点 / 出来事） ---- */
+  .timeline {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    margin: 0;
+    flex: 1;
+    align-content: center;
+    font-size: 24px;
+    line-height: 1.4;
+  }
+  .timeline dt, .timeline dd { margin: 0; padding: 10px 0; }
+  .timeline dt {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    text-align: right;
+    padding-right: 34px;
+  }
+  .timeline dd {
+    position: relative;
+    padding-left: 40px;
+    border-left: 2px solid rgba(11,20,38,0.12);
+    font-weight: 700;
+  }
+  .timeline dd::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: calc(10px + 0.7em - 7px);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--cyan);
+  }
+  .timeline dt.hot { color: var(--cyan); }
+  .timeline dd.hot { color: var(--accent-dark); }
+  .timeline dd.hot::before {
+    background: var(--accent);
+    border-color: #c4b5fd;
+    box-shadow: 0 0 0 5px rgba(124,58,237,0.18);
+  }
+
+  /* ---- QR ---- */
+  .qr-box {
+    width: 320px;
+    aspect-ratio: 1 / 1;
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px dashed rgba(124,58,237,0.7);
+    border-radius: 18px;
+    background: rgba(124,58,237,0.04);
+    box-shadow: var(--shadow);
+  }
+  .qr-box img { width: 100%; height: 100%; object-fit: contain; background: #fff; border-radius: 12px; padding: 10px; box-sizing: border-box; image-rendering: pixelated; }
+  .qr-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+  .qr-foot { margin: 0; font-size: 22px; color: var(--ink-soft); white-space: nowrap; }
+  .qr-foot b { font-family: var(--font-mono); color: var(--accent-dark); margin-right: 0.4em; }
+  .qr-row { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: start; margin-top: 4px; }
+  .qr-item { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .qr-item .qr-box { width: 296px; }
+  .qr-label { margin: 14px 0 0; font-size: 21px; font-weight: 700; line-height: 1.4; }
+  .qr-label b { display: block; font-size: 24px; color: var(--accent-dark); }
+  .qr-url { margin: 6px 0 0; font-family: var(--font-mono); font-size: 14px; line-height: 1.45; color: var(--muted); word-break: normal; overflow-wrap: anywhere; }
+
+  /* ---- コマンド風の URL ---- */
+  .cmd {
+    font-family: var(--font-mono);
+    font-size: 26px;
+    line-height: 1.5;
+    padding: 14px 22px;
+    border-radius: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    word-break: break-all;
+  }
+  .cmd .prompt { color: var(--lime); margin-right: 0.5em; }
+  .cmd .verb { color: var(--muted); margin-right: 0.5em; }
+  .cmd .url { color: var(--cyan); }
+  .lead { margin: 0 0 18px; font-size: 34px; font-weight: 900; line-height: 1.35; }
+
+  /* ---- 締め ---- */
+  .slide.statement.thanks h1.title { font-size: 88px; }
+  .thanks-tags { margin: 36px 0 0; font-family: var(--font-mono); font-size: 32px; font-weight: 700; color: var(--accent-dark); word-spacing: 0.5em; }
+  .thanks-by { margin: 14px 0 0; font-size: 28px; font-weight: 700; }
+  .thanks-by span { margin-left: 0.5em; font-family: var(--font-mono); color: var(--muted); font-weight: 400; }
+
+  /* =========================================================
+     ツールバー（印刷時は消える）
+     ========================================================= */
+  .toolbar {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 20, 38, 0.92);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    z-index: 100;
+    font-size: 14px;
+  }
+  .toolbar button {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  .toolbar button:hover { background: rgba(255,255,255,0.22); }
+  .toolbar button.primary { background: var(--accent); }
+  .toolbar button.primary:hover { background: var(--accent-dark); }
+  /* left:50% 配置は狭い画面で利用可能幅が半分と計算されるので、折り返しを禁止する */
+  .toolbar, .toolbar button { white-space: nowrap; }
+  @media (max-width: 640px) {
+    .toolbar { bottom: 10px; padding: 6px 10px; gap: 8px; font-size: 12px; }
+    .toolbar button { padding: 6px 10px; font-size: 12px; }
+  }
+  .toolbar .counter {
+    min-width: 50px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* プレゼンモード（1枚ずつ全画面表示） */
+  body.present {
+    background: #05080f;
+    overflow: hidden;
+  }
+  body.present .deck {
+    padding: 0;
+    height: 100vh;
+    justify-content: center;
+  }
+  body.present .frame {
+    display: none;
+    width: min(100vw, calc(100vh * 16 / 9));
+  }
+  body.present .frame.active { display: block; }
+  body.present .slide {
+    border-radius: 0;
+  }
+
+  /* =========================================================
+     印刷（= PDF出力）。1スライド = 1ページ
+     ========================================================= */
+  body.embedded .toolbar { display: none; }   /* stage.html の中ではステージ側のバーを使う */
+  /* ---- 閲覧モード（?preview）。共有用。PDF ビューワーのような見え方にする ---- */
+  body.preview { background: #d9dee5; }
+  body.preview .deck { padding-top: 72px; gap: 40px; }
+  .preview-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    padding: 12px 20px;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    font-size: 14px; color: #0b1426;
+  }
+  .preview-bar .pv-title { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .preview-bar .pv-meta { color: #6b7280; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  body.preview .frame .pageno {
+    position: absolute; top: 100%; right: 0; margin-top: 8px;
+    font-size: 12px; font-weight: 700; color: #6b7280; font-variant-numeric: tabular-nums;
+  }
+  body.preview .slide { box-shadow: 0 2px 12px rgba(0,0,0,0.12); }
+  body.preview #presentBtn, body.preview #fsBtn, body.preview #presenterBtn { display: none; }
+  /* ---- 発表者ビュー（#presenter 付きで開いた別ウィンドウ）---- */
+  body.presenter { background: #0b1426; overflow: hidden; }
+  body.presenter .deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(380px, 28vw, 760px);
+    grid-template-rows: auto 1fr;
+    gap: 20px;
+    height: 100vh;
+    padding: 20px;
+    align-items: start;
+  }
+  body.presenter .frame { display: none; }
+  body.presenter .frame.active {
+    display: block;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: center;
+    width: min(100%, calc((100vh - 40px) * 16 / 9));
+  }
+  body.presenter .frame.next { display: block; grid-column: 2; grid-row: 1; width: 100%; }
+  body.presenter .frame.active::after,
+  body.presenter .frame.next::after {
+    content: "NOW";
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 5;
+    font-size: clamp(12px, 0.75vw, 22px);
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: #fff;
+    background: rgba(11, 20, 38, 0.75);
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  body.presenter .frame.next::after { content: "NEXT"; }
+  body.presenter .toolbar { display: none; }
+  .presenter-panel { grid-column: 2; grid-row: 2; color: #fff; display: flex; flex-direction: column; gap: 14px; }
+  .pp-count { font-size: clamp(22px, 1.4vw, 40px); font-weight: 700; opacity: 0.85; }
+  .pp-count b { font-size: clamp(44px, 2.8vw, 88px); font-weight: 900; }
+  .pp-clock { font-size: clamp(40px, 2.6vw, 84px); font-weight: 900; font-variant-numeric: tabular-nums; }
+  .pp-elapsed { font-size: clamp(20px, 1.3vw, 40px); font-variant-numeric: tabular-nums; display: flex; gap: 12px; align-items: center; }
+  .pp-elapsed button { font: inherit; font-size: clamp(13px, 0.8vw, 24px); color: #fff; background: rgba(255,255,255,0.14); border: none; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .pp-help { font-size: clamp(13px, 0.85vw, 24px); opacity: 0.6; }
+
+  /* 動きを減らす設定では、扉の出現・カーソル点滅・ローディングを止める */
+  @media (prefers-reduced-motion: reduce) {
+    .slide *, .slide *::before, .slide *::after { animation: none !important; }
+  }
+
+  @media print {
+    @page {
+      size: landscape;
+      margin: 0;
+    }
+    /* 白地のグラデーション・グラデーション文字をそのまま PDF に出す */
+    html, body, .slide, .slide * {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    html, body { background: var(--bg); }
+    .slide *, .slide *::before, .slide *::after { animation: none !important; }
+    .toolbar { display: none !important; }
+    .deck {
+      padding: 0;
+      gap: 0;
+    }
+    .frame {
+      width: 1280px;
+      height: 720px;
+      aspect-ratio: auto;
+      page-break-after: always;
+      break-after: page;
+    }
+    .frame:last-child { page-break-after: auto; }
+    .slide {
+      transform: none;
+      border-radius: 0;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;
+      margin: 0;
+    }
+    .slide:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- =============================================================
+     スライド本体
+     ・1枚 = <section class="slide" data-slide="N">
+     ・順番は書いた順。data-slide は目印なので通し番号を振り直すだけでよい
+       （枚数のカウントは JS が自動でやるので total を直す必要はない）
+     ・「▼差し替え」と書いてある箇所が編集ポイント
+     ・本文のスライドは先頭に窓のバー（.win）と章のキッカー（.kicker）を置く
+     ・10 分枠で飛ばすスライドは、キッカーに <span class="option-tag">OPTION</span> を付けている
+     ============================================================= -->
+<div class="deck" id="deck">
+
+  <!-- ========== 1. 表紙 ========== -->
+  <section class="slide cover" data-slide="1">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026</div>
+    <h1 class="title">AI 時代の<br><span class="grad">Nostr アプリの作り方</span></h1>
+    <p class="cover-event">Nostrasia 2026 ・ 2026-11-29</p>
+    <p class="cover-by">Shino3</p>
+    <!-- 飾りのコード片（Nostr のイベント JSON 風） -->
+    <pre class="cover-code" aria-hidden="true">{ <span class="k">"kind"</span>: <span class="n">1</span>, <span class="k">"content"</span>: <span class="s">"Hello, Nostrasia!"</span>, <span class="k">"tags"</span>: [[<span class="s">"t"</span>, <span class="s">"nostrasia2026"</span>]] }</pre>
+  </section>
+
+  <!-- ========== 2. 自己紹介 ========== -->
+  <section class="slide" data-slide="2">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/intro</div>
+    <p class="kicker"><span>//</span> 01 INTRO</p>
+    <h2 class="section-title">自己紹介</h2>
+    <div class="body lg list">
+      <p><span class="grad" style="font-weight: 900;">Shino3</span>（しのさん） <span class="mono accent">@shino3.net</span></p>
+      <p>Bluesky Meetup・Hackathon の運営</p>
+      <p>Nostrism・Trailcast を作っています</p>
+    </div>
+  </section>
+
+  <!-- ========== 3. 今日の話 ========== -->
+  <section class="slide" data-slide="3">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/intro</div>
+    <p class="kicker"><span>//</span> 01 INTRO</p>
+    <h2 class="section-title">今日の話</h2>
+    <ol class="agenda">
+      <li><span class="no">01</span><span class="head">いまの作り方<span class="sub">AI と相談してベータ配布まで</span></span></li>
+      <li><span class="no">02</span><span class="head">作るために読む仕様<span class="sub">NIP-01</span></span></li>
+      <li><span class="no">03</span><span class="head">実例<span class="sub">Nostrism</span></span></li>
+    </ol>
+  </section>
+
+  <!-- ========== 4. 相談からベータ配布まで ========== -->
+  <section class="slide" data-slide="4">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/how-to-build</div>
+    <p class="kicker"><span>//</span> 02 HOW TO BUILD</p>
+    <h2 class="section-title">相談からベータ配布まで</h2>
+    <div class="steps">
+      <div class="step"><span class="no">①</span><p>作りたいものを AI に相談</p></div>
+      <span class="arrow-r" aria-hidden="true"></span>
+      <div class="step"><span class="no">②</span><p>仕様書を詰める<span class="sub">使う NIP を決める</span></p></div>
+      <span class="arrow-r" aria-hidden="true"></span>
+      <div class="step"><span class="no">③</span><p>UI モックを 5 種類ほど作って見比べる</p></div>
+      <span class="arrow-r" aria-hidden="true"></span>
+      <div class="step"><span class="no">④</span><p>良い点を採り、気になる点を直して 1 案に</p></div>
+      <span class="arrow-r" aria-hidden="true"></span>
+      <div class="step goal"><span class="no">⑤</span><p>実装してベータ配布<span class="sub">TestFlight / Play</span></p></div>
+    </div>
+    <p class="notes"><b>AI は古い仕様を書きやすい。</b>NIP は本文を読ませる</p>
+  </section>
+
+  <!-- ========== 5. Nostr とは ========== -->
+  <section class="slide" data-slide="5">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
+    <p class="kicker"><span>//</span> 03 PROTOCOL</p>
+    <h2 class="section-title">Nostr とは</h2>
+    <p class="acronym"><b>N</b>otes and <b>O</b>ther <b>S</b>tuff <b>T</b>ransmitted by <b>R</b>elays</p>
+    <div class="body lg list">
+      <p>プロトコル。登場するのは<span class="grad" style="font-weight: 900;">クライアントとリレー</span></p>
+      <p>ユーザー = 公開鍵、投稿 = 署名つき JSON</p>
+      <p>誰でもリレーを立てられ、誰でもクライアントを作れる</p>
+    </div>
+  </section>
+
+  <!-- ========== 6. 自分で書くのはクライアントだけ（構成図） ========== -->
+  <section class="slide" data-slide="6">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
+    <p class="kicker"><span>//</span> 03 PROTOCOL</p>
+    <h2 class="section-title">自分で書くのはクライアントだけ</h2>
+    <div class="arch">
+      <div class="node" style="left: 0; top: 0; width: 300px; height: 96px;">静的ホスティング<small>HTML / JS を置くだけ</small></div>
+      <div class="node me" style="left: 360px; top: 130px; width: 300px; height: 130px;">クライアント<small>自分で書く</small></div>
+      <div class="relays" style="left: 860px; top: 85px; width: 260px;">
+        <div class="node relay">リレー A</div>
+        <div class="node relay">リレー B</div>
+        <div class="node relay">リレー C</div>
+        <div class="relays-cap">誰かが運営</div>
+      </div>
+      <div class="node" style="left: 0; top: 300px; width: 300px; height: 100px;">署名器<small>NIP-07 の拡張 / NIP-46</small></div>
+
+      <!-- 静的ホスティング → クライアント -->
+      <span class="line h" style="left: 300px; top: 48px; width: 210px;"></span>
+      <span class="line v" style="left: 510px; top: 48px; height: 70px;"></span>
+      <span class="ahead down" style="left: 510px; top: 130px;"></span>
+      <span class="edge-label" style="left: 330px; top: 8px; width: 150px;">配信</span>
+
+      <!-- クライアント ⇄ リレー -->
+      <span class="line h" style="left: 673px; top: 195px; width: 174px;"></span>
+      <span class="ahead left" style="left: 660px; top: 195px;"></span>
+      <span class="ahead right" style="left: 860px; top: 195px;"></span>
+      <span class="edge-label" style="left: 660px; top: 122px; width: 200px;">WebSocket で<br>読み書き</span>
+
+      <!-- 署名器 ⇄ クライアント -->
+      <span class="line h" style="left: 313px; top: 350px; width: 197px;"></span>
+      <span class="line v" style="left: 510px; top: 273px; height: 77px;"></span>
+      <span class="ahead up" style="left: 510px; top: 260px;"></span>
+      <span class="ahead left" style="left: 300px; top: 350px;"></span>
+      <span class="edge-label" style="left: 320px; top: 362px; width: 170px;">署名を頼む</span>
+
+      <p class="arch-note">Web 版の構成例</p>
+    </div>
+  </section>
+
+  <!-- ========== 7. 投稿は 7 フィールドのイベント ========== -->
+  <section class="slide" data-slide="7">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
+    <p class="kicker"><span>//</span> 03 PROTOCOL</p>
+    <h2 class="section-title">投稿は 7 フィールドのイベント</h2>
+    <div class="two-col json">
+<pre class="code"><span class="p">{</span>
+  <span class="k">"id"</span>: <span class="s">"0ba63949<span class="cut">…</span>bb61140f"</span>,
+  <span class="k">"pubkey"</span>: <span class="s">"79be667e<span class="cut">…</span>16f81798"</span>,
+  <span class="k">"created_at"</span>: <span class="n">1700000000</span>,
+  <span class="k">"kind"</span>: <span class="n">1</span>,
+  <span class="k">"tags"</span>: <span class="p">[]</span>,
+  <span class="k">"content"</span>: <span class="s">"Hello, Nostr!"</span>,
+  <span class="k">"sig"</span>: <span class="s">"5d481607<span class="cut">…</span>638fe772"</span>
+<span class="p">}</span></pre>
+      <div class="side">
+        <p>構造は <span class="accent">NIP-01</span>、<br>kind 1 の意味は <span class="accent">NIP-10</span></p>
+        <p class="sub"><span class="cut">…</span> は途中を省略。<br>id と pubkey は 64 桁、sig は 128 桁の 16 進数</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 8. 署名で確かめられること ========== -->
+  <section class="slide" data-slide="8">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
+    <p class="kicker"><span>//</span> 03 PROTOCOL <span class="option-tag">OPTION</span></p>
+    <h2 class="section-title">署名で確かめられること</h2>
+    <div class="verify">
+      <div class="step"><p>受信したイベント</p></div>
+      <span class="arrow-r" aria-hidden="true"></span>
+      <div class="step"><code>[0, pubkey, created_at,<br>&nbsp;kind, tags, content]</code><p>を JSON にして SHA-256</p></div>
+      <span class="arrow-r" aria-hidden="true"></span>
+      <div class="step"><p>id と一致するか</p></div>
+      <span class="arrow-r" aria-hidden="true"></span>
+      <div class="step goal"><p>pubkey で sig を検証<span class="sub">BIP-340</span></p></div>
+    </div>
+    <dl class="verdict">
+      <dt class="yes">分かること</dt><dd>改ざんされていない。この鍵で署名された</dd>
+      <dt class="no">分からないこと</dt><dd>内容の真偽、リレーが全部返したか、古い版かどうか</dd>
+    </dl>
+  </section>
+
+  <!-- ========== 9. リレーから読む ========== -->
+  <section class="slide" data-slide="9">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
+    <p class="kicker"><span>//</span> 03 PROTOCOL</p>
+    <h2 class="section-title">リレーから読む</h2>
+    <div class="wire">
+      <span class="dir out">→ クライアントから</span><code>["REQ","demo",{"kinds":[1],"limit":1}]</code>
+      <span class="dir in">← リレーから</span><code>["EVENT","demo",{ <span class="ph">…さっきのイベント…</span> }]</code>
+      <span class="dir in">← リレーから</span><code>["EOSE","demo"]</code>
+    </div>
+    <p class="memo"><b>EOSE</b> = 保存済みはここまで。購読はそのまま続く</p>
+  </section>
+
+  <!-- ========== 10. リレーへ投稿する ========== -->
+  <section class="slide" data-slide="10">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
+    <p class="kicker"><span>//</span> 03 PROTOCOL <span class="option-tag">OPTION</span></p>
+    <h2 class="section-title">リレーへ投稿する</h2>
+    <div class="wire">
+      <span class="dir out">→ クライアントから</span><code>["EVENT", { <span class="ph">…イベント…</span> }]</code>
+      <span class="dir in">← リレーから</span><code>["OK","0ba63949…",true,""]</code>
+    </div>
+    <p class="notes">拒否のときは <b>false</b> と理由（<span class="mono">blocked:</span> / <span class="mono">rate-limited:</span> など）。受理後の保存はリレー次第</p>
+  </section>
+
+  <!-- ========== 11. フィルタと kind の区分 ========== -->
+  <section class="slide" data-slide="11">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
+    <p class="kicker"><span>//</span> 03 PROTOCOL <span class="option-tag">OPTION</span></p>
+    <h2 class="section-title">フィルタと kind の区分</h2>
+    <p class="lead-line">filter の中は <b>AND</b>、複数の filter は <b>OR</b></p>
+    <table class="tbl">
+      <thead><tr><th>区分</th><th>kind の範囲</th><th>リレーの扱い</th></tr></thead>
+      <tbody>
+        <tr><td class="kind">regular</td><td class="mono">1, 2, 4〜44, 1000〜9999</td><td>保存する想定</td></tr>
+        <tr><td class="kind">replaceable</td><td class="mono">0, 3, 10000〜19999</td><td>pubkey と kind ごとに最新だけ</td></tr>
+        <tr><td class="kind">ephemeral</td><td class="mono">20000〜29999</td><td>保存しない想定</td></tr>
+        <tr><td class="kind">addressable</td><td class="mono">30000〜39999</td><td>kind・pubkey・d タグごとに最新だけ</td></tr>
+      </tbody>
+    </table>
+    <p class="notes">あくまで慣例。リレーの実装で違うことがある</p>
+  </section>
+
+  <!-- ========== 12. 鍵を預けずに署名する ========== -->
+  <section class="slide" data-slide="12">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
+    <p class="kicker"><span>//</span> 03 PROTOCOL</p>
+    <h2 class="section-title">鍵を預けずに署名する</h2>
+<pre class="code lg"><span class="k">const</span> pubkey = <span class="k">await</span> window.nostr.getPublicKey()
+<span class="k">const</span> event  = <span class="k">await</span> window.nostr.signEvent({
+  kind: <span class="n">1</span>, created_at, tags: [], content
+})</pre>
+    <div class="body list" style="margin-top: 26px;">
+      <p>アプリはユーザーの<span class="grad" style="font-weight: 900;">秘密鍵を持たない</span>。パスワードも持たない</p>
+      <p>離れた署名器なら <span class="accent" style="font-weight: 700;">NIP-46</span>、Android の署名アプリなら <span class="accent" style="font-weight: 700;">NIP-55</span></p>
+    </div>
+  </section>
+
+  <!-- ========== 13. 「サーバーなし」の条件 ========== -->
+  <section class="slide" data-slide="13">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
+    <p class="kicker"><span>//</span> 03 PROTOCOL</p>
+    <h2 class="section-title">「サーバーなし」の条件</h2>
+    <div class="body list">
+      <p>リレーは誰かが運営している。保存の保証はなく、拒否もある</p>
+      <p>どのリレーに聞くかがいちばん難しい（NIP-65）</p>
+      <p>検索・通知・メディアは別の仕組みが要る（NIP-50、Blossom など）</p>
+      <p>鍵をなくすと、同じ公開鍵では署名できなくなる</p>
+      <p class="punch">正確には『自分でサーバーサイドを書かなくてよい』</p>
+    </div>
+  </section>
+
+  <!-- ========== 14. 使う NIP を選ぶ ========== -->
+  <section class="slide" data-slide="14">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/reference</div>
+    <p class="kicker"><span>//</span> 04 REFERENCE <span class="option-tag">OPTION</span></p>
+    <h2 class="section-title">使う NIP を選ぶ</h2>
+    <div class="body lg list">
+      <p>短文の投稿アプリなら <span class="grad" style="font-weight: 900;">NIP-01 + NIP-10 + NIP-07</span></p>
+      <p>README の一覧で非推奨（<s>取り消し線</s>）を先に確かめる</p>
+      <p>kind 1 の定義は 2025-01-13 に NIP-10 へ移った</p>
+      <p>一覧 96 件のうち 13 件が非推奨（2026-11-28 時点）</p>
+    </div>
+  </section>
+
+  <!-- ========== 15. どこを読むか ========== -->
+  <section class="slide" data-slide="15">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/reference</div>
+    <p class="kicker"><span>//</span> 04 REFERENCE <span class="option-tag">OPTION</span></p>
+    <h2 class="section-title">どこを読むか</h2>
+    <table class="tbl roomy">
+      <tbody>
+        <tr><th>仕様の正本</th><td><span class="url">github.com/nostr-protocol/nips</span></td></tr>
+        <tr><th>日本語訳</th><td><span class="url">github.com/nostr-jp/nips-ja</span></td></tr>
+        <tr><th>入門</th><td><span class="url">nostr.how</span>（日本語あり）・<span class="url">nostr.org</span></td></tr>
+        <tr><th>人と AI の両方向け</th><td><span class="url">nostrbook.dev</span>（llms.txt あり）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ========== 16. SNS の設計を同じ軸で比べる ========== -->
+  <section class="slide tight" data-slide="16">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/reference</div>
+    <p class="kicker"><span>//</span> 04 REFERENCE <span class="option-tag">OPTION</span></p>
+    <h2 class="section-title">SNS の設計を同じ軸で比べる</h2>
+    <table class="tbl cmp">
+      <thead><tr><th></th><th>中央運営型</th><th>ActivityPub（Mastodon）</th><th>AT Protocol（Bluesky）</th><th class="hl">Nostr</th></tr></thead>
+      <tbody>
+        <tr><th>識別子と検証</th><td>サービス内 ID・事業者が管理</td><td>サーバー上のアカウント・配送元を検証</td><td>DID + ハンドル・リポジトリに署名</td><td class="hl">公開鍵・イベントごとに署名</td></tr>
+        <tr><th>主な保存先</th><td>事業者</td><td>所属サーバーと配送先</td><td>PDS（集約側にも複製）</td><td class="hl">受け入れたリレー</td></tr>
+        <tr><th>障害時と移行</th><td>サービス次第</td><td>フォロワーは移せる。投稿は移らない</td><td>同じ DID で移行できる設計（鍵とデータの控えが要る）</td><td class="hl">同じ鍵で別リレーに投稿できる。過去の投稿はコピーがあれば読める</td></tr>
+        <tr><th>鍵をなくしたとき</th><td>パスワード再設定</td><td>パスワード再設定</td><td>rotation key で復旧できる設計</td><td class="hl">復旧できない</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ========== 17. Nostr の歩み ========== -->
+  <section class="slide" data-slide="17">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/reference</div>
+    <p class="kicker"><span>//</span> 04 REFERENCE <span class="option-tag">OPTION</span></p>
+    <h2 class="section-title">Nostr の歩み</h2>
+    <dl class="timeline">
+      <dt>2018-01</dt><dd>ActivityPub が W3C 勧告に</dd>
+      <dt>2019-12</dt><dd>Twitter が分散型の標準への資金提供を表明（Bluesky）</dd>
+      <dt class="hot">2020-11</dt><dd class="hot">fiatjaf が最初の README を公開。名前は「Profiles (provisory name)」</dd>
+      <dt>2022-10</dt><dd>Bluesky が AT Protocol を発表</dd>
+      <dt class="hot">2022-12</dt><dd class="hot">Jack Dorsey が約 14 BTC を支援と報道</dd>
+      <dt class="hot">2023-01 末</dt><dd class="hot">Damus が App Store の審査を通過。2 月に日本でも話題に</dd>
+    </dl>
+  </section>
+
+  <!-- ========== 18. Nostrism ========== -->
+  <section class="slide" data-slide="18">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nostrism</div>
+    <p class="kicker"><span>//</span> 05 NOSTRISM</p>
+    <h2 class="section-title">Nostrism</h2>
+    <div class="two-col logo-left">
+      <div class="logo-stack">
+        <img class="app-icon" src="images/nostrism-icon.png" alt="Nostrism のアイコン">
+        <!-- ▼差し替え: Nostrism の画面（images/nostrism-screen.png）
+             画面を入れるときは、上のアイコンをこの <img> に置き換える。
+             <img src="images/nostrism-screen.png" alt="Nostrism の画面" style="max-height: 400px; width: auto; border-radius: 16px; box-shadow: var(--shadow);"> -->
+      </div>
+      <div class="col-text">
+        <p class="lead"><span class="grad">デッキ型の Nostr クライアント</span></p>
+        <div class="list">
+          <p>折りたたみスマホ・タブレットで、複数のタイムラインを並べて見られる</p>
+          <p>普通のスマホでも使える</p>
+          <p>Android と iOS で同じ操作感</p>
+        </div>
+        <p class="cmd"><span class="prompt">$</span><span class="verb">open</span><span class="url">nostrism.shino3.net</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 19. ベータ版に参加してください ========== -->
+  <section class="slide tight" data-slide="19">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nostrism</div>
+    <p class="kicker"><span>//</span> 05 NOSTRISM</p>
+    <div class="qr-head">
+      <h2 class="section-title">ベータ版に参加してください</h2>
+      <p class="qr-foot"><b>#nostrism</b>不具合・要望は GitHub の issue へ</p>
+    </div>
+    <div class="qr-row">
+      <div class="qr-item">
+        <div class="qr-box"><img src="images/qr-testflight.png" alt="TestFlight の QR コード"></div>
+        <p class="qr-label"><b>iOS</b>TestFlight</p>
+        <p class="qr-url">testflight.apple.com/join/bpuGkj2G</p>
+      </div>
+      <div class="qr-item">
+        <div class="qr-box"><img src="images/qr-group.png" alt="テスターの Google グループの QR コード"></div>
+        <p class="qr-label"><b>Android ①</b>テスターの Google グループに参加</p>
+        <p class="qr-url">groups.google.com/g/nostrism-testuser</p>
+      </div>
+      <div class="qr-item">
+        <div class="qr-box"><img src="images/qr-play.png" alt="Play ストアの QR コード"></div>
+        <p class="qr-label"><b>Android ②</b>Play ストアで入れる</p>
+        <p class="qr-url">play.google.com/store/apps/details<wbr>?id=net.shino3.nostrism</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 20. まとめ ========== -->
+  <section class="slide" data-slide="20">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/wrap-up</div>
+    <p class="kicker"><span>//</span> 06 WRAP UP</p>
+    <h2 class="section-title">まとめ</h2>
+    <ol class="agenda">
+      <li><span class="no">01</span><span class="head">使う NIP を選び、本文を AI に読ませる</span></li>
+      <li><span class="no">02</span><span class="head">署名と読み書きは NIP-01 の 1 枚から</span></li>
+      <li><span class="no">03</span><span class="head">画面を作って、ベータで配る</span></li>
+    </ol>
+  </section>
+
+  <!-- ========== 21. おわり ========== -->
+  <section class="slide statement thanks" data-slide="21">
+    <span class="bg-word" aria-hidden="true">THANKS</span>
+    <p class="kicker"><span>//</span> 06 WRAP UP</p>
+    <h1 class="title center"><span class="grad">ありがとうございました</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p class="thanks-tags after">#nostrasia2026 #nostrism</p>
+    <p class="thanks-by after">Shino3<span>@shino3.net</span></p>
+  </section>
+
+</div>
+
+<div class="toolbar" id="toolbar">
+  <button id="prevBtn" title="前のスライド (←)">←</button>
+  <span class="counter"><span id="curr">1</span> / <span id="total">1</span></span>
+  <button id="nextBtn" title="次のスライド (→)">→</button>
+  <button id="presentBtn" title="プレゼンモード切替 (F)">プレゼン</button>
+  <button id="fsBtn" title="全画面 (Shift+F)">全画面</button>
+  <button id="presenterBtn" title="発表者ビューを別ウィンドウで開く (P)">発表者</button>
+  <button id="printBtn" class="primary" title="PDF出力 (Ctrl/Cmd+P)">PDF出力</button>
+</div>
+
+<script>
+  // =============================================================
+  // スライドの仕組み（全デッキ共通。template から配っている）
+  //  ・各 .slide を .frame で包み、.frame の実測幅から倍率 --s を決める
+  //  ・投影モード（F / ボタン）: 1 枚ずつ表示
+  //  ・全画面（Shift+F / ボタン）: 投影モード + ブラウザの全画面。Esc で両方抜ける
+  //  ・発表者ビュー（P / ボタン）: 別ウィンドウに「いま」と「次」・時計・経過時間。
+  //    矢印キーは投影側と連動する（postMessage なので file:// でも動く）
+  //  ・data-key="x" のスライドはキー x で直接呼べる
+  //  ・[data-lineup] のリストは → で ● だけを進める（登壇順スライド用）
+  //  ・stage.html の iframe に入れられたときは投影モード固定になり、
+  //    キー操作はすべて親（ステージ）経由で受ける
+  //  ・?preview を付けて開くと閲覧モード（共有用）。PDF ビューワーのように
+  //    題名バーとページ番号が付き、プレゼン系の操作は出さない
+  // =============================================================
+  const isPresenter = location.hash === '#presenter';
+  const isPreview = new URLSearchParams(location.search).has('preview');
+  const body = document.body;
+  const embedded = window.parent !== window;
+  const bus = window.opener || (embedded ? window.parent : null);   // 状態やキーを送る相手
+
+  const slides = document.querySelectorAll('.slide');
+  slides.forEach((s) => {
+    const f = document.createElement('div');
+    f.className = 'frame';
+    s.parentNode.insertBefore(f, s);
+    f.appendChild(s);
+  });
+  const frames = document.querySelectorAll('.frame');
+  const total = slides.length;
+  document.getElementById('total').textContent = total;
+
+  if (isPreview) {
+    body.classList.add('preview');
+    frames.forEach((f, i) => {
+      const n = document.createElement('div');
+      n.className = 'pageno';
+      n.textContent = `${i + 1} / ${total}`;
+      f.appendChild(n);
+    });
+    const bar = document.createElement('div');
+    bar.className = 'preview-bar';
+    bar.innerHTML = `<span class="pv-title"></span><span class="pv-meta">${total} 枚</span>`;
+    bar.querySelector('.pv-title').textContent = document.title;
+    body.insertBefore(bar, body.firstChild);
+  }
+
+  const jumpKeys = {};
+  slides.forEach((s, i) => { const k = s.dataset.key; if (k) jumpKeys[k.toLowerCase()] = i; });
+  function lineupOf(i) { return slides[i].querySelector('[data-lineup]'); }
+  function lineupItems(el) { return el.querySelectorAll('li:not(.divider)'); }
+
+  let current = 0;
+  let present = false;
+  const currEl = document.getElementById('curr');
+
+  // 見えている .frame ごとに倍率を決める（発表者ビューでは「いま」と「次」で幅が違う）
+  function fitScale() {
+    frames.forEach((f) => {
+      const w = f.clientWidth;
+      if (w > 0) f.style.setProperty('--s', w / 1280);
+    });
+  }
+
+  function render() {
+    if (present || isPresenter) {
+      frames.forEach((f, i) => {
+        f.classList.toggle('active', i === current);
+        f.classList.toggle('next', isPresenter && i === current + 1);
+      });
+    }
+    document.querySelectorAll('[data-lineup]').forEach((el) => {
+      const idx = +el.dataset.idx;
+      lineupItems(el).forEach((li, i) => li.classList.toggle('on', i === idx));
+    });
+    fitScale();
+    currEl.textContent = current + 1;
+    if (isPresenter) renderPanel(); else broadcast();
+  }
+
+  function nearestSlide() {
+    const mid = window.scrollY + window.innerHeight / 2;
+    let best = 0, bestDist = Infinity;
+    frames.forEach((f, i) => {
+      const r = f.getBoundingClientRect();
+      const d = Math.abs(r.top + window.scrollY + r.height / 2 - mid);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    return best;
+  }
+
+  function goTo(i) {
+    if (isPresenter) return;
+    current = Math.max(0, Math.min(total - 1, i));
+    if (!present) frames[current].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    render();
+  }
+
+  function go(delta) {
+    if (isPresenter) return;
+    // 登壇順リストの上にいるあいだは、スライドではなく ● を動かす
+    const el = lineupOf(current);
+    if (el) {
+      const len = lineupItems(el).length;
+      const next = (+el.dataset.idx) + delta;
+      if (next >= 0 && next < len) { el.dataset.idx = next; render(); return; }
+    }
+    const target = current + delta;
+    if (target < 0 || target > total - 1) return;
+    const nel = lineupOf(target);
+    if (nel) nel.dataset.idx = delta > 0 ? 0 : lineupItems(nel).length - 1;
+    goTo(target);
+  }
+
+  function togglePresent() {
+    present = !present;
+    body.classList.toggle('present', present);
+    if (present) current = nearestSlide();
+    render();
+  }
+
+  // ---- 全画面 ----
+  function enterFullscreen() {
+    if (!present) togglePresent();
+    const el = document.documentElement;
+    if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  }
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && present) togglePresent();
+  });
+
+  // ---- 発表者ビュー ----
+  let presenterWin = null;
+  function openPresenter() {
+    const url = location.href.split('#')[0] + '#presenter';
+    presenterWin = window.open(url, 'presenter', 'width=1100,height=680');
+    if (!presenterWin) { alert('ポップアップがブロックされました。許可してからもう一度押してください。'); return; }
+    broadcast();
+  }
+  function stateMsg() {
+    return {
+      type: 'state',
+      title: document.title,
+      current,
+      total,
+      lineups: [...document.querySelectorAll('[data-lineup]')].map((el) => el.dataset.idx),
+    };
+  }
+  function broadcast() {
+    const m = stateMsg();
+    if (presenterWin && !presenterWin.closed) presenterWin.postMessage(m, '*');
+    if (embedded) window.parent.postMessage(m, '*');
+  }
+  function send(msg) { if (bus) bus.postMessage(msg, '*'); }
+  function applyState(m) {
+    current = m.current;
+    document.querySelectorAll('[data-lineup]').forEach((el, i) => {
+      if (m.lineups && m.lineups[i] != null) el.dataset.idx = m.lineups[i];
+    });
+    render();
+  }
+  window.addEventListener('message', (e) => {
+    const m = e.data || {};
+    if (isPresenter) { if (m.type === 'state') applyState(m); return; }
+    if (m.type === 'key') handleKey(m.key, !!m.shiftKey);
+    else if (m.type === 'hello') { if (!embedded) presenterWin = e.source; broadcast(); }
+  });
+
+  let panel = null, startedAt = Date.now();
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function tick() {
+    if (!panel) return;
+    const d = new Date();
+    panel.querySelector('.pp-clock').textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    const e = Math.floor((Date.now() - startedAt) / 1000);
+    panel.querySelector('.pp-elapsed span').textContent = `経過 ${pad(Math.floor(e / 60))}:${pad(e % 60)}`;
+  }
+  function renderPanel() {
+    if (!panel) {
+      body.classList.add('presenter');
+      panel = document.createElement('div');
+      panel.className = 'presenter-panel';
+      panel.innerHTML =
+        '<div class="pp-count"></div>' +
+        '<div class="pp-clock"></div>' +
+        '<div class="pp-elapsed"><span></span><button type="button">リセット</button></div>' +
+        '<div class="pp-help">← → で進む（投影側も動く）</div>';
+      document.getElementById('deck').appendChild(panel);
+      panel.querySelector('button').addEventListener('click', () => { startedAt = Date.now(); tick(); });
+      setInterval(tick, 1000);
+    }
+    panel.querySelector('.pp-count').innerHTML =
+      `<b>${current + 1}</b> / ${total}` + (current + 1 < total ? '' : ' ・ 最後');
+    tick();
+  }
+
+  // ---- 操作 ----
+  window.addEventListener('scroll', () => {
+    if (present || isPresenter) return;
+    const best = nearestSlide();
+    if (best !== current) { current = best; currEl.textContent = current + 1; }
+  }, { passive: true });
+  window.addEventListener('resize', fitScale);
+  if (window.ResizeObserver) { const ro = new ResizeObserver(fitScale); frames.forEach((f) => ro.observe(f)); }
+
+  document.getElementById('prevBtn').addEventListener('click', () => go(-1));
+  document.getElementById('nextBtn').addEventListener('click', () => go(1));
+  document.getElementById('presentBtn').addEventListener('click', togglePresent);
+  document.getElementById('fsBtn').addEventListener('click', enterFullscreen);
+  document.getElementById('presenterBtn').addEventListener('click', openPresenter);
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+  // キーの意味づけは 1 か所に。発表者ビューと iframe 内では自分で処理せず親へ送る
+  function handleKey(key, shift) {
+    const k = key.toLowerCase();
+    if (key === 'ArrowRight' || key === ' ' || key === 'PageDown') go(1);
+    else if (key === 'ArrowLeft' || key === 'PageUp') go(-1);
+    else if (k in jumpKeys) goTo(jumpKeys[k]);
+    else if (embedded || isPreview) return;          // F / P / Esc はステージ側が扱う。閲覧モードでは無効
+    else if (k === 'f' && shift) enterFullscreen();
+    else if (k === 'f') togglePresent();
+    else if (k === 'p') openPresenter();
+    else if (key === 'Escape' && present) togglePresent();
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (['ArrowRight', 'ArrowLeft', ' ', 'PageDown', 'PageUp'].includes(e.key)) e.preventDefault();
+    // 発表者ウィンドウからはページ送りのキーだけを投影側へ送る（F / Esc / P で投影側のモードが変わらないように）
+    if (isPresenter) {
+      if (['ArrowRight', 'ArrowLeft', ' ', 'PageDown', 'PageUp'].includes(e.key) || e.key.toLowerCase() in jumpKeys) send({ type: 'key', key: e.key, shiftKey: e.shiftKey });
+      return;
+    }
+    if (embedded) { send({ type: 'key', key: e.key, shiftKey: e.shiftKey }); return; }
+    handleKey(e.key, e.shiftKey);
+  });
+
+  if (isPresenter) body.classList.add('presenter');
+  if (embedded && !isPresenter) { present = true; body.classList.add('present', 'embedded'); }
+  if (bus) send({ type: 'hello' });
+  // 投影側を再読み込みしても発表者ビューが止まらないよう、3 秒ごとに hello を送り直して状態をもらう
+  if (isPresenter && bus) setInterval(() => send({ type: 'hello' }), 3000);
+  render();
+</script>
+
+</body>
+</html>
