@@ -375,7 +375,7 @@
   .thanks-by span { margin-left: 0.5em; font-family: var(--font-mono); color: var(--muted); font-weight: 400; }
 
   /* ---- 作ったもの（リポジトリの一覧）----
-     コミット数の多い順。上の 4 つ（.repo-top）→ 3 列 × 3 行（.repo-mid）→ 3 列 × 3 行（.repo-low）と
+     コミット数の多い順。上の 4 つ（.repo-top）→ 3 列 × 3 行（.repo-mid）→ 3 列 × 4 行（.repo-low）と
      段ごとに文字を小さくする。mid と low は同じ列幅なので縦の位置がそろう */
   .built-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
   .built-head .section-title { margin-bottom: 12px; font-size: 44px; }
@@ -495,6 +495,7 @@
   .said { margin: 14px 0 0; font-size: 23px; line-height: 34px; color: var(--ink); white-space: nowrap; }
   .said .pr { margin-right: 0.6em; font-family: var(--font-mono); font-weight: 800; color: var(--lime); }
   .said .then { margin: 0 0.8em; font-size: 20px; color: var(--muted); }
+  .said .cnt { margin-left: 0.8em; font-size: 20px; color: var(--muted); }   /* 同じ文を送った回数 */
   .nobr { white-space: nowrap; }
   .aside { position: absolute; top: 76px; right: 80px; margin: 0; font-size: 22px; line-height: 1.3; color: var(--ink-soft); }
 
@@ -728,10 +729,11 @@
         <li><span class="nm">nostr-metadata-enhancer</span><span class="ct">23</span></li>
         <li><span class="nm">nostr-flowmeter-batch-on-server</span><span class="ct">21</span></li>
         <li><span class="nm">nostr_pubcha_client</span><span class="ct">20</span></li>
+        <li><span class="nm">OnlineConcierge</span><span class="ct">18</span></li>
         <li><span class="nm">nchan_thread_updater</span><span class="ct">17</span></li>
-        <li><span class="nm">awesome-nostr-apps</span><span class="ct">15</span></li>
     </ol>
     <ol class="repo-low">
+        <li><span class="nm">awesome-nostr-apps</span><span class="ct">15</span></li>
         <li><span class="nm">shriken</span><span class="ct">10</span></li>
         <li><span class="nm">obsidian-nostr-simple-client</span><span class="ct">8</span></li>
         <li><span class="nm">nostr-shrine</span><span class="ct">7</span></li>
@@ -742,7 +744,7 @@
         <li><span class="nm">nostr-key-value-sample</span><span class="ct">2</span></li>
         <li><span class="nm">nostr-key-value-viewer</span><span class="ct">2</span></li>
     </ol>
-    <p class="repo-part"><b>一部に Nostr を含むもの</b>debug-shrine 171 / nostrasia-website 87 / 技術書典 18〜21（計 170）/ bsky-massdriver 41 / events 32 / ほか 41</p>
+    <p class="repo-part"><b>一部に Nostr を含むもの</b>nostrasia-website 87 / 技術書典 18〜21（計 170）/ bsky-massdriver 41 / events 32 / ほか 30</p>
     <p class="repo-note">自分が作者のコミット数（マージを除く）。2026-11-28 時点</p>
   </section>
 
@@ -753,20 +755,20 @@
     <h2 class="section-title">合計</h2>
     <div class="ledger">
       <p class="lb">Nostr のアプリとツール</p>
-      <p class="n"><b>22</b>個</p>
+      <p class="n"><b>23</b>個</p>
       <p class="sl">/</p>
-      <p class="n"><b>1,654</b>コミット</p>
+      <p class="n"><b>1,672</b>コミット</p>
       <p class="lb">一部に Nostr を含むもの</p>
-      <p class="n">+<b>17</b>個</p>
+      <p class="n">+<b>14</b>個</p>
       <p class="sl">/</p>
-      <p class="n"><b>542</b>コミット</p>
+      <p class="n"><b>360</b>コミット</p>
       <span class="rule" aria-hidden="true"></span>
       <p class="total lb">合計</p>
-      <p class="total n"><b>39</b>個</p>
+      <p class="total n"><b>37</b>個</p>
       <p class="total sl">/</p>
-      <p class="total n"><b>2,196</b>コミット</p>
+      <p class="total n"><b>2,032</b>コミット</p>
     </div>
-    <p class="ledger-note">2025 年以降が全体の 75%。Cursor・Codex・Claude で書いた</p>
+    <p class="ledger-note">2025 年以降が全体の 80%。Cursor・Codex・Claude で書いた</p>
     <p class="intro-line">このうち、何度も作り直させたことの話をします</p>
   </section>
 
@@ -803,7 +805,7 @@
         <ul class="ev">
           <li><p>既定リレーが全員共通で <span class="mono">relay.damus.io</span> と <span class="mono">nos.lol</span> の 2 本に固定</p></li>
           <li class="key"><p>設定から消したリレーにつなぎ続ける</p></li>
-          <li><p>authors が約 <b class="num">1,000</b> 件を超え、リレーによっては REQ ごと拒否</p></li>
+          <li><p>再接続のたびに全件を取り直す。モバイル通信が<span class="nobr">月 <b class="num">7.5</b>GB</span></p></li>
           <li><p>動作確認中に、AI が公開リレーへ kind 1 を投稿</p></li>
         </ul>
       </div>
@@ -811,12 +813,12 @@
         <p class="th-label">いまの頼み方</p>
         <ol class="asks">
           <li><span class="q">「直書きのリレーを全部列挙して」</span></li>
-          <li>常設と一時の接続を分ける。<br>一時接続は REQ を閉じたら切る</li>
+          <li>常設と一時の接続を分ける。<br>再接続は since で差分だけ取る</li>
           <li>テストと確認は、手元に立てたリレーでやる</li>
         </ol>
       </div>
     </div>
-    <p class="said"><span class="pr">&gt;</span>「日本のリレーに負荷をかけずに進めたい」</p>
+    <p class="said"><span class="pr">&gt;</span>「リレーの本数削減よりもlimitとsinceで対応できるならそのほうが良さそう」</p>
   </section>
 
   <!-- ========== 7. NIP ========== -->
@@ -832,7 +834,7 @@
         <p class="th-label">起きたこと</p>
         <ul class="ev">
           <li class="key"><p>自分の kind 3 を受け取る前にフォローすると、<span class="nobr">p タグ</span> 1 本で上書き。フォローリストが 1 人になる</p><p class="sub">ミュート・ブックマーク・絵文字リストでも同じ形</p></li>
-          <li><p>返信の e タグが常に reply 1 本。root が付かない</p><p class="sub">NIP-10</p></li>
+          <li><p>返信の e タグが常に reply 1 本。root が付かない</p><p class="sub">NIP-10。ほかのクライアントの開発者からの指摘で分かった</p></li>
           <li><p>kind 6 の e タグにリレー URL がない</p><p class="sub">NIP-18 の MUST</p></li>
           <li><p>署名を確かめる前に kind 5（削除）を適用</p></li>
         </ul>
@@ -846,7 +848,7 @@
         </ol>
       </div>
     </div>
-    <p class="said"><span class="pr">※</span>返信タグの誤りは、ほかのクライアントの開発者からの指摘で分かった</p>
+    <p class="said"><span class="pr">&gt;</span>「最新のNIPを確認してください」<span class="cnt">6 回</span></p>
   </section>
 
   <!-- ========== 8. 見た目 ========== -->
@@ -856,7 +858,7 @@
     <p class="aside">このスライドも紫です</p>
     <div class="th-head">
       <h2 class="section-title">見た目は 1 案で決めない</h2>
-      <p class="stat"><b>12</b>のプロジェクトで<small>同じ指示</small></p>
+      <p class="stat"><small>複数案を出させた</small><b>12</b>回</p>
     </div>
     <div class="th-cols">
       <div class="th-col was">
@@ -877,7 +879,7 @@
         </ol>
       </div>
     </div>
-    <p class="said"><span class="pr">&gt;</span>「デザインを練る必要があります。10パターンぐらい広く考えてほしい。」</p>
+    <p class="said"><span class="pr">&gt;</span>「モック設計がいまのままだとダサいので3パターンぐらい用意しておいてね」</p>
   </section>
 
   <!-- ========== 9. 文言 ========== -->
@@ -920,13 +922,14 @@
     <p class="kicker"><span>//</span> VERIFY</p>
     <div class="th-head">
       <h2 class="section-title">「確認しました」を信じない</h2>
-      <p class="stat"><small>落ちたテストが 1 日に</small><b>2</b>回 main へ</p>
+      <p class="stat"><small>「直っていない」と差し戻し</small><b>7</b>回</p>
     </div>
     <div class="th-cols">
       <div class="th-col was">
         <p class="th-label">起きたこと</p>
         <ul class="ev">
-          <li class="key"><p>テスト結果を grep で判定していて、落ちたテストが main に入った</p></li>
+          <li class="key"><p>「直りました」と言うが、実機では直っていない</p><p class="sub">iOS の IME は 5 回修正</p></li>
+          <li><p>テスト結果を grep で判定していて、落ちたテストが main に入った</p></li>
           <li><p>紹介ページの CSS がアプリに漏れて、本番の画面が崩れた</p><p class="sub">差分のレビューとテストは通っていた</p></li>
         </ul>
       </div>
@@ -934,12 +937,12 @@
         <p class="th-label">いまの頼み方</p>
         <ol class="asks">
           <li><span class="q">「スクリーンショットを撮って、見てからマージして」</span></li>
-          <li>判定は終了コードで</li>
+          <li>実機とテスト版で、自分が確かめてから進める</li>
           <li>作ったのとは別のモデルにレビューさせる</li>
         </ol>
       </div>
     </div>
-    <p class="said"><span class="pr">&gt;</span>「UI壊れてる。修正がおそらく必要です。ちゃんとOpus, Fableで検証した？」</p>
+    <p class="said"><span class="pr">&gt;</span>「実機で検証しましたが治っていないようです。何を修正したの？」</p>
   </section>
 
   <!-- ========== 11. 頼んでいないもの ========== -->
@@ -948,15 +951,15 @@
     <p class="kicker"><span>//</span> SCOPE</p>
     <div class="th-head">
       <h2 class="section-title">頼んでいないものを足させない</h2>
-      <p class="stat"><b>8</b>つのプロジェクトで<small>同じ指摘</small></p>
+      <p class="stat"><small>「消して」「やめて」と言った</small><b>9</b>回</p>
     </div>
     <div class="th-cols">
       <div class="th-col was">
         <p class="th-label">起きたこと</p>
         <ul class="ev">
-          <li class="key"><p>フォロー 0 人のとき、全リレーに kind 1 を要求するフォールバックを足していた</p></li>
-          <li><p>CI のジョブが増え続ける</p></li>
-          <li><p>未実装の画面を「この項目は準備中です」で埋めて出す。サイトには去年の内容が残る</p></li>
+          <li class="key"><p>未ログインのとき、勝手に鍵を生成していた</p></li>
+          <li><p>フォロー 0 人のとき、全リレーに kind 1 を要求するフォールバックを足していた</p></li>
+          <li><p>未実装の画面を「この項目は準備中です」で埋めて出す</p></li>
         </ul>
       </div>
       <div class="th-col ask">
@@ -968,7 +971,7 @@
         </ol>
       </div>
     </div>
-    <p class="said"><span class="pr">&gt;</span>「CIをこんなにぶん回してる理由は何かある？」</p>
+    <p class="said"><span class="pr">&gt;</span>「ログインしていない場合に勝手に鍵を生成していますが、それは禁止です」</p>
   </section>
 
   <!-- ========== 12. まとめ ========== -->
@@ -979,7 +982,7 @@
     <ol class="agenda">
       <li><span class="no">01</span><span class="head">リレーは誰かのサーバー。<br>確認は手元に立てたリレーで</span></li>
       <li><span class="no">02</span><span class="head">NIP は本文を読ませる。<br>見た目は案を並べさせて、自分で決める</span></li>
-      <li><span class="no">03</span><span class="head">「確認しました」は、<br>スクリーンショットと終了コードで確かめる</span></li>
+      <li><span class="no">03</span><span class="head">「確認しました」は、<br>実機とスクリーンショットで確かめる。別のモデルにも見せる</span></li>
     </ol>
   </section>
 
