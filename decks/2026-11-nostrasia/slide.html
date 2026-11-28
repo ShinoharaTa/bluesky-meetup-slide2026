@@ -521,12 +521,15 @@
   .tbl.roomy th, .tbl.roomy td { padding-top: 20px; padding-bottom: 20px; }
   .lead-line { margin: 0 0 18px; font-size: 26px; font-weight: 700; }
   .lead-line b { color: var(--accent-dark); font-family: var(--font-mono); }
-  /* 4 つの設計の比較。Nostr の列だけ地を敷く */
-  .tbl.cmp { font-size: 19px; line-height: 1.4; table-layout: fixed; }
-  .tbl.cmp th, .tbl.cmp td { padding: 9px 12px; }
-  .tbl.cmp thead th { font-family: var(--font-sans); font-size: 18px; letter-spacing: 0; color: var(--ink); }
-  .tbl.cmp tbody th { width: 140px; white-space: normal; font-size: 18px; color: var(--ink-soft); }
+  /* ActivityPub / AT Protocol / Nostr の比較。Nostr の列だけ地を敷く */
+  .tbl.cmp { font-size: 23px; line-height: 1.45; table-layout: fixed; }
+  .tbl.cmp th, .tbl.cmp td { padding: 16px 18px; }
+  .tbl.cmp thead th { font-family: var(--font-sans); font-size: 21px; letter-spacing: 0; color: var(--ink); }
+  .tbl.cmp tbody th { width: 190px; white-space: normal; font-size: 21px; color: var(--ink-soft); }
   .tbl.cmp .hl { background: var(--accent-soft); }
+  .tbl.cmp tbody td.hl { font-weight: 700; }
+  .tbl.cmp thead th { vertical-align: bottom; }
+  .tbl.cmp thead small { display: block; font-size: 18px; color: var(--muted); }
   .tbl.cmp thead .hl { color: var(--accent-dark); }
 
   /* ---- タイムライン（日付 / 線上の点 / 出来事） ---- */
@@ -618,6 +621,62 @@
   .thanks-tags { margin: 36px 0 0; font-family: var(--font-mono); font-size: 32px; font-weight: 700; color: var(--accent-dark); word-spacing: 0.5em; }
   .thanks-by { margin: 14px 0 0; font-size: 28px; font-weight: 700; }
   .thanks-by span { margin-left: 0.5em; font-family: var(--font-mono); color: var(--muted); font-weight: 400; }
+
+  /* ---- 方式ごとの小さな構成図を横に並べる（中央集権型との違い・分散の 3 方式） ----
+     .fig の中は .arch と同じく絶対配置（寸法は px）。箱は .node、線は .line / .ahead を使う */
+  .panels { display: grid; gap: 20px; flex: 1; min-height: 0; }
+  .panels.two { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .panels.three { grid-template-columns: repeat(3, 1fr); }
+  .panel {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 20px 16px;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    background: rgba(248,250,252,0.9);
+  }
+  .panels.three .panel { padding: 14px 16px 16px; }
+  .panel.hl { border: 2px solid var(--accent); background: var(--accent-soft); }
+  .panel-head { margin: 0 0 12px; font-size: 26px; font-weight: 900; line-height: 1.3; white-space: nowrap; }
+  .panel-head small { font-size: 18px; font-weight: 700; color: var(--muted); }
+  .panel.hl .panel-head { color: var(--accent-dark); }
+  .panel-cap { margin: auto 0 0; padding-top: 12px; border-top: 1px dashed #cbd5e1; font-size: 20px; line-height: 1.5; color: var(--ink-soft); }
+  .panel.hl .panel-cap { border-top-color: rgba(124,58,237,0.35); color: var(--ink); font-weight: 700; }
+  .panels.three .panel-cap { font-size: 19px; }
+  .fig { position: relative; flex: none; margin: 0 auto; }
+  .fig .node { padding: 4px 10px; border-radius: 10px; font-size: 20px; font-weight: 700; line-height: 1.25; box-shadow: none; }
+  .fig .node small { margin-top: 2px; font-size: 16px; }
+  .fig .node.relay { position: absolute; height: auto; padding: 4px 6px; font-size: 19px; white-space: nowrap; background: #fff; }
+  .fig .node.user { border-color: var(--accent); color: var(--accent-dark); }
+  .fig .node.user small { color: var(--accent-dark); font-weight: 700; }
+  /* 同じ種類の箱が複数あることを、後ろに重ねた枠で示す */
+  .fig .node.many { box-shadow: 6px -6px 0 -2px #fff, 6px -6px 0 0 #cbd5e1; }
+  /* 事業者のサーバー（中に機能の箱を並べる） */
+  .fig .node.host { justify-content: center; gap: 28px; padding: 14px 18px; border-color: #94a3b8; font-size: 22px; font-weight: 800; }
+  .host-items { display: flex; gap: 12px; width: 100%; }
+  .host-items span { flex: 1; padding: 12px 4px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: var(--card-bg); font-size: 19px; font-weight: 700; }
+  .fig .edge-label { font-size: 18px; }
+  .panel-head .head-note { float: right; margin-top: 8px; font-size: 16px; font-weight: 700; color: var(--teal); }
+
+  /* ---- 署名する単位（方式 / 署名の範囲 / 何に / 誰の鍵か） ---- */
+  .tbl.sigunit { font-size: 22px; line-height: 1.45; }
+  .tbl.sigunit th, .tbl.sigunit td { padding: 16px 16px; vertical-align: middle; }
+  .tbl.sigunit thead th { vertical-align: bottom; padding-top: 0; padding-bottom: 8px; font-family: var(--font-sans); font-size: 17px; letter-spacing: 0.02em; }
+  .tbl.sigunit tbody th { width: 230px; font-size: 23px; line-height: 1.3; }
+  .tbl.sigunit tbody th small { display: block; margin-top: 2px; font-size: 17px; font-weight: 700; color: var(--muted); }
+  .tbl.sigunit td small { display: block; font-size: 19px; color: var(--ink-soft); }
+  .tbl.sigunit .unit-col { width: 150px; }
+  .tbl.sigunit .key-col { width: 320px; }
+  .tbl.sigunit tr.hl th, .tbl.sigunit tr.hl td { background: var(--accent-soft); }
+  .tbl.sigunit tr.hl th { color: var(--accent-dark); }
+  .tbl.sigunit tr.hl td { font-weight: 700; }
+  /* 署名の範囲の図。紫の枠 = 1 つの署名がかかる範囲、灰色 = 中身 */
+  .unit { display: flex; align-items: center; justify-content: flex-start; gap: 8px; height: 58px; }
+  .u-sig { display: flex; flex-direction: column; justify-content: center; gap: 5px; height: 58px; padding: 7px; border: 3px solid var(--accent); border-radius: 9px; background: #fff; }
+  .u-sig.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .u-rec { display: block; height: 9px; border-radius: 3px; background: #cbd5e1; }
+  .u-sig.grid .u-rec { height: auto; border-radius: 4px; }
+  .memo.lg { font-size: 25px; font-weight: 700; color: var(--ink); padding: 14px 24px; }
 
   /* =========================================================
      ツールバー（印刷時は消える）
@@ -806,7 +865,6 @@
      ・10 分枠で飛ばすスライドは、キッカーに <span class="option-tag">OPTION</span> を付けている
      ============================================================= -->
 <div class="deck" id="deck">
-
   <!-- ========== 1. 表紙 ========== -->
   <section class="slide cover" data-slide="1">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026</div>
@@ -835,35 +893,16 @@
     <p class="kicker"><span>//</span> 01 INTRO</p>
     <h2 class="section-title">アジェンダ</h2>
     <ol class="agenda">
-      <li><span class="no">01</span><span class="head">AI 駆動開発の流れ<span class="sub">相談からベータリリースまで</span></span></li>
-      <li><span class="no">02</span><span class="head">Nostr の仕様<span class="sub">NIP-01: Event / 署名 / リレーとの通信</span></span></li>
-      <li><span class="no">03</span><span class="head">実装例: Nostrism<span class="sub">デッキ型クライアント</span></span></li>
+      <li><span class="no">01</span><span class="head">分散の仕組み<span class="sub">中央集権型・ActivityPub・AT Protocol との違い</span></span></li>
+      <li><span class="no">02</span><span class="head">署名の仕組み<span class="sub">Event 単体で検証できる</span></span></li>
+      <li><span class="no">03</span><span class="head">作り方<span class="sub">NIP-01、AI 駆動開発の流れ、Nostrism</span></span></li>
     </ol>
   </section>
 
-  <!-- ========== 4. 相談からベータ配布まで ========== -->
+  <!-- ========== 4. Nostr とは ========== -->
   <section class="slide" data-slide="4">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/how-to-build</div>
-    <p class="kicker"><span>//</span> 02 BUILD</p>
-    <h2 class="section-title">AI 駆動開発の流れ</h2>
-    <div class="steps">
-      <div class="step"><span class="no">①</span><p>作りたいものを AI に相談する</p></div>
-      <span class="arrow-r" aria-hidden="true"></span>
-      <div class="step"><span class="no">②</span><p>仕様書を詰める<span class="sub">使う NIP を選定</span></p></div>
-      <span class="arrow-r" aria-hidden="true"></span>
-      <div class="step"><span class="no">③</span><p>UI モックを 5 案つくって比較</p></div>
-      <span class="arrow-r" aria-hidden="true"></span>
-      <div class="step"><span class="no">④</span><p>良い点・悪い点を反映して 1 案に</p></div>
-      <span class="arrow-r" aria-hidden="true"></span>
-      <div class="step goal"><span class="no">⑤</span><p>実装してベータリリース<span class="sub">TestFlight / Play</span></p></div>
-    </div>
-    <p class="notes"><b>AI は古い仕様で実装しがち。</b>NIP の本文を読ませる</p>
-  </section>
-
-  <!-- ========== 5. Nostr とは ========== -->
-  <section class="slide" data-slide="5">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
-    <p class="kicker"><span>//</span> 03 PROTOCOL</p>
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/decentralized</div>
+    <p class="kicker"><span>//</span> 02 DECENTRALIZED</p>
     <h2 class="section-title">Nostr とは</h2>
     <p class="acronym"><b>N</b>otes and <b>O</b>ther <b>S</b>tuff <b>T</b>ransmitted by <b>R</b>elays</p>
     <div class="body lg list">
@@ -873,10 +912,268 @@
     </div>
   </section>
 
-  <!-- ========== 6. 自分で書くのはクライアントだけ（構成図） ========== -->
-  <section class="slide" data-slide="6">
+  <!-- ========== 5. 中央集権型との違い（左右 2 つの図） ========== -->
+  <section class="slide tight" data-slide="5">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/decentralized</div>
+    <p class="kicker"><span>//</span> 02 DECENTRALIZED</p>
+    <h2 class="section-title">中央集権型との違い</h2>
+    <div class="panels two">
+      <div class="panel">
+        <p class="panel-head">中央集権型</p>
+        <div class="fig" style="width: 480px; height: 300px;">
+          <div class="node host" style="left: 30px; top: 0; width: 420px; height: 196px;">
+            事業者のサーバー
+            <div class="host-items"><span>アカウント</span><span>投稿</span><span>タイムライン</span></div>
+          </div>
+          <div class="node user" style="left: 140px; top: 238px; width: 200px; height: 62px;">ユーザー</div>
+          <!-- ユーザー → 事業者のサーバー -->
+          <span class="line v" style="left: 240px; top: 209px; height: 29px;"></span>
+          <span class="ahead up" style="left: 240px; top: 196px;"></span>
+        </div>
+        <p class="panel-cap">ID もデータも事業者の中。停止・凍結で全部に影響</p>
+      </div>
+      <div class="panel hl">
+        <p class="panel-head">Nostr</p>
+        <div class="fig" style="width: 480px; height: 300px;">
+          <div class="node relay" style="left: 15px; top: 0; width: 130px; height: 56px;">リレー</div>
+          <div class="node relay" style="left: 175px; top: 0; width: 130px; height: 56px;">リレー</div>
+          <div class="node relay" style="left: 335px; top: 0; width: 130px; height: 56px;">リレー</div>
+          <div class="node" style="left: 140px; top: 140px; width: 200px; height: 56px;">クライアント</div>
+          <div class="node user" style="left: 140px; top: 238px; width: 200px; height: 62px;">ユーザー<small>秘密鍵は手元</small></div>
+          <!-- クライアント → 3 つのリレー（縦の幹から横に分ける） -->
+          <span class="line v" style="left: 240px; top: 69px; height: 71px;"></span>
+          <span class="line h" style="left: 80px; top: 98px; width: 320px;"></span>
+          <span class="line v" style="left: 80px; top: 69px; height: 29px;"></span>
+          <span class="line v" style="left: 400px; top: 69px; height: 29px;"></span>
+          <span class="ahead up" style="left: 80px; top: 56px;"></span>
+          <span class="ahead up" style="left: 240px; top: 56px;"></span>
+          <span class="ahead up" style="left: 400px; top: 56px;"></span>
+          <!-- ユーザー → クライアント -->
+          <span class="line v" style="left: 240px; top: 209px; height: 29px;"></span>
+          <span class="ahead up" style="left: 240px; top: 196px;"></span>
+        </div>
+        <p class="panel-cap">ID は鍵ペア。データは自分で選んだ複数のリレー</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 6. 「分散」の 3 方式（3 カラムの構成図。段の位置を揃えている） ========== -->
+  <section class="slide tight" data-slide="6">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/decentralized</div>
+    <p class="kicker"><span>//</span> 02 DECENTRALIZED</p>
+    <h2 class="section-title">「分散」の 3 方式</h2>
+    <div class="panels three">
+      <div class="panel">
+        <p class="panel-head">ActivityPub<small>（Mastodon）</small></p>
+        <div class="fig" style="width: 320px; height: 270px;">
+          <div class="node many" style="left: 60px; top: 0px; width: 200px; height: 42px;">他のサーバー</div>
+          <div class="node" style="left: 60px; top: 152px; width: 200px; height: 42px;">所属サーバー</div>
+          <div class="node user" style="left: 60px; top: 228px; width: 200px; height: 42px;">ユーザー</div>
+          <!-- 所属サーバー ⇄ 他のサーバー -->
+          <span class="line v" style="left: 160px; top: 55px; height: 84px;"></span>
+          <span class="ahead up" style="left: 160px; top: 42px;"></span>
+          <span class="ahead down" style="left: 160px; top: 152px;"></span>
+          <span class="edge-label" style="left: 176px; top: 84px;">連合</span>
+          <!-- ユーザー → 所属サーバー -->
+          <span class="line v" style="left: 160px; top: 207px; height: 21px;"></span>
+          <span class="ahead up" style="left: 160px; top: 194px;"></span>
+        </div>
+        <p class="panel-cap">サーバー同士が連合。<br>アカウントはサーバーに属する</p>
+      </div>
+      <div class="panel">
+        <p class="panel-head">AT Protocol<small>（Bluesky）</small></p>
+        <div class="fig" style="width: 320px; height: 270px;">
+          <div class="node" style="left: 60px; top: 0px; width: 200px; height: 42px;">AppView</div>
+          <div class="node" style="left: 60px; top: 76px; width: 200px; height: 42px;">Relay</div>
+          <div class="node" style="left: 60px; top: 152px; width: 200px; height: 42px;">PDS</div>
+          <div class="node user" style="left: 60px; top: 228px; width: 200px; height: 42px;">ユーザー</div>
+          <!-- ユーザー → PDS → Relay → AppView -->
+          <span class="line v" style="left: 160px; top: 55px; height: 21px;"></span>
+          <span class="ahead up" style="left: 160px; top: 42px;"></span>
+          <span class="line v" style="left: 160px; top: 131px; height: 21px;"></span>
+          <span class="ahead up" style="left: 160px; top: 118px;"></span>
+          <span class="line v" style="left: 160px; top: 207px; height: 21px;"></span>
+          <span class="ahead up" style="left: 160px; top: 194px;"></span>
+        </div>
+        <p class="panel-cap">データは PDS、集約は<br>Relay / AppView。ID は DID</p>
+      </div>
+      <div class="panel hl">
+        <p class="panel-head">Nostr<span class="head-note">リレー同士はつながらない</span></p>
+        <div class="fig" style="width: 320px; height: 270px;">
+          <div class="node relay" style="left: 0; top: 0px; width: 96px; height: 42px;">リレー A</div>
+          <div class="node relay" style="left: 112px; top: 0px; width: 96px; height: 42px;">リレー B</div>
+          <div class="node relay" style="left: 224px; top: 0px; width: 96px; height: 42px;">リレー C</div>
+          <div class="node" style="left: 60px; top: 152px; width: 200px; height: 42px;">クライアント</div>
+          <div class="node user" style="left: 60px; top: 228px; width: 200px; height: 42px;">ユーザー</div>
+          <!-- クライアント ⇄ リレー A / B / C -->
+          <span class="line h" style="left: 48px; top: 97px; width: 224px;"></span>
+          <span class="line v" style="left: 48px; top: 55px; height: 42px;"></span>
+          <span class="line v" style="left: 160px; top: 55px; height: 84px;"></span>
+          <span class="line v" style="left: 272px; top: 55px; height: 42px;"></span>
+          <span class="ahead up" style="left: 48px; top: 42px;"></span>
+          <span class="ahead up" style="left: 160px; top: 42px;"></span>
+          <span class="ahead up" style="left: 272px; top: 42px;"></span>
+          <span class="ahead down" style="left: 160px; top: 152px;"></span>
+          <!-- ユーザー → クライアント -->
+          <span class="line v" style="left: 160px; top: 207px; height: 21px;"></span>
+          <span class="ahead up" style="left: 160px; top: 194px;"></span>
+        </div>
+        <p class="panel-cap">クライアントが複数のリレーに直接つなぐ。ID は公開鍵</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 7. ActivityPub / AT Protocol との比較（3 列。Nostr の列だけ地を敷く） ========== -->
+  <section class="slide tight" data-slide="7">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/decentralized</div>
+    <p class="kicker"><span>//</span> 02 DECENTRALIZED</p>
+    <h2 class="section-title">ActivityPub / AT Protocol との比較</h2>
+    <table class="tbl cmp">
+      <thead><tr><th></th><th>ActivityPub<small>（Mastodon）</small></th><th>AT Protocol<small>（Bluesky）</small></th><th class="hl">Nostr</th></tr></thead>
+      <tbody>
+        <tr><th>識別子</th><td class="mono">@user@server</td><td>DID + ハンドル</td><td class="hl">公開鍵（npub）</td></tr>
+        <tr><th>データの保存先</th><td>所属サーバーと配送先</td><td>PDS のリポジトリ</td><td class="hl">自分で選んだリレー</td></tr>
+        <tr><th>サーバー停止時</th><td>そのサーバーのアカウントが使えない</td><td>別の PDS へ移行できる設計</td><td class="hl">別のリレーで継続</td></tr>
+        <tr><th>鍵の紛失</th><td>パスワード再設定</td><td>rotation key で復旧できる設計</td><td class="hl">復旧できない</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ========== 8. 投稿は 7 フィールドのイベント ========== -->
+  <section class="slide" data-slide="8">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/signature</div>
+    <p class="kicker"><span>//</span> 03 SIGNATURE</p>
+    <h2 class="section-title">Event の構造</h2>
+    <div class="two-col json">
+<pre class="code"><span class="p">{</span>
+  <span class="k">"id"</span>: <span class="s">"0ba63949<span class="cut">…</span>bb61140f"</span>,
+  <span class="k">"pubkey"</span>: <span class="s">"79be667e<span class="cut">…</span>16f81798"</span>,
+  <span class="k">"created_at"</span>: <span class="n">1700000000</span>,
+  <span class="k">"kind"</span>: <span class="n">1</span>,
+  <span class="k">"tags"</span>: <span class="p">[]</span>,
+  <span class="k">"content"</span>: <span class="s">"Hello, Nostr!"</span>,
+  <span class="k">"sig"</span>: <span class="s">"5d481607<span class="cut">…</span>638fe772"</span>
+<span class="p">}</span></pre>
+      <div class="side">
+        <p>構造は <span class="accent">NIP-01</span>、<br>kind 1 の定義は <span class="accent">NIP-10</span></p>
+        <p class="sub"><span class="cut">…</span> は途中を省略。<br>id と pubkey は 64 桁、sig は 128 桁の 16 進数</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 9. 署名で確かめられること ========== -->
+  <section class="slide" data-slide="9">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/signature</div>
+    <p class="kicker"><span>//</span> 03 SIGNATURE</p>
+    <h2 class="section-title">id と署名の検証</h2>
+    <div class="verify">
+      <div class="step"><p>受信したイベント</p></div>
+      <span class="arrow-r" aria-hidden="true"></span>
+      <div class="step"><code>[0, pubkey, created_at,<br>&nbsp;kind, tags, content]</code><p>を JSON にして SHA-256</p></div>
+      <span class="arrow-r" aria-hidden="true"></span>
+      <div class="step"><p>id と一致するか</p></div>
+      <span class="arrow-r" aria-hidden="true"></span>
+      <div class="step goal"><p>pubkey で sig を検証<span class="sub">BIP-340</span></p></div>
+    </div>
+    <dl class="verdict">
+      <dt class="yes">検証できる</dt><dd>改ざんされていない。この鍵で署名された</dd>
+      <dt class="no">検証できない</dt><dd>内容の真偽、リレーが全件返したか、最新版かどうか</dd>
+    </dl>
+  </section>
+
+  <!-- ========== 10. 署名する単位の違い（Nostr の行を強調） ========== -->
+  <section class="slide" data-slide="10">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/signature</div>
+    <p class="kicker"><span>//</span> 03 SIGNATURE</p>
+    <h2 class="section-title">署名する単位の違い</h2>
+    <table class="tbl sigunit">
+      <thead><tr><th>方式</th><th class="unit-col">署名の範囲（紫の枠）</th><th>何に署名するか</th><th class="key-col">誰の鍵か</th></tr></thead>
+      <tbody>
+        <tr>
+          <th>ActivityPub<small>Mastodon</small></th>
+          <td><span class="unit" aria-hidden="true"><span class="u-sig" style="width: 124px;"><i class="u-rec" style="width: 60%; background: #94a3b8;"></i><i class="u-rec"></i><i class="u-rec"></i></span></span></td>
+          <td>サーバー間の HTTP リクエストに署名<small>（HTTP Signatures）</small></td>
+          <td>鍵はサーバーが保持</td>
+        </tr>
+        <tr>
+          <th>AT Protocol<small>Bluesky</small></th>
+          <td><span class="unit" aria-hidden="true"><span class="u-sig grid" style="width: 124px;"><i class="u-rec"></i><i class="u-rec"></i><i class="u-rec"></i><i class="u-rec"></i></span></span></td>
+          <td>リポジトリのコミットに署名</td>
+          <td>署名鍵は通常 PDS が保持</td>
+        </tr>
+        <tr class="hl">
+          <th>Nostr</th>
+          <td><span class="unit" aria-hidden="true"><span class="u-sig" style="width: 36px;"><i class="u-rec"></i><i class="u-rec"></i></span><span class="u-sig" style="width: 36px;"><i class="u-rec"></i><i class="u-rec"></i></span><span class="u-sig" style="width: 36px;"><i class="u-rec"></i><i class="u-rec"></i></span></span></td>
+          <td>Event 1 件ごとに署名</td>
+          <td>鍵はユーザーの手元<small>（NIP-07 / NIP-46 / NIP-55）</small></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="memo lg">どのリレーから届いても、Event 単体で改ざんとなりすましを検証できる</p>
+  </section>
+
+  <!-- ========== 11. リレーから読む ========== -->
+  <section class="slide" data-slide="11">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
-    <p class="kicker"><span>//</span> 03 PROTOCOL</p>
+    <p class="kicker"><span>//</span> 04 PROTOCOL</p>
+    <h2 class="section-title">購読: REQ → EVENT → EOSE</h2>
+    <div class="wire">
+      <span class="dir out">→ クライアントから</span><code>["REQ","demo",{"kinds":[1],"limit":1}]</code>
+      <span class="dir in">← リレーから</span><code>["EVENT","demo",{ <span class="ph">…さっきのイベント…</span> }]</code>
+      <span class="dir in">← リレーから</span><code>["EOSE","demo"]</code>
+    </div>
+    <p class="memo"><b>EOSE</b> = 保存済み Event の終端。以降はリアルタイムで届く</p>
+  </section>
+
+  <!-- ========== 12. リレーへ投稿する ========== -->
+  <section class="slide" data-slide="12">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
+    <p class="kicker"><span>//</span> 04 PROTOCOL <span class="option-tag">OPTION</span></p>
+    <h2 class="section-title">投稿: EVENT → OK</h2>
+    <div class="wire">
+      <span class="dir out">→ クライアントから</span><code>["EVENT", { <span class="ph">…イベント…</span> }]</code>
+      <span class="dir in">← リレーから</span><code>["OK","0ba63949…",true,""]</code>
+    </div>
+    <p class="notes">拒否時は <b>false</b> と理由（<span class="mono">blocked:</span> / <span class="mono">rate-limited:</span> など）。保存の保証はリレー次第</p>
+  </section>
+
+  <!-- ========== 13. フィルタと kind の区分 ========== -->
+  <section class="slide" data-slide="13">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
+    <p class="kicker"><span>//</span> 04 PROTOCOL <span class="option-tag">OPTION</span></p>
+    <h2 class="section-title">filter と kind</h2>
+    <p class="lead-line">filter の中は <b>AND</b>、複数の filter は <b>OR</b></p>
+    <table class="tbl">
+      <thead><tr><th>区分</th><th>kind の範囲</th><th>リレーの扱い</th></tr></thead>
+      <tbody>
+        <tr><td class="kind">regular</td><td class="mono">1, 2, 4〜44, 1000〜9999</td><td>すべて保存</td></tr>
+        <tr><td class="kind">replaceable</td><td class="mono">0, 3, 10000〜19999</td><td>pubkey + kind ごとに最新のみ</td></tr>
+        <tr><td class="kind">ephemeral</td><td class="mono">20000〜29999</td><td>保存しない</td></tr>
+        <tr><td class="kind">addressable</td><td class="mono">30000〜39999</td><td>kind + pubkey + d タグごとに最新のみ</td></tr>
+      </tbody>
+    </table>
+    <p class="notes">仕様上は慣例。リレー実装によって異なる</p>
+  </section>
+
+  <!-- ========== 14. 鍵を預けずに署名する ========== -->
+  <section class="slide" data-slide="14">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
+    <p class="kicker"><span>//</span> 04 PROTOCOL</p>
+    <h2 class="section-title">署名: NIP-07</h2>
+<pre class="code lg"><span class="k">const</span> pubkey = <span class="k">await</span> window.nostr.getPublicKey()
+<span class="k">const</span> event  = <span class="k">await</span> window.nostr.signEvent({
+  kind: <span class="n">1</span>, created_at, tags: [], content
+})</pre>
+    <div class="body list" style="margin-top: 26px;">
+      <p>アプリは<span class="grad" style="font-weight: 900;">秘密鍵を保持しない</span>。パスワード認証も不要</p>
+      <p>リモート署名は <span class="accent" style="font-weight: 700;">NIP-46</span>、Android の署名アプリは <span class="accent" style="font-weight: 700;">NIP-55</span></p>
+    </div>
+  </section>
+
+  <!-- ========== 15. 自分で書くのはクライアントだけ（構成図） ========== -->
+  <section class="slide" data-slide="15">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
+    <p class="kicker"><span>//</span> 04 PROTOCOL</p>
     <h2 class="section-title">実装するのはクライアントだけ</h2>
     <div class="arch">
       <div class="node" style="left: 0; top: 0; width: 300px; height: 96px;">静的ホスティング<small>HTML / JS を置くだけ</small></div>
@@ -912,110 +1209,10 @@
     </div>
   </section>
 
-  <!-- ========== 7. 投稿は 7 フィールドのイベント ========== -->
-  <section class="slide" data-slide="7">
+  <!-- ========== 16. 「サーバーなし」の条件 ========== -->
+  <section class="slide" data-slide="16">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
-    <p class="kicker"><span>//</span> 03 PROTOCOL</p>
-    <h2 class="section-title">Event の構造</h2>
-    <div class="two-col json">
-<pre class="code"><span class="p">{</span>
-  <span class="k">"id"</span>: <span class="s">"0ba63949<span class="cut">…</span>bb61140f"</span>,
-  <span class="k">"pubkey"</span>: <span class="s">"79be667e<span class="cut">…</span>16f81798"</span>,
-  <span class="k">"created_at"</span>: <span class="n">1700000000</span>,
-  <span class="k">"kind"</span>: <span class="n">1</span>,
-  <span class="k">"tags"</span>: <span class="p">[]</span>,
-  <span class="k">"content"</span>: <span class="s">"Hello, Nostr!"</span>,
-  <span class="k">"sig"</span>: <span class="s">"5d481607<span class="cut">…</span>638fe772"</span>
-<span class="p">}</span></pre>
-      <div class="side">
-        <p>構造は <span class="accent">NIP-01</span>、<br>kind 1 の定義は <span class="accent">NIP-10</span></p>
-        <p class="sub"><span class="cut">…</span> は途中を省略。<br>id と pubkey は 64 桁、sig は 128 桁の 16 進数</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 8. 署名で確かめられること ========== -->
-  <section class="slide" data-slide="8">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
-    <p class="kicker"><span>//</span> 03 PROTOCOL <span class="option-tag">OPTION</span></p>
-    <h2 class="section-title">id と署名の検証</h2>
-    <div class="verify">
-      <div class="step"><p>受信したイベント</p></div>
-      <span class="arrow-r" aria-hidden="true"></span>
-      <div class="step"><code>[0, pubkey, created_at,<br>&nbsp;kind, tags, content]</code><p>を JSON にして SHA-256</p></div>
-      <span class="arrow-r" aria-hidden="true"></span>
-      <div class="step"><p>id と一致するか</p></div>
-      <span class="arrow-r" aria-hidden="true"></span>
-      <div class="step goal"><p>pubkey で sig を検証<span class="sub">BIP-340</span></p></div>
-    </div>
-    <dl class="verdict">
-      <dt class="yes">検証できる</dt><dd>改ざんされていない。この鍵で署名された</dd>
-      <dt class="no">検証できない</dt><dd>内容の真偽、リレーが全件返したか、最新版かどうか</dd>
-    </dl>
-  </section>
-
-  <!-- ========== 9. リレーから読む ========== -->
-  <section class="slide" data-slide="9">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
-    <p class="kicker"><span>//</span> 03 PROTOCOL</p>
-    <h2 class="section-title">購読: REQ → EVENT → EOSE</h2>
-    <div class="wire">
-      <span class="dir out">→ クライアントから</span><code>["REQ","demo",{"kinds":[1],"limit":1}]</code>
-      <span class="dir in">← リレーから</span><code>["EVENT","demo",{ <span class="ph">…さっきのイベント…</span> }]</code>
-      <span class="dir in">← リレーから</span><code>["EOSE","demo"]</code>
-    </div>
-    <p class="memo"><b>EOSE</b> = 保存済み Event の終端。以降はリアルタイムで届く</p>
-  </section>
-
-  <!-- ========== 10. リレーへ投稿する ========== -->
-  <section class="slide" data-slide="10">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
-    <p class="kicker"><span>//</span> 03 PROTOCOL <span class="option-tag">OPTION</span></p>
-    <h2 class="section-title">投稿: EVENT → OK</h2>
-    <div class="wire">
-      <span class="dir out">→ クライアントから</span><code>["EVENT", { <span class="ph">…イベント…</span> }]</code>
-      <span class="dir in">← リレーから</span><code>["OK","0ba63949…",true,""]</code>
-    </div>
-    <p class="notes">拒否時は <b>false</b> と理由（<span class="mono">blocked:</span> / <span class="mono">rate-limited:</span> など）。保存の保証はリレー次第</p>
-  </section>
-
-  <!-- ========== 11. フィルタと kind の区分 ========== -->
-  <section class="slide" data-slide="11">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
-    <p class="kicker"><span>//</span> 03 PROTOCOL <span class="option-tag">OPTION</span></p>
-    <h2 class="section-title">filter と kind</h2>
-    <p class="lead-line">filter の中は <b>AND</b>、複数の filter は <b>OR</b></p>
-    <table class="tbl">
-      <thead><tr><th>区分</th><th>kind の範囲</th><th>リレーの扱い</th></tr></thead>
-      <tbody>
-        <tr><td class="kind">regular</td><td class="mono">1, 2, 4〜44, 1000〜9999</td><td>すべて保存</td></tr>
-        <tr><td class="kind">replaceable</td><td class="mono">0, 3, 10000〜19999</td><td>pubkey + kind ごとに最新のみ</td></tr>
-        <tr><td class="kind">ephemeral</td><td class="mono">20000〜29999</td><td>保存しない</td></tr>
-        <tr><td class="kind">addressable</td><td class="mono">30000〜39999</td><td>kind + pubkey + d タグごとに最新のみ</td></tr>
-      </tbody>
-    </table>
-    <p class="notes">仕様上は慣例。リレー実装によって異なる</p>
-  </section>
-
-  <!-- ========== 12. 鍵を預けずに署名する ========== -->
-  <section class="slide" data-slide="12">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
-    <p class="kicker"><span>//</span> 03 PROTOCOL</p>
-    <h2 class="section-title">署名: NIP-07</h2>
-<pre class="code lg"><span class="k">const</span> pubkey = <span class="k">await</span> window.nostr.getPublicKey()
-<span class="k">const</span> event  = <span class="k">await</span> window.nostr.signEvent({
-  kind: <span class="n">1</span>, created_at, tags: [], content
-})</pre>
-    <div class="body list" style="margin-top: 26px;">
-      <p>アプリは<span class="grad" style="font-weight: 900;">秘密鍵を保持しない</span>。パスワード認証も不要</p>
-      <p>リモート署名は <span class="accent" style="font-weight: 700;">NIP-46</span>、Android の署名アプリは <span class="accent" style="font-weight: 700;">NIP-55</span></p>
-    </div>
-  </section>
-
-  <!-- ========== 13. 「サーバーなし」の条件 ========== -->
-  <section class="slide" data-slide="13">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/protocol</div>
-    <p class="kicker"><span>//</span> 03 PROTOCOL</p>
+    <p class="kicker"><span>//</span> 04 PROTOCOL</p>
     <h2 class="section-title">サーバーサイドなしで作れる範囲</h2>
     <div class="body list">
       <p>リレーには運営者がいる。保存は保証されず、拒否もある</p>
@@ -1026,10 +1223,29 @@
     </div>
   </section>
 
-  <!-- ========== 14. 使う NIP を選ぶ ========== -->
-  <section class="slide" data-slide="14">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/reference</div>
-    <p class="kicker"><span>//</span> 04 REFERENCE <span class="option-tag">OPTION</span></p>
+  <!-- ========== 17. 相談からベータ配布まで ========== -->
+  <section class="slide" data-slide="17">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/build</div>
+    <p class="kicker"><span>//</span> 05 BUILD</p>
+    <h2 class="section-title">AI 駆動開発の流れ</h2>
+    <div class="steps">
+      <div class="step"><span class="no">①</span><p>作りたいものを AI に相談する</p></div>
+      <span class="arrow-r" aria-hidden="true"></span>
+      <div class="step"><span class="no">②</span><p>仕様書を詰める<span class="sub">使う NIP を選定</span></p></div>
+      <span class="arrow-r" aria-hidden="true"></span>
+      <div class="step"><span class="no">③</span><p>UI モックを 5 案つくって比較</p></div>
+      <span class="arrow-r" aria-hidden="true"></span>
+      <div class="step"><span class="no">④</span><p>良い点・悪い点を反映して 1 案に</p></div>
+      <span class="arrow-r" aria-hidden="true"></span>
+      <div class="step goal"><span class="no">⑤</span><p>実装してベータリリース<span class="sub">TestFlight / Play</span></p></div>
+    </div>
+    <p class="notes"><b>AI は古い仕様で実装しがち。</b>NIP の本文を読ませる</p>
+  </section>
+
+  <!-- ========== 18. 使う NIP を選ぶ ========== -->
+  <section class="slide" data-slide="18">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/build</div>
+    <p class="kicker"><span>//</span> 05 BUILD <span class="option-tag">OPTION</span></p>
     <h2 class="section-title">NIP の選定</h2>
     <div class="body lg list">
       <p>短文投稿なら <span class="grad" style="font-weight: 900;">NIP-01 + NIP-10 + NIP-07</span></p>
@@ -1039,10 +1255,10 @@
     </div>
   </section>
 
-  <!-- ========== 15. どこを読むか ========== -->
-  <section class="slide" data-slide="15">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/reference</div>
-    <p class="kicker"><span>//</span> 04 REFERENCE <span class="option-tag">OPTION</span></p>
+  <!-- ========== 19. どこを読むか ========== -->
+  <section class="slide" data-slide="19">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/build</div>
+    <p class="kicker"><span>//</span> 05 BUILD <span class="option-tag">OPTION</span></p>
     <h2 class="section-title">仕様とドキュメント</h2>
     <table class="tbl roomy">
       <tbody>
@@ -1054,26 +1270,10 @@
     </table>
   </section>
 
-  <!-- ========== 16. SNS の設計を同じ軸で比べる ========== -->
-  <section class="slide tight" data-slide="16">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/reference</div>
-    <p class="kicker"><span>//</span> 04 REFERENCE <span class="option-tag">OPTION</span></p>
-    <h2 class="section-title">ActivityPub / AT Protocol との比較</h2>
-    <table class="tbl cmp">
-      <thead><tr><th></th><th>中央運営型</th><th>ActivityPub（Mastodon）</th><th>AT Protocol（Bluesky）</th><th class="hl">Nostr</th></tr></thead>
-      <tbody>
-        <tr><th>識別子と検証</th><td>サービス内 ID・事業者が管理</td><td>サーバー上のアカウント・配送元を検証</td><td>DID + ハンドル・リポジトリに署名</td><td class="hl">公開鍵・イベントごとに署名</td></tr>
-        <tr><th>データの保存先</th><td>事業者</td><td>所属サーバーと配送先</td><td>PDS（集約側にも複製）</td><td class="hl">受け入れたリレー</td></tr>
-        <tr><th>障害時・移行</th><td>サービス次第</td><td>フォロワーは移せる。投稿は移らない</td><td>同じ DID で移行できる設計（鍵とデータの控えが要る）</td><td class="hl">同じ鍵で別リレーに投稿できる。過去の投稿はコピーがあれば読める</td></tr>
-        <tr><th>鍵の紛失</th><td>パスワード再設定</td><td>パスワード再設定</td><td>rotation key で復旧できる設計</td><td class="hl">復旧できない</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- ========== 17. Nostr の歩み ========== -->
-  <section class="slide" data-slide="17">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/reference</div>
-    <p class="kicker"><span>//</span> 04 REFERENCE <span class="option-tag">OPTION</span></p>
+  <!-- ========== 20. Nostr の歩み ========== -->
+  <section class="slide" data-slide="20">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/build</div>
+    <p class="kicker"><span>//</span> 05 BUILD <span class="option-tag">OPTION</span></p>
     <h2 class="section-title">Nostr の年表</h2>
     <dl class="timeline">
       <dt>2018-01</dt><dd>ActivityPub が W3C 勧告に</dd>
@@ -1085,10 +1285,10 @@
     </dl>
   </section>
 
-  <!-- ========== 18. Nostrism ========== -->
-  <section class="slide" data-slide="18">
+  <!-- ========== 21. Nostrism ========== -->
+  <section class="slide" data-slide="21">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nostrism</div>
-    <p class="kicker"><span>//</span> 05 NOSTRISM</p>
+    <p class="kicker"><span>//</span> 06 NOSTRISM</p>
     <h2 class="section-title">Nostrism</h2>
     <div class="two-col logo-left">
       <div class="logo-stack">
@@ -1109,10 +1309,10 @@
     </div>
   </section>
 
-  <!-- ========== 19. ベータ版に参加してください ========== -->
-  <section class="slide tight" data-slide="19">
+  <!-- ========== 22. ベータ版に参加してください ========== -->
+  <section class="slide tight" data-slide="22">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nostrism</div>
-    <p class="kicker"><span>//</span> 05 NOSTRISM</p>
+    <p class="kicker"><span>//</span> 06 NOSTRISM</p>
     <div class="qr-head">
       <h2 class="section-title">Nostrism ベータ版</h2>
       <p class="qr-foot"><b>#nostrism</b>不具合・要望は GitHub の issue へ</p>
@@ -1136,22 +1336,22 @@
     </div>
   </section>
 
-  <!-- ========== 20. まとめ ========== -->
-  <section class="slide" data-slide="20">
+  <!-- ========== 23. まとめ ========== -->
+  <section class="slide" data-slide="23">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/wrap-up</div>
-    <p class="kicker"><span>//</span> 06 OUTRO</p>
+    <p class="kicker"><span>//</span> 07 OUTRO</p>
     <h2 class="section-title">まとめ</h2>
     <ol class="agenda">
-      <li><span class="no">01</span><span class="head">NIP は本文を AI に読ませる</span></li>
-      <li><span class="no">02</span><span class="head">最初に読む仕様は NIP-01</span></li>
-      <li><span class="no">03</span><span class="head">実装したらベータリリース</span></li>
+      <li><span class="no">01</span><span class="head">ID は鍵ペア、データは複数のリレー</span></li>
+      <li><span class="no">02</span><span class="head">署名は Event 単位。リレーを信用しなくても検証できる</span></li>
+      <li><span class="no">03</span><span class="head">だからクライアントの実装だけで作れる</span></li>
     </ol>
   </section>
 
-  <!-- ========== 21. おわり ========== -->
-  <section class="slide statement thanks" data-slide="21">
+  <!-- ========== 24. おわり ========== -->
+  <section class="slide statement thanks" data-slide="24">
     <span class="bg-word" aria-hidden="true">THANKS</span>
-    <p class="kicker"><span>//</span> 06 OUTRO</p>
+    <p class="kicker"><span>//</span> 07 OUTRO</p>
     <h1 class="title center"><span class="grad">ありがとうございました</span><span class="cursor" aria-hidden="true"></span></h1>
     <p class="thanks-tags after">#nostrasia2026 #nostrism</p>
     <p class="thanks-by after">Shino3<span>@shino3.net</span></p>
