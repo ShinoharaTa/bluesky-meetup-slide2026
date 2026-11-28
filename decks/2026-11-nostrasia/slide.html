@@ -472,7 +472,7 @@
   .wall-grid .arw { color: var(--muted); }
   .tag {
     position: absolute;
-    top: -12px;
+    top: -14px;
     right: 14px;
     padding: 0 8px;
     border-radius: 6px;
@@ -480,9 +480,9 @@
     background: var(--c);
     color: #fff;
     font-family: var(--font-mono);
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 800;
-    line-height: 18px;
+    line-height: 22px;
     letter-spacing: 0.08em;
   }
   .tag.relay, .tag.nip { --c: var(--teal); }
@@ -543,12 +543,13 @@
   .ba-before { font-size: 20px; line-height: 1.4; color: var(--ink-soft); }
   .ba-after { font-size: 24px; font-weight: 900; line-height: 1.4; }
   /* 自分の言葉（実際に AI に送った文） */
-  .said { margin: 14px 0 0; font-size: 23px; line-height: 34px; color: var(--ink); white-space: nowrap; }
+  .said { margin: 14px 0 0; font-size: 23px; font-weight: 700; line-height: 34px; color: var(--ink); white-space: nowrap; }
+  .said .who { margin-right: 0.3em; }
   .said .pr { margin-right: 0.6em; font-family: var(--font-mono); font-weight: 800; color: var(--lime); }
   .said .then { margin: 0 0.8em; font-size: 20px; color: var(--muted); }
   .said .cnt { margin-left: 0.8em; font-size: 20px; color: var(--muted); }   /* 同じ文を送った回数 */
   .nobr { white-space: nowrap; }
-  .aside { position: absolute; top: 76px; right: 80px; margin: 0; font-size: 22px; line-height: 1.3; color: var(--ink-soft); }
+  .aside { position: absolute; top: 62px; right: 80px; margin: 0; font-size: 28px; font-weight: 700; line-height: 1.3; color: var(--accent); }
 
   /* =========================================================
      ツールバー（印刷時は消える）
@@ -819,7 +820,7 @@
       <p class="total sl">/</p>
       <p class="total n"><b>2,032</b>コミット</p>
     </div>
-    <p class="ledger-note">2025 年以降が全体の 80%。Cursor・Codex・Claude で書いた</p>
+    <p class="ledger-note">2025 年以降が全体の 80%。Cursor・Codex・Claude で書いた。環境構築は毎回一瞬</p>
     <p class="intro-line">作っているあいだに起きたことを話します</p>
   </section>
 
@@ -831,18 +832,18 @@
     <ul class="wall-grid">
       <li><span class="tag nip">NIP</span><p>フォローしたら、<br>フォローリストが<br><span class="big">1</span> 人になった</p></li>
       <li><span class="tag ui">UI</span><p>放っておくと、<br><span class="purple">紫</span>になる</p></li>
-      <li><span class="tag verify">VERIFY</span><p>テストが、<br>公開リレーに<br>投稿していた</p></li>
-      <li><span class="tag relay">RELAY</span><p>月の通信量が<br><span class="big">7.5</span>GB</p></li>
+      <li><span class="tag scope">SCOPE</span><p>テーマストアに、<br>他人の名前の<br>サンプルが入っていた</p></li>
+      <li><span class="tag relay">RELAY</span><p>モバイル通信が<br>月 <span class="big">7.5</span>GB</p></li>
       <li><span class="tag scope">SCOPE</span><p>ログインして<br>いないのに、<br>鍵が生成されていた</p></li>
-      <li><span class="tag verify">VERIFY</span><p>「直りました」<br><span class="arw">→</span> 直っていない<br>（<span class="big">5</span> 回）</p></li>
+      <li><span class="tag verify">VERIFY</span><p>「直りました」<br><span class="arw">→</span> 直っていない<br>（<span class="big">7</span> 回）</p></li>
       <li><span class="tag relay">RELAY</span><p>消したはずの<br>リレーに、<br>つながっている</p></li>
       <li><span class="tag copy">COPY</span><p>未実装の画面に<br>「この項目は<br>準備中です」</p></li>
       <li><span class="tag ui">UI</span><p>フォントサイズが<br><span class="big">17</span> 種類あった</p></li>
       <li><span class="tag copy">COPY</span><p>コミットの題が<br>「強化」「改善」<br>「最適化」</p></li>
-      <li><span class="tag ui">UI</span><p>カスタム絵文字だけ<br><span class="big">77</span>% の大きさ</p></li>
-      <li><span class="tag scope">SCOPE</span><p>テーマストアに、<br>知らないサンプルが<br>入っていた</p></li>
+      <li><span class="tag scope">SCOPE</span><p>フォロー <span class="big">0</span> 人だと、<br>全世界の投稿が<br>流れてきた</p></li>
+      <li><span class="tag relay">RELAY</span><p>動作確認で、<br>公開リレーに<br>投稿していた</p></li>
     </ul>
-    <p class="wall-next">このうち、何度も言ったことが <b>6</b> つあります</p>
+    <p class="wall-next">分けると、何度も言ったことは <b>6</b> つでした</p>
   </section>
 
   <!--
@@ -855,15 +856,16 @@
     <p class="kicker"><span>//</span> RELAY</p>
     <div class="th-head">
       <h2 class="section-title">リレーは誰かのサーバー</h2>
-      <p class="stat"><small>消したリレーへの再接続が 3 か月で</small><b>3</b>回</p>
+      <p class="stat"><small>モバイル通信が月</small><b>7.5</b>GB</p>
     </div>
     <div class="th-cols">
       <div class="th-col was">
         <p class="th-label">起きたこと</p>
         <ul class="ev">
-          <li><p>既定リレーが全員共通で <span class="mono">relay.damus.io</span> と <span class="mono">nos.lol</span> の 2 本に固定</p></li>
-          <li class="key"><p>設定から消したリレーにつなぎ続ける</p></li>
-          <li><p>再接続のたびに全件を取り直す。モバイル通信が<span class="nobr">月 <b class="num">7.5</b>GB</span></p></li>
+          <li><p>AI が書く既定リレーは、毎回 <span class="mono">relay.damus.io</span> と <span class="mono">nos.lol</span></p></li>
+          <li><p>設定から消したリレーにつなぎ続ける</p><p class="sub">3 か月で 3 回</p></li>
+          <li class="key"><p>再接続のたびに全件を取り直す。モバイル通信が<span class="nobr">月 <b class="num">7.5</b>GB</span></p></li>
+          <li><p>見た目の確認中に、使い捨ての鍵で公開リレーへ <span class="nobr">kind 1</span> を発行</p></li>
         </ul>
       </div>
       <div class="th-col ask">
@@ -875,7 +877,7 @@
         </ol>
       </div>
     </div>
-    <p class="said"><span class="pr">&gt;</span>「リレーの本数削減よりもlimitとsinceで対応できるならそのほうが良さそう」</p>
+    <p class="said"><span class="who">私</span><span class="pr">&gt;</span>「リレーの本数削減よりもlimitとsinceで対応できるならそのほうが良さそう」</p>
   </section>
 
   <!-- ========== 7. NIP ========== -->
@@ -900,11 +902,11 @@
         <ol class="asks">
           <li><span class="q">「実装の前に NIP の本文を読んで、MUST / SHOULD を引用して」</span></li>
           <li>発行する全 kind を表にして、必須タグと突き合わせる</li>
-          <li>replaceable な Event は、書く前に最新版を取り直す。取れなければ発行しない</li>
+          <li>replaceable event は、書く前に最新版を取り直す。取れなければ発行しない</li>
         </ol>
       </div>
     </div>
-    <p class="said"><span class="pr">&gt;</span>「最新のNIPを確認してください」<span class="cnt">6 回</span></p>
+    <p class="said"><span class="who">私</span><span class="pr">&gt;</span>「最新のNIPを確認してください」<span class="cnt">同じ趣旨で 6 回</span></p>
   </section>
 
   <!-- ========== 8. 見た目 ========== -->
@@ -934,7 +936,7 @@
         </ol>
       </div>
     </div>
-    <p class="said"><span class="pr">&gt;</span>「モック設計がいまのままだとダサいので3パターンぐらい用意しておいてね」</p>
+    <p class="said"><span class="who">私</span><span class="pr">&gt;</span>「モック設計がいまのままだとダサいので3パターンぐらい用意しておいてね」</p>
   </section>
 
   <!-- ========== 9. 文言 ========== -->
@@ -968,7 +970,7 @@
         </ol>
       </div>
     </div>
-    <p class="said"><span class="pr">&gt;</span>「AIの推論らしさが残ってしまっている」<span class="then">→ 5 分後</span>「一般化しすぎると技術系の登壇っぽさ消える」</p>
+    <p class="said"><span class="who">私</span><span class="pr">&gt;</span>「AIの推論らしさが残ってしまっている」<span class="then">→ 5 分後</span>「一般化しすぎると技術系の登壇っぽさ消える」</p>
   </section>
 
   <!-- ========== 10. 確認 ========== -->
@@ -997,7 +999,7 @@
         </ol>
       </div>
     </div>
-    <p class="said"><span class="pr">&gt;</span>「実機で検証しましたが治っていないようです。何を修正したの？」</p>
+    <p class="said"><span class="who">私</span><span class="pr">&gt;</span>「実機で検証しましたが治っていないようです。何を修正したの？」</p>
   </section>
 
   <!-- ========== 11. 頼んでいないもの ========== -->
@@ -1014,6 +1016,7 @@
         <ul class="ev">
           <li class="key"><p>未ログインのとき、勝手に鍵を生成していた</p></li>
           <li><p>フォロー 0 人のとき、全リレーに kind 1 を要求するフォールバックを足していた</p></li>
+          <li><p>テーマストアに、他人の名前のサンプルが入っていた</p></li>
           <li><p>未実装の画面を「この項目は準備中です」で埋めて出す</p></li>
         </ul>
       </div>
@@ -1022,11 +1025,11 @@
         <ol class="asks">
           <li><span class="q">「頼んでいない仕組みを足すときは、先に理由を 1 行で書いて」</span></li>
           <li>私が確定と言っていない項目は「未定」と書かせる</li>
-          <li>前の版の内容を引き継がせない</li>
+          <li>フォローが空なら REQ を出さない</li>
         </ol>
       </div>
     </div>
-    <p class="said"><span class="pr">&gt;</span>「ログインしていない場合に勝手に鍵を生成していますが、それは禁止です」</p>
+    <p class="said"><span class="who">私</span><span class="pr">&gt;</span>「ログインしていない場合に勝手に鍵を生成していますが、それは禁止です」</p>
   </section>
 
   <!-- ========== 12. 結論 ========== -->
