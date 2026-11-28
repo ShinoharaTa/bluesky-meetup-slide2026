@@ -439,7 +439,9 @@
   .node.me small { color: var(--accent-dark); font-weight: 700; font-size: 22px; }
   .node.relay { position: static; height: 62px; border-color: rgba(15,118,110,0.55); color: var(--teal); font-size: 24px; }
   .relays { position: absolute; display: flex; flex-direction: column; gap: 14px; }
-  .relays-cap { text-align: center; font-size: 20px; color: var(--ink-soft); }
+  .relays-cap { text-align: center; font-size: 20px; color: var(--ink); }
+  /* 同じ役割の箱をまとめる薄い枠。矢印は枠に当てる */
+  .relays.group { padding: 16px; border: 2px solid rgba(15,118,110,0.28); border-radius: 18px; background: rgba(15,118,110,0.04); }
   .line { position: absolute; background: var(--muted); }
   .line.v { width: 3px; margin-left: -1.5px; }
   .line.h { height: 3px; margin-top: -1.5px; }
@@ -450,7 +452,7 @@
   .ahead.right { margin-top: -9px; margin-left: -13px; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 13px solid var(--muted); }
   .ahead.left { margin-top: -9px; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-right: 13px solid var(--muted); }
   .edge-label { position: absolute; font-size: 21px; font-weight: 700; line-height: 1.35; color: var(--ink-soft); text-align: center; }
-  .arch-note { position: absolute; right: 0; bottom: 0; margin: 0; font-size: 20px; color: var(--muted); }
+  .arch-note { position: absolute; right: 0; bottom: 0; margin: 0; font-size: 20px; color: var(--ink); }
 
   /* ---- コード / JSON（等幅で大きく） ---- */
   .code {
@@ -522,14 +524,16 @@
   .lead-line { margin: 0 0 18px; font-size: 26px; font-weight: 700; }
   .lead-line b { color: var(--accent-dark); font-family: var(--font-mono); }
   /* ActivityPub / AT Protocol / Nostr の比較。Nostr の列だけ地を敷く */
-  .tbl.cmp { font-size: 23px; line-height: 1.45; table-layout: fixed; }
-  .tbl.cmp th, .tbl.cmp td { padding: 16px 18px; }
+  .tbl.cmp { font-size: 23px; line-height: 1.4; table-layout: fixed; }
+  .tbl.cmp th, .tbl.cmp td { padding: 11px 18px; }
+  .tbl.cmp thead th:first-child { width: 190px; }
   .tbl.cmp thead th { font-family: var(--font-sans); font-size: 21px; letter-spacing: 0; color: var(--ink); }
   .tbl.cmp tbody th { width: 190px; white-space: normal; font-size: 21px; color: var(--ink-soft); }
   .tbl.cmp .hl { background: var(--accent-soft); }
   .tbl.cmp tbody td.hl { font-weight: 700; }
-  .tbl.cmp thead th { vertical-align: bottom; }
-  .tbl.cmp thead small { display: block; font-size: 18px; color: var(--muted); }
+  .tbl.cmp thead th { vertical-align: bottom; padding-top: 0; padding-bottom: 8px; }
+  .tbl.cmp thead small { display: block; font-size: 20px; color: var(--muted); }
+  .tbl.cmp td small { display: block; margin-top: 2px; font-size: 20px; line-height: 1.4; color: var(--ink-soft); font-weight: 400; }
   .tbl.cmp thead .hl { color: var(--accent-dark); }
 
   /* ---- タイムライン（日付 / 線上の点 / 出来事） ---- */
@@ -593,6 +597,7 @@
   .qr-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
   .qr-foot { margin: 0; font-size: 22px; color: var(--ink-soft); white-space: nowrap; }
   .qr-foot b { font-family: var(--font-mono); color: var(--accent-dark); margin-right: 0.4em; }
+  .qr-foot .repo { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: 16px; color: var(--muted); text-align: right; }
   .qr-row { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: start; margin-top: 4px; }
   .qr-item { display: flex; flex-direction: column; align-items: center; text-align: center; }
   .qr-item .qr-box { width: 296px; }
@@ -642,7 +647,8 @@
   .panel.hl .panel-head { color: var(--accent-dark); }
   .panel-cap { margin: auto 0 0; padding-top: 12px; border-top: 1px dashed #cbd5e1; font-size: 20px; line-height: 1.5; color: var(--ink-soft); }
   .panel.hl .panel-cap { border-top-color: rgba(124,58,237,0.35); color: var(--ink); font-weight: 700; }
-  .panels.three .panel-cap { font-size: 19px; }
+  .panels.three .fig .node { padding-top: 2px; padding-bottom: 2px; }
+  .panels.three .panel-cap { font-size: 22px; line-height: 1.45; color: var(--ink); }
   .fig { position: relative; flex: none; margin: 0 auto; }
   .fig .node { padding: 4px 10px; border-radius: 10px; font-size: 20px; font-weight: 700; line-height: 1.25; box-shadow: none; }
   .fig .node small { margin-top: 2px; font-size: 16px; }
@@ -656,26 +662,28 @@
   .host-items { display: flex; gap: 12px; width: 100%; }
   .host-items span { flex: 1; padding: 12px 4px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: var(--card-bg); font-size: 19px; font-weight: 700; }
   .fig .edge-label { font-size: 18px; }
-  .panel-head .head-note { float: right; margin-top: 8px; font-size: 16px; font-weight: 700; color: var(--teal); }
+  /* 図の下に置く一言（キャプションと同じ大きさ） */
+  .panel-note { margin: 10px 0 0; font-size: 22px; font-weight: 700; line-height: 1.45; text-align: center; color: var(--teal); }
 
   /* ---- 署名する単位（方式 / 署名の範囲 / 何に / 誰の鍵か） ---- */
   .tbl.sigunit { font-size: 22px; line-height: 1.45; }
-  .tbl.sigunit th, .tbl.sigunit td { padding: 16px 16px; vertical-align: middle; }
-  .tbl.sigunit thead th { vertical-align: bottom; padding-top: 0; padding-bottom: 8px; font-family: var(--font-sans); font-size: 17px; letter-spacing: 0.02em; }
-  .tbl.sigunit tbody th { width: 230px; font-size: 23px; line-height: 1.3; }
-  .tbl.sigunit tbody th small { display: block; margin-top: 2px; font-size: 17px; font-weight: 700; color: var(--muted); }
-  .tbl.sigunit td small { display: block; font-size: 19px; color: var(--ink-soft); }
+  .tbl.sigunit th, .tbl.sigunit td { padding: 7px 16px; vertical-align: middle; }
+  .tbl.sigunit thead th { vertical-align: bottom; padding-top: 0; padding-bottom: 8px; font-family: var(--font-sans); font-size: 20px; letter-spacing: 0.02em; }
+  .tbl.sigunit tbody th { width: 180px; font-size: 23px; line-height: 1.3; }
+  .tbl.sigunit tbody th small { display: block; margin-top: 2px; font-size: 20px; font-weight: 700; color: var(--muted); }
+  .tbl.sigunit td small { display: block; font-size: 20px; color: var(--ink-soft); }
   .tbl.sigunit .unit-col { width: 150px; }
-  .tbl.sigunit .key-col { width: 320px; }
+  .tbl.sigunit .key-col { width: 300px; }
   .tbl.sigunit tr.hl th, .tbl.sigunit tr.hl td { background: var(--accent-soft); }
   .tbl.sigunit tr.hl th { color: var(--accent-dark); }
   .tbl.sigunit tr.hl td { font-weight: 700; }
   /* 署名の範囲の図。紫の枠 = 1 つの署名がかかる範囲、灰色 = 中身 */
-  .unit { display: flex; align-items: center; justify-content: flex-start; gap: 8px; height: 58px; }
-  .u-sig { display: flex; flex-direction: column; justify-content: center; gap: 5px; height: 58px; padding: 7px; border: 3px solid var(--accent); border-radius: 9px; background: #fff; }
+  .unit { display: flex; align-items: center; justify-content: flex-start; gap: 8px; height: 50px; }
+  .u-sig { display: flex; flex-direction: column; justify-content: center; gap: 4px; height: 50px; padding: 6px; border: 3px solid var(--accent); border-radius: 9px; background: #fff; }
   .u-sig.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-  .u-rec { display: block; height: 9px; border-radius: 3px; background: #cbd5e1; }
+  .u-rec { display: block; height: 8px; border-radius: 3px; background: #cbd5e1; }
   .u-sig.grid .u-rec { height: auto; border-radius: 4px; }
+  .unit-label { display: block; margin-top: 6px; font-size: 20px; font-weight: 700; line-height: 1.3; white-space: nowrap; color: var(--accent-dark); }
   .memo.lg { font-size: 25px; font-weight: 700; color: var(--ink); padding: 14px 24px; }
 
   /* =========================================================
@@ -926,11 +934,12 @@
             <div class="host-items"><span>アカウント</span><span>投稿</span><span>タイムライン</span></div>
           </div>
           <div class="node user" style="left: 140px; top: 238px; width: 200px; height: 62px;">ユーザー</div>
-          <!-- ユーザー → 事業者のサーバー -->
-          <span class="line v" style="left: 240px; top: 209px; height: 29px;"></span>
+          <!-- ユーザー ⇄ 事業者のサーバー -->
+          <span class="line v" style="left: 240px; top: 209px; height: 16px;"></span>
           <span class="ahead up" style="left: 240px; top: 196px;"></span>
+          <span class="ahead down" style="left: 240px; top: 238px;"></span>
         </div>
-        <p class="panel-cap">ID もデータも事業者の中。停止・凍結で全部に影響</p>
+        <p class="panel-cap">ID もデータも事業者の中。<br>サービス終了や凍結で、まとめて使えなくなる</p>
       </div>
       <div class="panel hl">
         <p class="panel-head">Nostr</p>
@@ -940,19 +949,21 @@
           <div class="node relay" style="left: 335px; top: 0; width: 130px; height: 56px;">リレー</div>
           <div class="node" style="left: 140px; top: 140px; width: 200px; height: 56px;">クライアント</div>
           <div class="node user" style="left: 140px; top: 238px; width: 200px; height: 62px;">ユーザー<small>秘密鍵は手元</small></div>
-          <!-- クライアント → 3 つのリレー（縦の幹から横に分ける） -->
-          <span class="line v" style="left: 240px; top: 69px; height: 71px;"></span>
+          <!-- クライアント ⇄ 3 つのリレー（縦の幹から横に分ける） -->
+          <span class="line v" style="left: 240px; top: 69px; height: 58px;"></span>
           <span class="line h" style="left: 80px; top: 98px; width: 320px;"></span>
           <span class="line v" style="left: 80px; top: 69px; height: 29px;"></span>
           <span class="line v" style="left: 400px; top: 69px; height: 29px;"></span>
           <span class="ahead up" style="left: 80px; top: 56px;"></span>
           <span class="ahead up" style="left: 240px; top: 56px;"></span>
           <span class="ahead up" style="left: 400px; top: 56px;"></span>
-          <!-- ユーザー → クライアント -->
-          <span class="line v" style="left: 240px; top: 209px; height: 29px;"></span>
+          <span class="ahead down" style="left: 240px; top: 140px;"></span>
+          <!-- ユーザー ⇄ クライアント -->
+          <span class="line v" style="left: 240px; top: 209px; height: 16px;"></span>
           <span class="ahead up" style="left: 240px; top: 196px;"></span>
+          <span class="ahead down" style="left: 240px; top: 238px;"></span>
         </div>
-        <p class="panel-cap">ID は鍵ペア。データは自分で選んだ複数のリレー</p>
+        <p class="panel-cap">ID は公開鍵。<br>データは自分で選んだ複数のリレーに置く</p>
       </div>
     </div>
   </section>
@@ -965,60 +976,66 @@
     <div class="panels three">
       <div class="panel">
         <p class="panel-head">ActivityPub<small>（Mastodon）</small></p>
-        <div class="fig" style="width: 320px; height: 270px;">
-          <div class="node many" style="left: 60px; top: 0px; width: 200px; height: 42px;">他のサーバー</div>
-          <div class="node" style="left: 60px; top: 152px; width: 200px; height: 42px;">所属サーバー</div>
-          <div class="node user" style="left: 60px; top: 228px; width: 200px; height: 42px;">ユーザー</div>
+        <div class="fig" style="width: 320px; height: 244px;">
+          <div class="node many" style="left: 60px; top: 0; width: 200px; height: 34px;">他のサーバー</div>
+          <div class="node" style="left: 60px; top: 142px; width: 200px; height: 34px;">所属サーバー</div>
+          <div class="node user" style="left: 60px; top: 210px; width: 200px; height: 34px;">ユーザー</div>
           <!-- 所属サーバー ⇄ 他のサーバー -->
-          <span class="line v" style="left: 160px; top: 55px; height: 84px;"></span>
-          <span class="ahead up" style="left: 160px; top: 42px;"></span>
-          <span class="ahead down" style="left: 160px; top: 152px;"></span>
-          <span class="edge-label" style="left: 176px; top: 84px;">連合</span>
-          <!-- ユーザー → 所属サーバー -->
-          <span class="line v" style="left: 160px; top: 207px; height: 21px;"></span>
-          <span class="ahead up" style="left: 160px; top: 194px;"></span>
+          <span class="line v" style="left: 160px; top: 47px; height: 82px;"></span>
+          <span class="ahead up" style="left: 160px; top: 34px;"></span>
+          <span class="ahead down" style="left: 160px; top: 142px;"></span>
+          <span class="edge-label" style="left: 176px; top: 76px;">連合</span>
+          <!-- ユーザー ⇄ 所属サーバー -->
+          <span class="line v" style="left: 160px; top: 189px; height: 8px;"></span>
+          <span class="ahead up" style="left: 160px; top: 176px;"></span>
+          <span class="ahead down" style="left: 160px; top: 210px;"></span>
         </div>
         <p class="panel-cap">サーバー同士が連合。<br>アカウントはサーバーに属する</p>
       </div>
       <div class="panel">
         <p class="panel-head">AT Protocol<small>（Bluesky）</small></p>
-        <div class="fig" style="width: 320px; height: 270px;">
-          <div class="node" style="left: 60px; top: 0px; width: 200px; height: 42px;">AppView</div>
-          <div class="node" style="left: 60px; top: 76px; width: 200px; height: 42px;">Relay</div>
-          <div class="node" style="left: 60px; top: 152px; width: 200px; height: 42px;">PDS</div>
-          <div class="node user" style="left: 60px; top: 228px; width: 200px; height: 42px;">ユーザー</div>
-          <!-- ユーザー → PDS → Relay → AppView -->
-          <span class="line v" style="left: 160px; top: 55px; height: 21px;"></span>
-          <span class="ahead up" style="left: 160px; top: 42px;"></span>
-          <span class="line v" style="left: 160px; top: 131px; height: 21px;"></span>
-          <span class="ahead up" style="left: 160px; top: 118px;"></span>
-          <span class="line v" style="left: 160px; top: 207px; height: 21px;"></span>
-          <span class="ahead up" style="left: 160px; top: 194px;"></span>
+        <div class="fig" style="width: 320px; height: 244px;">
+          <div class="node" style="left: 60px; top: 0; width: 200px; height: 34px;">AppView</div>
+          <div class="node" style="left: 60px; top: 68px; width: 200px; height: 34px;">Relay</div>
+          <div class="node many" style="left: 60px; top: 142px; width: 200px; height: 34px;">PDS</div>
+          <div class="node user" style="left: 60px; top: 210px; width: 200px; height: 34px;">ユーザー</div>
+          <!-- ユーザー ⇄ PDS ⇄ Relay ⇄ AppView（PDS の上の矢印は、後ろに重ねた枠に当てる） -->
+          <span class="line v" style="left: 160px; top: 47px; height: 8px;"></span>
+          <span class="ahead up" style="left: 160px; top: 34px;"></span>
+          <span class="ahead down" style="left: 160px; top: 68px;"></span>
+          <span class="line v" style="left: 160px; top: 115px; height: 8px;"></span>
+          <span class="ahead up" style="left: 160px; top: 102px;"></span>
+          <span class="ahead down" style="left: 160px; top: 136px;"></span>
+          <span class="line v" style="left: 160px; top: 189px; height: 8px;"></span>
+          <span class="ahead up" style="left: 160px; top: 176px;"></span>
+          <span class="ahead down" style="left: 160px; top: 210px;"></span>
         </div>
-        <p class="panel-cap">データは PDS、集約は<br>Relay / AppView。ID は DID</p>
+        <p class="panel-cap">データは PDS。Relay が集め、<br>AppView が表示用にまとめる。<br>ID は DID</p>
       </div>
       <div class="panel hl">
-        <p class="panel-head">Nostr<span class="head-note">リレー同士はつながらない</span></p>
-        <div class="fig" style="width: 320px; height: 270px;">
-          <div class="node relay" style="left: 0; top: 0px; width: 96px; height: 42px;">リレー A</div>
-          <div class="node relay" style="left: 112px; top: 0px; width: 96px; height: 42px;">リレー B</div>
-          <div class="node relay" style="left: 224px; top: 0px; width: 96px; height: 42px;">リレー C</div>
-          <div class="node" style="left: 60px; top: 152px; width: 200px; height: 42px;">クライアント</div>
-          <div class="node user" style="left: 60px; top: 228px; width: 200px; height: 42px;">ユーザー</div>
+        <p class="panel-head">Nostr</p>
+        <div class="fig" style="width: 320px; height: 244px;">
+          <div class="node relay" style="left: 0; top: 0; width: 96px; height: 34px;">リレー A</div>
+          <div class="node relay" style="left: 112px; top: 0; width: 96px; height: 34px;">リレー B</div>
+          <div class="node relay" style="left: 224px; top: 0; width: 96px; height: 34px;">リレー C</div>
+          <div class="node" style="left: 60px; top: 142px; width: 200px; height: 34px;">クライアント</div>
+          <div class="node user" style="left: 60px; top: 210px; width: 200px; height: 34px;">ユーザー</div>
           <!-- クライアント ⇄ リレー A / B / C -->
-          <span class="line h" style="left: 48px; top: 97px; width: 224px;"></span>
-          <span class="line v" style="left: 48px; top: 55px; height: 42px;"></span>
-          <span class="line v" style="left: 160px; top: 55px; height: 84px;"></span>
-          <span class="line v" style="left: 272px; top: 55px; height: 42px;"></span>
-          <span class="ahead up" style="left: 48px; top: 42px;"></span>
-          <span class="ahead up" style="left: 160px; top: 42px;"></span>
-          <span class="ahead up" style="left: 272px; top: 42px;"></span>
-          <span class="ahead down" style="left: 160px; top: 152px;"></span>
-          <!-- ユーザー → クライアント -->
-          <span class="line v" style="left: 160px; top: 207px; height: 21px;"></span>
-          <span class="ahead up" style="left: 160px; top: 194px;"></span>
+          <span class="line h" style="left: 48px; top: 85px; width: 224px;"></span>
+          <span class="line v" style="left: 48px; top: 47px; height: 38px;"></span>
+          <span class="line v" style="left: 160px; top: 47px; height: 82px;"></span>
+          <span class="line v" style="left: 272px; top: 47px; height: 38px;"></span>
+          <span class="ahead up" style="left: 48px; top: 34px;"></span>
+          <span class="ahead up" style="left: 160px; top: 34px;"></span>
+          <span class="ahead up" style="left: 272px; top: 34px;"></span>
+          <span class="ahead down" style="left: 160px; top: 142px;"></span>
+          <!-- ユーザー ⇄ クライアント -->
+          <span class="line v" style="left: 160px; top: 189px; height: 8px;"></span>
+          <span class="ahead up" style="left: 160px; top: 176px;"></span>
+          <span class="ahead down" style="left: 160px; top: 210px;"></span>
         </div>
-        <p class="panel-cap">クライアントが複数のリレーに直接つなぐ。ID は公開鍵</p>
+        <p class="panel-note">リレー同士の連携は仕様にない</p>
+        <p class="panel-cap">クライアントが複数のリレーに<br>直接つなぐ。ID は公開鍵</p>
       </div>
     </div>
   </section>
@@ -1033,8 +1050,8 @@
       <tbody>
         <tr><th>識別子</th><td class="mono">@user@server</td><td>DID + ハンドル</td><td class="hl">公開鍵（npub）</td></tr>
         <tr><th>データの保存先</th><td>所属サーバーと配送先</td><td>PDS のリポジトリ</td><td class="hl">自分で選んだリレー</td></tr>
-        <tr><th>サーバー停止時</th><td>そのサーバーのアカウントが使えない</td><td>別の PDS へ移行できる設計</td><td class="hl">別のリレーで継続</td></tr>
-        <tr><th>鍵の紛失</th><td>パスワード再設定</td><td>rotation key で復旧できる設計</td><td class="hl">復旧できない</td></tr>
+        <tr><th>サーバー停止時</th><td>そのサーバーのアカウントが使えない</td><td>別の PDS へ移行できる<small>（停止後は自分の rotation key とバックアップが必要）</small></td><td class="hl">別のリレーで継続</td></tr>
+        <tr><th>ログイン手段を失ったら</th><td>メールでパスワード再設定</td><td>メールでパスワード再設定。rotation key を自分で持つこともできる</td><td class="hl">秘密鍵を失うと復旧できない</td></tr>
       </tbody>
     </table>
   </section>
@@ -1067,7 +1084,7 @@
     <p class="kicker"><span>//</span> 03 SIGNATURE</p>
     <h2 class="section-title">id と署名の検証</h2>
     <div class="verify">
-      <div class="step"><p>受信したイベント</p></div>
+      <div class="step"><p>受信した Event</p></div>
       <span class="arrow-r" aria-hidden="true"></span>
       <div class="step"><code>[0, pubkey, created_at,<br>&nbsp;kind, tags, content]</code><p>を JSON にして SHA-256</p></div>
       <span class="arrow-r" aria-hidden="true"></span>
@@ -1082,34 +1099,34 @@
   </section>
 
   <!-- ========== 10. 署名する単位の違い（Nostr の行を強調） ========== -->
-  <section class="slide" data-slide="10">
+  <section class="slide tight" data-slide="10">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/signature</div>
     <p class="kicker"><span>//</span> 03 SIGNATURE</p>
-    <h2 class="section-title">署名する単位の違い</h2>
+    <h2 class="section-title">何に署名するか</h2>
     <table class="tbl sigunit">
-      <thead><tr><th>方式</th><th class="unit-col">署名の範囲（紫の枠）</th><th>何に署名するか</th><th class="key-col">誰の鍵か</th></tr></thead>
+      <thead><tr><th>方式</th><th class="unit-col">署名の範囲</th><th>署名の対象</th><th class="key-col">誰の鍵か</th></tr></thead>
       <tbody>
         <tr>
           <th>ActivityPub<small>Mastodon</small></th>
-          <td><span class="unit" aria-hidden="true"><span class="u-sig" style="width: 124px;"><i class="u-rec" style="width: 60%; background: #94a3b8;"></i><i class="u-rec"></i><i class="u-rec"></i></span></span></td>
-          <td>サーバー間の HTTP リクエストに署名<small>（HTTP Signatures）</small></td>
-          <td>鍵はサーバーが保持</td>
+          <td><span class="unit" aria-hidden="true"><span class="u-sig" style="width: 124px;"><i class="u-rec" style="width: 60%; background: #94a3b8;"></i><i class="u-rec"></i><i class="u-rec"></i></span></span><span class="unit-label">リクエスト 1 回</span></td>
+          <td>主にサーバー間の HTTP リクエストに署名<small>（HTTP Signatures）</small></td>
+          <td>アカウントごとの鍵をサーバーが保持</td>
         </tr>
         <tr>
           <th>AT Protocol<small>Bluesky</small></th>
-          <td><span class="unit" aria-hidden="true"><span class="u-sig grid" style="width: 124px;"><i class="u-rec"></i><i class="u-rec"></i><i class="u-rec"></i><i class="u-rec"></i></span></span></td>
-          <td>リポジトリのコミットに署名</td>
+          <td><span class="unit" aria-hidden="true"><span class="u-sig grid" style="width: 124px;"><i class="u-rec"></i><i class="u-rec"></i><i class="u-rec"></i><i class="u-rec"></i></span></span><span class="unit-label">リポジトリ全体</span></td>
+          <td>リポジトリのコミットに署名<small>（レコードはコミットからの証明で検証）</small></td>
           <td>署名鍵は通常 PDS が保持</td>
         </tr>
         <tr class="hl">
           <th>Nostr</th>
-          <td><span class="unit" aria-hidden="true"><span class="u-sig" style="width: 36px;"><i class="u-rec"></i><i class="u-rec"></i></span><span class="u-sig" style="width: 36px;"><i class="u-rec"></i><i class="u-rec"></i></span><span class="u-sig" style="width: 36px;"><i class="u-rec"></i><i class="u-rec"></i></span></span></td>
+          <td><span class="unit" aria-hidden="true"><span class="u-sig" style="width: 36px;"><i class="u-rec"></i><i class="u-rec"></i></span><span class="u-sig" style="width: 36px;"><i class="u-rec"></i><i class="u-rec"></i></span><span class="u-sig" style="width: 36px;"><i class="u-rec"></i><i class="u-rec"></i></span></span><span class="unit-label">Event 1 件ずつ</span></td>
           <td>Event 1 件ごとに署名</td>
-          <td>鍵はユーザーの手元<small>（NIP-07 / NIP-46 / NIP-55）</small></td>
+          <td>鍵はユーザーが管理<small>（NIP-07 / NIP-46 / NIP-55）</small></td>
         </tr>
       </tbody>
     </table>
-    <p class="memo lg">どのリレーから届いても、Event 単体で改ざんとなりすましを検証できる</p>
+    <p class="memo lg">Nostr は Event 1 件に署名が入っている。<br>どのリレーから届いても、その 1 件だけで検証できる</p>
   </section>
 
   <!-- ========== 11. リレーから読む ========== -->
@@ -1119,7 +1136,7 @@
     <h2 class="section-title">購読: REQ → EVENT → EOSE</h2>
     <div class="wire">
       <span class="dir out">→ クライアントから</span><code>["REQ","demo",{"kinds":[1],"limit":1}]</code>
-      <span class="dir in">← リレーから</span><code>["EVENT","demo",{ <span class="ph">…さっきのイベント…</span> }]</code>
+      <span class="dir in">← リレーから</span><code>["EVENT","demo",{ <span class="ph">…8 枚目の Event…</span> }]</code>
       <span class="dir in">← リレーから</span><code>["EOSE","demo"]</code>
     </div>
     <p class="memo"><b>EOSE</b> = 保存済み Event の終端。以降はリアルタイムで届く</p>
@@ -1131,7 +1148,7 @@
     <p class="kicker"><span>//</span> 04 PROTOCOL <span class="option-tag">OPTION</span></p>
     <h2 class="section-title">投稿: EVENT → OK</h2>
     <div class="wire">
-      <span class="dir out">→ クライアントから</span><code>["EVENT", { <span class="ph">…イベント…</span> }]</code>
+      <span class="dir out">→ クライアントから</span><code>["EVENT", { <span class="ph">…Event…</span> }]</code>
       <span class="dir in">← リレーから</span><code>["OK","0ba63949…",true,""]</code>
     </div>
     <p class="notes">拒否時は <b>false</b> と理由（<span class="mono">blocked:</span> / <span class="mono">rate-limited:</span> など）。保存の保証はリレー次第</p>
@@ -1152,7 +1169,7 @@
         <tr><td class="kind">addressable</td><td class="mono">30000〜39999</td><td>kind + pubkey + d タグごとに最新のみ</td></tr>
       </tbody>
     </table>
-    <p class="notes">仕様上は慣例。リレー実装によって異なる</p>
+    <p class="notes">保存するかどうかはリレーの実装次第</p>
   </section>
 
   <!-- ========== 14. 鍵を預けずに署名する ========== -->
@@ -1178,7 +1195,7 @@
     <div class="arch">
       <div class="node" style="left: 0; top: 0; width: 300px; height: 96px;">静的ホスティング<small>HTML / JS を置くだけ</small></div>
       <div class="node me" style="left: 360px; top: 130px; width: 300px; height: 130px;">クライアント<small>ここだけ実装</small></div>
-      <div class="relays" style="left: 860px; top: 85px; width: 260px;">
+      <div class="relays group" style="left: 846px; top: 52px; width: 274px;">
         <div class="node relay">リレー A</div>
         <div class="node relay">リレー B</div>
         <div class="node relay">リレー C</div>
@@ -1192,11 +1209,11 @@
       <span class="ahead down" style="left: 510px; top: 130px;"></span>
       <span class="edge-label" style="left: 330px; top: 8px; width: 150px;">配信</span>
 
-      <!-- クライアント ⇄ リレー -->
-      <span class="line h" style="left: 673px; top: 195px; width: 174px;"></span>
+      <!-- クライアント ⇄ リレー（3 つを囲む枠に当てる） -->
+      <span class="line h" style="left: 673px; top: 195px; width: 160px;"></span>
       <span class="ahead left" style="left: 660px; top: 195px;"></span>
-      <span class="ahead right" style="left: 860px; top: 195px;"></span>
-      <span class="edge-label" style="left: 660px; top: 122px; width: 200px;">WebSocket で<br>読み書き</span>
+      <span class="ahead right" style="left: 846px; top: 195px;"></span>
+      <span class="edge-label" style="left: 660px; top: 122px; width: 186px;">WebSocket で<br>読み書き</span>
 
       <!-- 署名器 ⇄ クライアント -->
       <span class="line h" style="left: 313px; top: 350px; width: 197px;"></span>
@@ -1315,7 +1332,7 @@
     <p class="kicker"><span>//</span> 06 NOSTRISM</p>
     <div class="qr-head">
       <h2 class="section-title">Nostrism ベータ版</h2>
-      <p class="qr-foot"><b>#nostrism</b>不具合・要望は GitHub の issue へ</p>
+      <p class="qr-foot"><b>#nostrism</b>不具合・要望は GitHub の issue へ<span class="repo">github.com/ShinoharaTa/nostr-andloid-native-client</span></p>
     </div>
     <div class="qr-row">
       <div class="qr-item">
@@ -1325,12 +1342,12 @@
       </div>
       <div class="qr-item">
         <div class="qr-box"><img src="images/qr-group.png" alt="テスターの Google グループの QR コード"></div>
-        <p class="qr-label"><b>Android ①</b>テスター用 Google グループに参加</p>
+        <p class="qr-label"><b>Android 手順 1</b>Google グループに参加</p>
         <p class="qr-url">groups.google.com/g/nostrism-testuser</p>
       </div>
       <div class="qr-item">
         <div class="qr-box"><img src="images/qr-play.png" alt="Play ストアの QR コード"></div>
-        <p class="qr-label"><b>Android ②</b>Play ストアからインストール</p>
+        <p class="qr-label"><b>Android 手順 2</b>Play ストアからインストール</p>
         <p class="qr-url">play.google.com/store/apps/details<wbr>?id=net.shino3.nostrism</p>
       </div>
     </div>
@@ -1342,15 +1359,14 @@
     <p class="kicker"><span>//</span> 07 OUTRO</p>
     <h2 class="section-title">まとめ</h2>
     <ol class="agenda">
-      <li><span class="no">01</span><span class="head">ID は鍵ペア、データは複数のリレー</span></li>
-      <li><span class="no">02</span><span class="head">署名は Event 単位。リレーを信用しなくても検証できる</span></li>
-      <li><span class="no">03</span><span class="head">だからクライアントの実装だけで作れる</span></li>
+      <li><span class="no">01</span><span class="head">ID は公開鍵、データは複数のリレー</span></li>
+      <li><span class="no">02</span><span class="head">署名は Event 単位。リレーを信用しなくても改ざんは見抜ける</span></li>
+      <li><span class="no">03</span><span class="head">サーバーサイドを自前で持たずに、<br>クライアントから作り始められる</span></li>
     </ol>
   </section>
 
   <!-- ========== 24. おわり ========== -->
   <section class="slide statement thanks" data-slide="24">
-    <span class="bg-word" aria-hidden="true">THANKS</span>
     <p class="kicker"><span>//</span> 07 OUTRO</p>
     <h1 class="title center"><span class="grad">ありがとうございました</span><span class="cursor" aria-hidden="true"></span></h1>
     <p class="thanks-tags after">#nostrasia2026 #nostrism</p>
