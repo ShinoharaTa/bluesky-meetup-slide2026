@@ -312,19 +312,44 @@
   }
   .app-icon { display: block; width: 260px; height: 260px; border-radius: 22%; box-shadow: 0 14px 36px rgba(11,20,38,0.22); }
 
-  /* ---- 番号つきの 3 行（まとめ） ---- */
-  .agenda { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
-  .agenda li {
-    display: grid;
-    grid-template-columns: 90px 1fr;
-    align-items: baseline;
-    padding: 16px 28px;
-    border-radius: 14px;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
+  /* ---- 種別: conclusion（結論）----
+     窓のバーは残したまま左寄せで大きく。中央寄せの「おわり」とは位置で見分ける。
+     1 行目はグラデーションの題字、短い紫の線をはさんで 2 行目は濃い色 */
+  .slide.conclusion {
+    justify-content: center;
+    padding: 84px 96px 90px;
   }
-  .agenda .no { font-family: var(--font-mono); font-size: 30px; font-weight: 800; color: var(--cyan); }
-  .agenda .head { font-size: 32px; font-weight: 900; line-height: 1.35; }
+  .slide.conclusion .kicker { font-size: 24px; margin-bottom: 26px; }
+  .slide.conclusion h1.title {
+    font-size: 104px;
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .slide.conclusion h1.title .grad { padding-bottom: 0.08em; }
+  .conclusion-rule {
+    width: 120px;
+    height: 8px;
+    margin: 40px 0 34px;
+    border-radius: 4px;
+    background: var(--grad);
+  }
+  .conclusion-sub {
+    margin: 0;
+    font-size: 60px;
+    font-weight: 900;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .slide.conclusion .kicker,
+  .slide.conclusion h1.title,
+  .slide.conclusion .conclusion-rule,
+  .slide.conclusion .conclusion-sub {
+    animation: rise 600ms var(--ease-out) both;
+  }
+  .slide.conclusion h1.title { animation-delay: 80ms; }
+  .slide.conclusion .conclusion-rule { animation-delay: 160ms; }
+  .slide.conclusion .conclusion-sub { animation-delay: 220ms; }
 
   /* ---- QR ---- */
   .qr-box {
@@ -1004,16 +1029,13 @@
     <p class="said"><span class="pr">&gt;</span>「ログインしていない場合に勝手に鍵を生成していますが、それは禁止です」</p>
   </section>
 
-  <!-- ========== 12. まとめ ========== -->
-  <section class="slide" data-slide="12">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/wrap-up</div>
-    <p class="kicker"><span>//</span> OUTRO</p>
-    <h2 class="section-title">まとめ</h2>
-    <ol class="agenda">
-      <li><span class="no">01</span><span class="head">リレーは誰かのサーバー。<br>確認は手元に立てたリレーで</span></li>
-      <li><span class="no">02</span><span class="head">NIP は本文を読ませる。<br>見た目は案を並べさせて、自分で決める</span></li>
-      <li><span class="no">03</span><span class="head">「確認しました」は、<br>実機とスクリーンショットで確かめる。別のモデルにも見せる</span></li>
-    </ol>
+  <!-- ========== 12. 結論 ========== -->
+  <section class="slide conclusion" data-slide="12">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/conclusion</div>
+    <p class="kicker"><span>//</span> 結論</p>
+    <h1 class="title"><span class="grad">NIPs と NIP-01 は<br>守りましょう。</span></h1>
+    <div class="conclusion-rule" aria-hidden="true"></div>
+    <p class="conclusion-sub">環境構築は AI 駆動で一瞬！</p>
   </section>
 
   <!-- ========== 13. Nostrism ========== -->
