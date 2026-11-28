@@ -145,8 +145,6 @@
     margin: 0 0 8px;
   }
   .kicker span { color: var(--muted); }
-  /* 10 分枠では飛ばすスライドの目印 */
-  .kicker .option-tag { margin-left: 12px; padding: 2px 10px; border: 1px solid rgba(161,98,7,0.6); border-radius: 6px; color: var(--yellow); font-size: 0.85em; }
 
   h1.title {
     font-size: 72px;
@@ -201,19 +199,6 @@
     padding-left: 0;
   }
   .slide .body p.note::before { content: none; }
-  /* 注記（左に紫の線）。スライドの下端に寄せる */
-  .memo {
-    margin: auto 0 0;
-    padding: 10px 20px;
-    border-left: 4px solid var(--accent);
-    border-radius: 0 10px 10px 0;
-    background: var(--accent-soft);
-    font-size: 22px;
-    line-height: 1.5;
-    color: var(--ink-soft);
-  }
-  .memo b { color: var(--ink); }
-
   /* SVG はアイコンや線・箱の図に使う。ただし SVG の <text> は Android Chrome の
      文字自動拡大で巨大化することがあり、text-size-adjust でも止まらない。
      図の中の文字は SVG ではなく HTML の要素として置くこと */
@@ -327,51 +312,19 @@
   }
   .app-icon { display: block; width: 260px; height: 260px; border-radius: 22%; box-shadow: 0 14px 36px rgba(11,20,38,0.22); }
 
-  /* ---- 番号つきの 3 行（今日の話・まとめ） ---- */
-  .agenda { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  /* ---- 番号つきの 3 行（まとめ） ---- */
+  .agenda { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
   .agenda li {
     display: grid;
     grid-template-columns: 90px 1fr;
     align-items: baseline;
-    padding: 20px 28px;
+    padding: 16px 28px;
     border-radius: 14px;
     background: var(--card-bg);
     border: 1px solid var(--card-border);
   }
   .agenda .no { font-family: var(--font-mono); font-size: 30px; font-weight: 800; color: var(--cyan); }
-  .agenda .head { font-size: 34px; font-weight: 900; line-height: 1.35; }
-  .agenda .sub { display: block; margin-top: 4px; font-size: 24px; color: var(--ink-soft); font-weight: 400; }
-
-  /* ---- 横並びの手順（箱と矢印） ---- */
-  .steps {
-    display: grid;
-    grid-template-columns: 1fr 40px 1fr 40px 1fr 40px 1fr 40px 1fr;
-    align-items: stretch;
-    margin-top: 10px;
-  }
-  .step {
-    padding: 20px 18px;
-    min-height: 250px;
-    border: 1px solid var(--card-border);
-    border-top: 4px solid var(--accent);
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: var(--shadow);
-  }
-  .step.goal { background: var(--accent-soft); border-color: rgba(124,58,237,0.45); border-top-color: var(--accent); }
-  .step .no { display: block; font-size: 34px; font-weight: 900; line-height: 1; color: var(--cyan); margin-bottom: 14px; }
-  .step p { margin: 0; font-size: 25px; font-weight: 700; line-height: 1.5; }
-  .step .sub { display: block; margin-top: 8px; font-size: 19px; font-weight: 400; color: var(--ink-soft); }
-  .arrow-r { position: relative; align-self: center; height: 3px; margin: 0 6px 0 4px; background: var(--muted); }
-  .arrow-r::after {
-    content: "";
-    position: absolute;
-    right: -4px;
-    top: -8px;
-    border-top: 9px solid transparent;
-    border-bottom: 9px solid transparent;
-    border-left: 13px solid var(--muted);
-  }
+  .agenda .head { font-size: 32px; font-weight: 900; line-height: 1.35; }
 
   /* ---- QR ---- */
   .qr-box {
@@ -421,119 +374,126 @@
   .thanks-by { margin: 14px 0 0; font-size: 28px; font-weight: 700; }
   .thanks-by span { margin-left: 0.5em; font-family: var(--font-mono); color: var(--muted); font-weight: 400; }
 
-  /* ---- 数字を 3 つ横に並べる（導入） ---- */
-  .figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: auto; }
-  .figure {
-    margin: 0;
-    padding: 30px 28px 26px;
-    border-radius: 16px;
-    background: var(--card-bg);
-    font-size: 30px;
-    font-weight: 700;
-    line-height: 1;
-    white-space: nowrap;
+  /* ---- 作ったもの（リポジトリの一覧）----
+     コミット数の多い順。上の 4 つ（.repo-top）→ 3 列 × 3 行（.repo-mid）→ 3 列 × 3 行（.repo-low）と
+     段ごとに文字を小さくする。mid と low は同じ列幅なので縦の位置がそろう */
+  .built-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+  .built-head .section-title { margin-bottom: 12px; font-size: 44px; }
+  .gh { margin: 0; font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--accent-dark); }
+  .repo-top, .repo-mid, .repo-low { list-style: none; margin: 0; padding: 0; display: grid; }
+  .repo-top { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .repo-top li {
+    padding: 8px 14px 10px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 2px solid rgba(124,58,237,0.35);
   }
-  .figure b { margin: 0 0.12em; font-family: var(--font-mono); font-size: 84px; font-weight: 800; color: var(--accent-dark); letter-spacing: -0.02em; }
-  .figures-note { margin: 16px 0 0; font-size: 20px; color: var(--muted); }
+  .repo-top .nm { display: block; font-size: 20px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+  .repo-top .ct { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: 38px; font-weight: 800; line-height: 1.1; color: var(--accent-dark); letter-spacing: -0.02em; }
+  /* 3 列目に長い名前（nostr-flowmeter-batch-on-server）が来るので少し広くする */
+  .repo-mid, .repo-low { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 16px; }
+  .repo-mid li, .repo-low li { display: grid; grid-template-columns: 1fr 36px; align-items: baseline; gap: 12px; padding: 1px 8px; white-space: nowrap; }
+  .repo-mid .ct, .repo-low .ct { font-family: var(--font-mono); font-weight: 800; text-align: right; color: var(--accent-dark); }
+  .repo-mid { padding-bottom: 4px; margin-bottom: 4px; border-bottom: 2px solid var(--card-border); }
+  .repo-mid .nm, .repo-mid .ct { font-size: 22px; line-height: 1.4; }
+  .repo-low .nm, .repo-low .ct { font-size: 20px; line-height: 1.4; }
+  .repo-low .nm { color: var(--ink-soft); }
+  .repo-part {
+    margin: 12px 0 0;
+    padding: 8px 18px;
+    border-radius: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .repo-part b { margin-right: 0.8em; color: var(--ink); }
+  .repo-note { margin: 6px 0 0; font-size: 20px; color: var(--muted); }
+
+  /* ---- 合計（台帳のように数字を右でそろえる） ---- */
+  .ledger { display: grid; grid-template-columns: 1fr auto auto auto; align-items: baseline; column-gap: 22px; margin: 6px 0 0; }
+  .ledger > * { margin: 0; white-space: nowrap; }
+  .ledger .lb { font-size: 26px; font-weight: 700; color: var(--ink-soft); }
+  .ledger .n { text-align: right; font-size: 28px; font-weight: 700; }
+  .ledger .n b { margin: 0 0.12em; font-family: var(--font-mono); font-size: 60px; font-weight: 800; color: var(--accent-dark); letter-spacing: -0.02em; }
+  .ledger .sl { font-family: var(--font-mono); font-size: 40px; color: var(--muted); }
+  .ledger .rule { grid-column: 1 / -1; height: 3px; margin: 14px 0 4px; background: var(--ink); }
+  .ledger .total.lb { font-size: 36px; font-weight: 900; color: var(--ink); }
+  .ledger .total.n { font-size: 36px; font-weight: 900; }
+  .ledger .total.n b { font-size: 100px; }
+  .ledger .total.sl { font-size: 56px; }
+  .ledger-note { margin: 14px 0 0; font-size: 22px; color: var(--ink-soft); text-align: right; }
   .intro-line { margin: auto 0 0; font-size: 34px; font-weight: 900; line-height: 1.4; }
 
-  /* ---- 失敗 1 つ = 1 枚（症状 / 原因 / 指示）----
-     3 段の高さは固定。どの枚でも同じ位置に同じ段が来る */
-  .fx-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; height: 58px; margin-bottom: 14px; }
-  .slide.fail h2.section-title { margin: 0; font-size: 40px; line-height: 1.25; white-space: nowrap; }
-  .stats { display: flex; gap: 32px; }
-  .stat { margin: 0; font-size: 26px; font-weight: 700; line-height: 1; white-space: nowrap; }
-  .stat small { margin-right: 0.4em; font-size: 22px; color: var(--ink-soft); }
-  .stat b { margin-right: 0.12em; font-family: var(--font-mono); font-size: 58px; font-weight: 800; color: var(--accent-dark); letter-spacing: -0.02em; }
-  .fx { flex: 1; min-height: 0; display: grid; grid-template-rows: 1fr 96px 132px; gap: 10px; }
-  .fx-row {
+  /* ---- 目次（6 行） ---- */
+  .toc { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .toc li {
     display: grid;
-    grid-template-columns: 100px 1fr;
-    align-content: start;
-    gap: 0 8px;
-    padding: 12px 24px 12px 20px;
-    border-radius: 14px;
-    background: #efedf6;   /* 白地との境目が投影でも見えるよう、薄い紫がかったグレー */
+    grid-template-columns: 64px 290px 1fr;
+    align-items: baseline;
+    padding: 9px 26px;
+    border-radius: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
   }
-  /* 症状の段は箱が広いので本文を大きくする */
-  .fx > .fx-row:first-child > .fx-label:first-child + .fx-body { font-size: 28px; line-height: 1.45; }
-  /* 原因の段が無い枚は、1 段目を 2 段ぶんに広げる */
-  .fx-row.span { grid-row: span 2; row-gap: 14px; }
-  .fx-label { padding-top: 6px; font-size: 22px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.2; color: var(--ink-soft); white-space: nowrap; }
-  .fx-body { min-width: 0; font-size: 24px; line-height: 1.5; }
-  .fx-body p { margin: 0; }
-  .fx-body .num { font-family: var(--font-mono); font-size: 1.25em; font-weight: 800; line-height: 1; color: var(--accent-dark); }
-  .fx-body .memo { margin-top: 12px; padding-left: 20px; }
-  .fx-body .memo::before { content: none; }
-  /* AI への指示。引用の箱 */
-  .fx-row.ask {
-    position: relative;
-    padding: 10px 22px 12px 12px;
+  .toc .no { font-family: var(--font-mono); font-size: 24px; font-weight: 800; color: var(--cyan); }
+  .toc .t { font-size: 30px; font-weight: 900; line-height: 1.35; }
+  .toc .d { font-size: 26px; line-height: 1.35; color: var(--ink-soft); }
+
+  /* ---- テーマ 1 つ = 1 枚（起きたこと / いまの頼み方 / 自分の言葉）----
+     見出しの行・2 カラム・引用の高さは全枚で同じ。どの枚でも同じ位置に同じ段が来る */
+  .th-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; height: 58px; margin-bottom: 16px; }
+  .slide.theme h2.section-title { margin: 0; font-size: 40px; line-height: 1.25; white-space: nowrap; }
+  .stat { margin: 0; font-size: 26px; font-weight: 700; line-height: 1; white-space: nowrap; }
+  .stat small { margin: 0 0.3em; font-size: 22px; color: var(--ink-soft); }
+  .stat b { margin: 0 0.12em; font-family: var(--font-mono); font-size: 58px; font-weight: 800; color: var(--accent-dark); letter-spacing: -0.02em; }
+  .th-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; }
+  .th-col { min-width: 0; padding: 12px 22px 14px; border-radius: 14px; }
+  .th-col.was { background: #efedf6; }   /* 白地との境目が投影でも見えるよう、薄い紫がかったグレー */
+  .th-col.ask {
     background: var(--accent-soft);
     border: 2px solid rgba(124,58,237,0.45);
     border-left: 8px solid var(--accent);
   }
-  .fx-row.ask .fx-label { color: var(--accent-dark); }
-  .fx-row.ask .fx-body { font-weight: 700; line-height: 1.42; color: var(--ink); }
-  .fx-row.ask .fx-body::before {
-    content: "“";
+  .th-label { margin: 0 0 8px; font-size: 20px; font-weight: 700; letter-spacing: 0.06em; color: var(--ink-soft); }
+  .th-col.ask .th-label { color: var(--accent-dark); }
+  .ev { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .ev li { position: relative; padding-left: 1.1em; font-size: 24px; line-height: 1.42; }
+  .ev li::before { content: "▸"; position: absolute; left: 0; color: var(--cyan); }
+  .ev p { margin: 0; }
+  .ev .sub { margin-top: 2px; font-size: 20px; line-height: 1.4; color: var(--ink-soft); }
+  .num { font-family: var(--font-mono); font-size: 1.2em; font-weight: 800; line-height: 1; color: var(--accent-dark); }
+  .asks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; counter-reset: ask; }
+  .asks li { position: relative; padding-left: 46px; font-size: 24px; font-weight: 700; line-height: 1.42; counter-increment: ask; }
+  .asks li::before {
+    content: counter(ask);
     position: absolute;
-    right: 22px;
-    top: -6px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 96px;
-    line-height: 1;
-    color: rgba(124,58,237,0.25);
-  }
-  .aside { position: absolute; top: 80px; right: 80px; margin: 0; font-size: 24px; color: var(--ink-soft); }
-
-  /* 時間軸の図（遡ると歯抜け）。寸法は px。左が古い */
-  .gapfig { position: relative; width: 960px; height: 166px; }
-  .gf-lane { position: absolute; left: 0; margin: 0; width: 210px; font-size: 22px; font-weight: 800; line-height: 1.3; }
-  .gf-lane small { display: block; font-size: 20px; font-weight: 400; line-height: 1.3; color: var(--ink-soft); }
-  .gf-got, .gf-miss {
-    position: absolute;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
+    left: 0;
+    top: 1px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-mono);
     font-size: 20px;
-    font-weight: 700;
-    white-space: nowrap;
+    font-weight: 800;
+    line-height: 32px;
+    text-align: center;
   }
-  .gf-got.two { flex-direction: column; font-size: 17px; line-height: 1.15; }   /* 箱に 2 行で入れる */
-  .gf-got { background: rgba(15,118,110,0.14); border: 2px solid rgba(15,118,110,0.6); color: var(--teal); }
-  .gf-miss {
-    border: 2px dashed #b45309;
-    color: #b45309;
-    background: repeating-linear-gradient(135deg, rgba(217,119,6,0.14) 0 8px, transparent 8px 16px);
-  }
-  .gf-axis { position: absolute; top: 124px; height: 2px; background: var(--muted); }
-  .gf-tick { position: absolute; top: 118px; width: 2px; height: 14px; margin-left: -1px; background: var(--muted); }
-  .gf-until { position: absolute; top: -6px; height: 130px; margin-left: -1px; border-left: 2px dashed var(--accent); }
-  .gf-t { position: absolute; top: 136px; margin: 0; font-size: 20px; line-height: 1.4; color: var(--ink-soft); white-space: nowrap; transform: translateX(-50%); }
-  .gf-t.start { transform: none; }
-  .gf-t.end { transform: translateX(-100%); }
-
-  /* 6 段の手順（経緯） */
-  /* ラベルの列まで広げて、ラベル（経緯）はその上の行に置く */
-  .fx-body.wide { grid-column: 1 / -1; }
-  .steps.six { grid-template-columns: minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr); margin-top: 0; }
-  .steps.six .step { min-height: 0; padding: 12px 10px 14px 12px; box-shadow: none; }
-  .steps.six .step .no { font-size: 26px; margin-bottom: 8px; }
-  .steps.six .step p { font-size: 22px; line-height: 1.4; }
-  .steps.six .step.miss { border-top-color: #b45309; }
-  .steps.six .step.miss .no { color: #b45309; }
-  .steps.six .arrow-r { margin: 0 4px 0 2px; }
-
-  /* 言い回しの before → after */
-  .ba { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 4px 14px; }
-  .ba-tag { padding: 1px 8px; border-radius: 6px; background: #fff; font-size: 18px; font-weight: 700; line-height: 1.4; color: var(--ink-soft); }
-  .ba-before { color: var(--ink-soft); font-size: 24px; line-height: 1.45; }
-  .ba-after { font-size: 28px; font-weight: 900; line-height: 1.35; color: var(--ink); }
-  /* 短い項目を 1 段に流して並べる */
-  .fx-body.inline p:not(.memo) { display: inline; margin-right: 1.2em; white-space: nowrap; }
+  /* 前 / 後 の言い回し */
+  .ba { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 4px 12px; margin-top: 6px; }
+  .ba p { margin: 0; }
+  .ba-tag { padding: 0 8px; border-radius: 6px; background: #fff; font-size: 20px; font-weight: 700; line-height: 1.4; color: var(--ink-soft); }
+  .ba-before { font-size: 20px; line-height: 1.4; color: var(--ink-soft); }
+  .ba-after { font-size: 24px; font-weight: 900; line-height: 1.4; }
+  /* 自分の言葉（実際に AI に送った文） */
+  .said { margin: 14px 0 0; font-size: 23px; line-height: 34px; color: var(--ink); white-space: nowrap; }
+  .said .pr { margin-right: 0.6em; font-family: var(--font-mono); font-weight: 800; color: var(--lime); }
+  .said .then { margin: 0 0.8em; font-size: 20px; color: var(--muted); }
+  .nobr { white-space: nowrap; }
+  .aside { position: absolute; top: 80px; right: 80px; margin: 0; font-size: 24px; color: var(--ink-soft); }
 
   /* =========================================================
      ツールバー（印刷時は消える）
@@ -719,7 +679,6 @@
        （枚数のカウントは JS が自動でやるので total を直す必要はない）
      ・「▼差し替え」と書いてある箇所が編集ポイント
      ・本文のスライドは先頭に窓のバー（.win）と章のキッカー（.kicker）を置く
-     ・10 分枠で飛ばすスライドは、キッカーに <span class="option-tag">OPTION</span> を付けている
      ============================================================= -->
 <div class="deck" id="deck">
   <!-- ========== 1. 表紙 ========== -->
@@ -744,530 +703,287 @@
     </div>
   </section>
 
-  <!-- ========== 3. 何をしてきたか ========== -->
+  <!-- ========== 3. 作ったもの（自分が作者のコミット数の多い順） ========== -->
   <section class="slide" data-slide="3">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/intro</div>
-    <p class="kicker"><span>//</span> INTRO</p>
-    <h2 class="section-title">AI で Nostr アプリを作りまくった</h2>
-    <div class="figures">
-      <p class="figure"><b>5</b> か月</p>
-      <p class="figure"><b>1,584</b> コミット</p>
-      <p class="figure">issue <b>469</b> 件</p>
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/built</div>
+    <p class="kicker"><span>//</span> BUILT</p>
+    <div class="built-head">
+      <h2 class="section-title">作ったもの</h2>
+      <p class="gh">github.com/ShinoharaTa</p>
     </div>
-    <p class="figures-note">1 つのクライアントでの数字。最多は 1 日 196 コミット</p>
-    <p class="intro-line">うまくいった話ではなく、転んだ話をします</p>
+    <ol class="repo-top">
+        <li><span class="nm">Nostrism</span><span class="ct">956</span></li>
+        <li><span class="nm">Nostx</span><span class="ct">143</span></li>
+        <li><span class="nm">nostr-proxy-relay</span><span class="ct">101</span></li>
+        <li><span class="nm">nostr-flowmeter-batch</span><span class="ct">90</span></li>
+    </ol>
+    <ol class="repo-mid">
+        <li><span class="nm">nchan</span><span class="ct">83</span></li>
+        <li><span class="nm">nostr-flowmeter-site</span><span class="ct">66</span></li>
+        <li><span class="nm">nostr-key-value</span><span class="ct">39</span></li>
+        <li><span class="nm">noscord</span><span class="ct">36</span></li>
+        <li><span class="nm">nostr-metadata-enhancer</span><span class="ct">23</span></li>
+        <li><span class="nm">nostr-flowmeter-batch-on-server</span><span class="ct">21</span></li>
+        <li><span class="nm">nostr_pubcha_client</span><span class="ct">20</span></li>
+        <li><span class="nm">nchan_thread_updater</span><span class="ct">17</span></li>
+        <li><span class="nm">awesome-nostr-apps</span><span class="ct">15</span></li>
+    </ol>
+    <ol class="repo-low">
+        <li><span class="nm">shriken</span><span class="ct">10</span></li>
+        <li><span class="nm">obsidian-nostr-simple-client</span><span class="ct">8</span></li>
+        <li><span class="nm">nostr-shrine</span><span class="ct">7</span></li>
+        <li><span class="nm">learning-nostr-2</span><span class="ct">5</span></li>
+        <li><span class="nm">pingstr</span><span class="ct">4</span></li>
+        <li><span class="nm">NostrIot</span><span class="ct">3</span></li>
+        <li><span class="nm">Nostrat</span><span class="ct">3</span></li>
+        <li><span class="nm">nostr-key-value-sample</span><span class="ct">2</span></li>
+        <li><span class="nm">nostr-key-value-viewer</span><span class="ct">2</span></li>
+    </ol>
+    <p class="repo-part"><b>一部に Nostr を含むもの</b>debug-shrine 171 / nostrasia-website 87 / 技術書典 18〜21（計 170）/ bsky-massdriver 41 / events 32 / ほか 41</p>
+    <p class="repo-note">自分が作者のコミット数（マージを除く）。2026-11-28 時点</p>
   </section>
 
-  <!--
-    4〜17 枚目は「失敗 1 つ = 1 枚」。.fx の中に 症状 / 原因 / 指示 の 3 段を同じ高さで置く。
-    原因が無い枚（14・16）は、1 段目を 2 段ぶんに広げて（.fx-row.span）経緯などを入れる。
-    大きな数字は見出しの右（.stat）に置く
-  -->
-  <!-- ========== 4. 既定リレー ========== -->
-  <section class="slide fail" data-slide="4">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/relay</div>
-    <p class="kicker"><span>//</span> RELAY</p>
-    <div class="fx-head">
-      <h2 class="section-title">最初に relay.damus.io と nos.lol につなぎに行く</h2>
+  <!-- ========== 4. 合計 ========== -->
+  <section class="slide" data-slide="4">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/built</div>
+    <p class="kicker"><span>//</span> BUILT</p>
+    <h2 class="section-title">合計</h2>
+    <div class="ledger">
+      <p class="lb">Nostr のアプリとツール</p>
+      <p class="n"><b>22</b>個</p>
+      <p class="sl">/</p>
+      <p class="n"><b>1,654</b>コミット</p>
+      <p class="lb">一部に Nostr を含むもの</p>
+      <p class="n">+<b>17</b>個</p>
+      <p class="sl">/</p>
+      <p class="n"><b>542</b>コミット</p>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="total lb">合計</p>
+      <p class="total n"><b>39</b>個</p>
+      <p class="total sl">/</p>
+      <p class="total n"><b>2,196</b>コミット</p>
     </div>
-    <div class="fx">
-      <div class="fx-row">
-        <span class="fx-label">症状</span>
-        <div class="fx-body">
-          <p>既定リレーが <span class="mono">relay.damus.io</span> と <span class="mono">nos.lol</span> の直書き</p>
-          <p>フォローが 0 人だと、authors なしで全リレーの kind 1 を流す</p>
-          <p>世界中の投稿に、日本語の投稿が埋もれる</p>
-        </div>
-      </div>
-      <div class="fx-row">
-        <span class="fx-label">原因</span>
-        <div class="fx-body">
-          <p>既定リレーを指定しなかった</p>
-          <p>頼んでいないフォールバック（グローバル表示）を足していた</p>
-        </div>
-      </div>
-      <div class="fx-row ask">
-        <span class="fx-label">指示</span>
-        <div class="fx-body">
-          <p>既定リレーは利用者の言語で分ける。</p>
-          <p>フォローが空なら REQ を出さない。</p>
-          <p>フォールバックを足す前に聞く</p>
-        </div>
-      </div>
-    </div>
+    <p class="ledger-note">2025 年以降は 1,653 コミット。Cursor・Codex・Claude で書いた</p>
+    <p class="intro-line">このうち、何度も作り直させたことの話をします</p>
   </section>
 
-  <!-- ========== 5. 消したリレー ========== -->
-  <section class="slide fail" data-slide="5">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/relay</div>
-    <p class="kicker"><span>//</span> RELAY</p>
-    <div class="fx-head">
-      <h2 class="section-title">消したリレーにつなぎ続ける</h2>
-      <p class="stat"><small>3 か月で</small><b>3</b>回</p>
-    </div>
-    <div class="fx">
-      <div class="fx-row">
-        <span class="fx-label">症状</span>
-        <div class="fx-body">
-          <p>設定から消しても接続している</p>
-          <p>接続一覧には出ない</p>
-        </div>
-      </div>
-      <div class="fx-row">
-        <span class="fx-label">原因</span>
-        <div class="fx-body">
-          <p>プロフィール取得用のリレーがコードに直書き</p>
-          <p>一時接続を開いたまま閉じない</p>
-        </div>
-      </div>
-      <div class="fx-row ask">
-        <span class="fx-label">指示</span>
-        <div class="fx-body">
-          <p>直書きのリレーを全部列挙する。</p>
-          <p>REQ を閉じたら接続も閉じる</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 6. 遡ると歯抜け（時間軸の図。左が古い） ========== -->
-  <section class="slide fail" data-slide="6">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/relay</div>
-    <p class="kicker"><span>//</span> RELAY <span class="option-tag">OPTION</span></p>
-    <div class="fx-head">
-      <h2 class="section-title">遡ると歯抜けになる</h2>
-    </div>
-    <div class="fx">
-      <div class="fx-row">
-        <span class="fx-label">症状</span>
-        <div class="fx-body">
-          <!-- 時間軸: 5 時間前 = 230px、今 = 960px（1 時間 = 146px） -->
-          <div class="gapfig">
-            <p class="gf-lane" style="top: 0;">リレー A<small>投稿が多い</small></p>
-            <div class="gf-got two" style="top: 0; left: 814px; width: 146px;"><span>limit 件 =</span><span>直近 1 時間</span></div>
-            <div class="gf-miss" style="top: 0; left: 230px; width: 584px;">1〜5 時間前は取得されない</div>
-            <p class="gf-lane" style="top: 60px;">リレー B<small>投稿が少ない</small></p>
-            <div class="gf-got" style="top: 60px; left: 230px; width: 730px;">5 時間分</div>
-            <span class="gf-axis" style="left: 230px; width: 730px;"></span>
-            <span class="gf-tick" style="left: 230px;"></span>
-            <span class="gf-tick" style="left: 814px;"></span>
-            <span class="gf-tick" style="left: 960px;"></span>
-            <span class="gf-until" style="left: 230px;"></span>
-            <p class="gf-t start" style="left: 230px;">5 時間前 = 次の until</p>
-            <p class="gf-t" style="left: 814px;">1 時間前</p>
-            <p class="gf-t end" style="left: 960px;">今</p>
-          </div>
-        </div>
-      </div>
-      <div class="fx-row">
-        <span class="fx-label">原因</span>
-        <div class="fx-body">
-          <p>全リレーに同じ REQ を投げる</p>
-        </div>
-      </div>
-      <div class="fx-row ask">
-        <span class="fx-label">指示</span>
-        <div class="fx-body">
-          <p>リレーごとに、どこまで取れたかを持つ。</p>
-          <p>全リレーが取り終えた所までしか並べない</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 7. REQ が太る ========== -->
-  <section class="slide fail" data-slide="7">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/relay</div>
-    <p class="kicker"><span>//</span> RELAY <span class="option-tag">OPTION</span></p>
-    <div class="fx-head">
-      <h2 class="section-title">REQ が太ってリレーに断られる</h2>
-    </div>
-    <div class="fx">
-      <div class="fx-row">
-        <span class="fx-label">症状</span>
-        <div class="fx-body">
-          <p>プロフィールが更新されない</p>
-          <p>長く使っている端末だけで起きる</p>
-        </div>
-      </div>
-      <div class="fx-row">
-        <span class="fx-label">原因</span>
-        <div class="fx-body">
-          <p>見た pubkey を全部 authors に入れる。約 <b class="num">1,000</b> 件を超えると、<br>リレーによっては REQ ごと拒否。開発機（677 件）では再現しない</p>
-        </div>
-      </div>
-      <div class="fx-row ask">
-        <span class="fx-label">指示</span>
-        <div class="fx-body">
-          <p>authors は 500 件ずつ。</p>
-          <p>必要な分だけ聞いて CLOSE する</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 8. テストが公開リレーをたたく ========== -->
-  <section class="slide fail" data-slide="8">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/relay</div>
-    <p class="kicker"><span>//</span> RELAY <span class="option-tag">OPTION</span></p>
-    <div class="fx-head">
-      <h2 class="section-title">テストが公開リレーをたたく</h2>
-    </div>
-    <div class="fx">
-      <div class="fx-row">
-        <span class="fx-label">症状</span>
-        <div class="fx-body">
-          <p>動作確認中に、AI が使い捨ての鍵で kind 1 を本番のリレーへ投稿した</p>
-          <p>リレーが不調の日はテスト全体が落ちる</p>
-          <p class="memo">リレーは誰かが動かしているサーバー</p>
-        </div>
-      </div>
-      <div class="fx-row">
-        <span class="fx-label">原因</span>
-        <div class="fx-body">
-          <p>「動かして確かめる」を本物のリレーでやる</p>
-        </div>
-      </div>
-      <div class="fx-row ask">
-        <span class="fx-label">指示</span>
-        <div class="fx-body">
-          <p>テストはテスト内で立てたリレーを使う。</p>
-          <p>確認では Event を発行しない</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 9. NIP 違反の Event ========== -->
-  <section class="slide fail" data-slide="9">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nip</div>
-    <p class="kicker"><span>//</span> NIP</p>
-    <div class="fx-head">
-      <h2 class="section-title">NIP 違反の Event を送ってしまう</h2>
-    </div>
-    <div class="fx">
-      <div class="fx-row">
-        <span class="fx-label">症状</span>
-        <div class="fx-body list">
-          <p>返信の e タグが常に reply 1 本。root が付かない（NIP-10）</p>
-          <p>kind 6 の e タグにリレー URL がない（NIP-18 の MUST）</p>
-          <p>kind 1 以外のリポストも kind 6（NIP-18 では kind 16 + k タグ）</p>
-        </div>
-      </div>
-      <div class="fx-row">
-        <span class="fx-label">原因</span>
-        <div class="fx-body">
-          <p>NIP の本文を読ませずに実装させた</p>
-          <p>受け取る側が寛容で、壊れて見えない</p>
-        </div>
-      </div>
-      <div class="fx-row ask">
-        <span class="fx-label">指示</span>
-        <div class="fx-body">
-          <p>実装の前に NIP の本文を読み、MUST / SHOULD を引用する。</p>
-          <p>発行する全 kind を表にして、必須タグと突き合わせる</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 10. フォローリストが 1 人 ========== -->
-  <section class="slide fail" data-slide="10">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nip</div>
-    <p class="kicker"><span>//</span> NIP</p>
-    <div class="fx-head">
-      <h2 class="section-title">フォローリストが 1 人になる</h2>
-      <p class="stat"><small>同じ形で</small><b>5</b>回</p>
-    </div>
-    <div class="fx">
-      <div class="fx-row">
-        <span class="fx-label">症状</span>
-        <div class="fx-body">
-          <p>自分の kind 3 を受信する前にフォローすると、<br>p タグ 1 本だけの kind 3 で上書きする</p>
-          <p>ミュート・ブックマーク・絵文字リストでも同じ</p>
-        </div>
-      </div>
-      <div class="fx-row">
-        <span class="fx-label">原因</span>
-        <div class="fx-body">
-          <p>「手元の状態 + 1 件」で Event を組み立てる</p>
-          <p>知らないタグは捨てる</p>
-        </div>
-      </div>
-      <div class="fx-row ask">
-        <span class="fx-label">指示</span>
-        <div class="fx-body">
-          <p>置き換え型の Event は、書く前に最新版を取り直す。</p>
-          <p>取れなければ発行しない。</p>
-          <p>知らないタグと content は残す</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 11. 仕様の「待つ」 ========== -->
-  <section class="slide fail" data-slide="11">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nip</div>
-    <p class="kicker"><span>//</span> NIP <span class="option-tag">OPTION</span></p>
-    <div class="fx-head">
-      <h2 class="section-title">処理中（202）の URL でそのまま投稿する</h2>
-    </div>
-    <div class="fx">
-      <div class="fx-row">
-        <span class="fx-label">症状</span>
-        <div class="fx-body">
-          <p>画像サーバーが 202（処理中）を返しているのに、その URL で投稿する</p>
-          <p>相手には FILE NOT FOUND の画像が出る</p>
-          <p>リレーの OK を見ずに「送信済み」と表示する</p>
-        </div>
-      </div>
-      <div class="fx-row">
-        <span class="fx-label">原因</span>
-        <div class="fx-body">
-          <p>成功時だけ実装して、202 と OK false を扱っていない</p>
-        </div>
-      </div>
-      <div class="fx-row ask">
-        <span class="fx-label">指示</span>
-        <div class="fx-body">
-          <p>失敗時の応答（202、OK false、タイムアウト）を列挙して、</p>
-          <p>それぞれ何を出すか決める</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 12. 受け取る側の検証 ========== -->
-  <section class="slide fail" data-slide="12">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nip</div>
-    <p class="kicker"><span>//</span> NIP <span class="option-tag">OPTION</span></p>
-    <div class="fx-head">
-      <h2 class="section-title">受け取る側の検証を省く</h2>
-    </div>
-    <div class="fx">
-      <div class="fx-row">
-        <span class="fx-label">症状</span>
-        <div class="fx-body">
-          <p>署名を確かめる前に kind 5（削除）を適用していた</p>
-          <p>偽の削除 1 件で、手元のフォローリストが消える</p>
-        </div>
-      </div>
-      <div class="fx-row">
-        <span class="fx-label">原因</span>
-        <div class="fx-body">
-          <p>kind 5 だけ、署名検証の前に処理していた</p>
-          <p>ライブラリが検証済みだと思っていた</p>
-        </div>
-      </div>
-      <div class="fx-row ask">
-        <span class="fx-label">指示</span>
-        <div class="fx-body">
-          <p>NIP の「してはいけない」を表にして、実装が見ているかを埋める</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 13. UI がダサい ========== -->
-  <section class="slide fail" data-slide="13">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/ui</div>
-    <p class="kicker"><span>//</span> UI</p>
-    <p class="aside">このスライドも紫です</p>
-    <div class="fx-head">
-      <h2 class="section-title">UI がとにかくダサい</h2>
-    </div>
-    <div class="fx">
-      <div class="fx-row">
-        <span class="fx-label">症状</span>
-        <div class="fx-body">
-          <p>放っておくと紫のアクセントとグラデーション</p>
-          <p>禁止しても、色を指定していない部品から既定の紫が漏れる</p>
-          <p>1px の線で区切りたがる（区切り線 <b class="num">49</b> か所、枠線 <b class="num">8</b> か所）</p>
-        </div>
-      </div>
-      <div class="fx-row">
-        <span class="fx-label">原因</span>
-        <div class="fx-body">
-          <p>UI ライブラリの既定色が紫</p>
-        </div>
-      </div>
-      <div class="fx-row ask">
-        <span class="fx-label">指示</span>
-        <div class="fx-body">
-          <p>モノクロ。グラデーション禁止。</p>
-          <p>既定色が出る部品を列挙して上書きする。</p>
-          <p>区切りは線ではなく面と余白で</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 14. サイズがバラバラ（原因の段の代わりに経緯の手順） ========== -->
-  <section class="slide fail" data-slide="14">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/ui</div>
-    <p class="kicker"><span>//</span> UI</p>
-    <div class="fx-head">
-      <h2 class="section-title">ボタンや文字のサイズがバラバラ</h2>
-      <p class="stat"><small>フォントサイズ</small><b>17</b>種類</p>
-    </div>
-    <div class="fx">
-      <div class="fx-row span">
-        <span class="fx-label">症状</span>
-        <div class="fx-body">
-          <p><span class="mono">11 / 12 / 12.5 / 13</span> が混在</p>
-        </div>
-        <span class="fx-label">経緯</span>
-        <div class="fx-body wide">
-          <div class="steps six">
-            <div class="step"><span class="no">①</span><p>「トークンに<br>まとめて」と<br>頼む</p></div>
-            <span class="arrow-r" aria-hidden="true"></span>
-            <div class="step"><span class="no">②</span><p>AI: 値を<br>名前に置き<br>換えただけ</p></div>
-            <span class="arrow-r" aria-hidden="true"></span>
-            <div class="step miss"><span class="no">③</span><p>見た目が<br>変わらず<br>revert</p></div>
-            <span class="arrow-r" aria-hidden="true"></span>
-            <div class="step"><span class="no">④</span><p>今の値を<br>数えさせる</p></div>
-            <span class="arrow-r" aria-hidden="true"></span>
-            <div class="step"><span class="no">⑤</span><p>3 案を比べて<br>1 案を選ぶ</p></div>
-            <span class="arrow-r" aria-hidden="true"></span>
-            <div class="step goal"><span class="no">⑥</span><p>29 ファイル<br>に適用</p></div>
-          </div>
-        </div>
-      </div>
-      <div class="fx-row ask">
-        <span class="fx-label">指示</span>
-        <div class="fx-body">
-          <p>まず今の値を数えて表にする。案を 3 つ出す。</p>
-          <p>決めるのは自分。決めたら生の数値は禁止</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 15. そろっていない ========== -->
-  <section class="slide fail" data-slide="15">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/ui</div>
-    <p class="kicker"><span>//</span> UI <span class="option-tag">OPTION</span></p>
-    <div class="fx-head">
-      <h2 class="section-title">そろえたつもりでそろっていない</h2>
-    </div>
-    <div class="fx">
-      <div class="fx-row">
-        <span class="fx-label">症状</span>
-        <div class="fx-body list">
-          <p>カスタム絵文字が普通の絵文字の <b class="num">77%</b> の大きさ（dp と sp の混在）</p>
-          <p>太字の設定が日本語だけ効かない</p>
-          <p>文字サイズの設定がダイアログの中だけ効かない</p>
-        </div>
-      </div>
-      <div class="fx-row">
-        <span class="fx-label">原因</span>
-        <div class="fx-body">
-          <p>部品ごとに数値を手打ち</p>
-          <p>確認を英語の文章でやっていた</p>
-        </div>
-      </div>
-      <div class="fx-row ask">
-        <span class="fx-label">指示</span>
-        <div class="fx-body">
-          <p>確認は日本語、最大の文字サイズ、いちばん狭い幅で行う</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 16. AI が作った言い回し（原因の段の代わりに「そのほか」） ========== -->
-  <section class="slide fail" data-slide="16">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/copy</div>
-    <p class="kicker"><span>//</span> COPY</p>
-    <div class="fx-head">
-      <h2 class="section-title">どう見ても AI が作った言い回し</h2>
-    </div>
-    <div class="fx">
-      <div class="fx-row span">
-        <span class="fx-label">症状</span>
-        <div class="fx-body">
-          <div class="ba">
-            <span class="ba-tag">前</span><p class="ba-before">文字だけでなく、アイコンやボタン・余白を含めた画面全体の大きさを変えられます。「標準」がこれまでのサイズです。</p>
-            <span class="ba-tag">後</span><p class="ba-after">文字・アイコン・余白を含む画面全体の大きさ。</p>
-          </div>
-        </div>
-        <span class="fx-label">そのほか</span>
-        <div class="fx-body list inline">
-          <p>未実装の画面に「この項目は準備中です」</p>
-          <p>コミットの題に「強化」「改善」「最適化」</p>
-          <p>issue の題に絵文字</p>
-          <p class="memo">「直して」と言うと反対側に振り切る。直す点と残す点を一緒に言う</p>
-        </div>
-      </div>
-      <div class="fx-row ask">
-        <span class="fx-label">指示</span>
-        <div class="fx-body">
-          <p>画面の文言は、その画面で実際に起きることだけを書く。</p>
-          <p>コミットの題は「改善」ではなく、何がどう変わったかを書く</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 17. 「確認しました」 ========== -->
-  <section class="slide fail" data-slide="17">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/process</div>
-    <p class="kicker"><span>//</span> PROCESS</p>
-    <div class="fx-head">
-      <h2 class="section-title">「確認しました」を信じると本番が壊れる</h2>
-    </div>
-    <div class="fx">
-      <div class="fx-row">
-        <span class="fx-label">症状</span>
-        <div class="fx-body">
-          <p>CSS が漏れて本番の画面が崩れた</p>
-          <p>差分のレビューとテストは通っていた</p>
-          <p>落ちたテストが 1 日に <b class="num">2</b> 回 main に入った</p>
-        </div>
-      </div>
-      <div class="fx-row">
-        <span class="fx-label">原因</span>
-        <div class="fx-body">
-          <p>画面を開いて見ていない</p>
-          <p>テスト結果を grep で判定していた</p>
-        </div>
-      </div>
-      <div class="fx-row ask">
-        <span class="fx-label">指示</span>
-        <div class="fx-body">
-          <p>見た目を変えたらスクリーンショットを見てからマージする。</p>
-          <p>判定は終了コードで。作ったのとは別のモデルにも見せる</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 18. 毎回言っていたこと ========== -->
-  <section class="slide" data-slide="18">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/process</div>
-    <p class="kicker"><span>//</span> PROCESS <span class="option-tag">OPTION</span></p>
-    <h2 class="section-title">書いていないのに毎回言っていた</h2>
-    <ol class="agenda">
-      <li><span class="no">01</span><span class="head">「直して」と言うと反対側に振り切る<span class="sub">→ 直す点と残す点を一緒に言う</span></span></li>
-      <li><span class="no">02</span><span class="head">頼んでいない機能を足す。未定の項目を埋める<span class="sub">→ 足す前に理由を聞く</span></span></li>
-      <li><span class="no">03</span><span class="head">リレーは誰かのサーバー<span class="sub">→ 試すなら手元に立てる</span></span></li>
+  <!-- ========== 5. 何度も言った指示（6〜11 枚目の目次） ========== -->
+  <section class="slide" data-slide="5">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/pattern</div>
+    <p class="kicker"><span>//</span> PATTERN</p>
+    <h2 class="section-title">何度も言った指示</h2>
+    <ol class="toc">
+      <li><span class="no">01</span><span class="t">リレー</span><span class="d">誰かのサーバーとして扱わせる</span></li>
+      <li><span class="no">02</span><span class="t">NIP</span><span class="d">本文を読ませ、MUST を引用させる</span></li>
+      <li><span class="no">03</span><span class="t">見た目</span><span class="d">1 案で決めない。並べて選ぶ</span></li>
+      <li><span class="no">04</span><span class="t">文言</span><span class="d">意味が 1 通りに読める言葉にする</span></li>
+      <li><span class="no">05</span><span class="t">「確認しました」</span><span class="d">別のモデルと実物で確かめる</span></li>
+      <li><span class="no">06</span><span class="t">頼んでいないもの</span><span class="d">足す前に理由を聞く</span></li>
     </ol>
   </section>
 
-  <!-- ========== 19. まとめ ========== -->
-  <section class="slide" data-slide="19">
+  <!--
+    6〜11 枚目は「テーマ 1 つ = 1 枚」。同じ型:
+    見出し + 右に数字（.th-head）/ 左「起きたこと」・右「いまの頼み方」（.th-cols）/ 下に自分の言葉（.said）
+  -->
+  <!-- ========== 6. リレー ========== -->
+  <section class="slide theme" data-slide="6">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/relay</div>
+    <p class="kicker"><span>//</span> RELAY</p>
+    <div class="th-head">
+      <h2 class="section-title">リレーは誰かのサーバー</h2>
+      <p class="stat"><small>同じ問題が 3 か月で</small><b>3</b>回</p>
+    </div>
+    <div class="th-cols">
+      <div class="th-col was">
+        <p class="th-label">起きたこと</p>
+        <ul class="ev">
+          <li><p>既定リレーが <span class="mono">relay.damus.io</span> と <span class="mono">nos.lol</span> の直書き</p><p class="sub">フォロー 0 人だと全リレーの kind 1 を流す</p></li>
+          <li><p>設定から消したリレーにつなぎ続ける</p><p class="sub">Nostrism で 3 回</p></li>
+          <li><p>authors が約 <b class="num">1,000</b> 件を超え、リレーによっては REQ ごと拒否</p></li>
+          <li><p>動作確認中に、AI が本番のリレーへ kind 1 を投稿</p></li>
+        </ul>
+      </div>
+      <div class="th-col ask">
+        <p class="th-label">いまの頼み方</p>
+        <ol class="asks">
+          <li>直書きのリレーを全部列挙させる。<br>既定は利用者の言語で分ける</li>
+          <li>REQ を閉じたら接続も閉じる。<br>authors は 500 件ずつ</li>
+          <li>テストと確認は、手元に立てたリレーでやる</li>
+        </ol>
+      </div>
+    </div>
+    <p class="said"><span class="pr">&gt;</span>「日本のリレーに負荷をかけずに進めたい」</p>
+  </section>
+
+  <!-- ========== 7. NIP ========== -->
+  <section class="slide theme" data-slide="7">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nip</div>
+    <p class="kicker"><span>//</span> NIP</p>
+    <div class="th-head">
+      <h2 class="section-title">NIP は本文を読ませる</h2>
+      <p class="stat"><small>フォローリストの上書き</small><b>5</b>回</p>
+    </div>
+    <div class="th-cols">
+      <div class="th-col was">
+        <p class="th-label">起きたこと</p>
+        <ul class="ev">
+          <li><p>フォローすると kind 3 を p タグ 1 本で上書き。フォローリストが 1 人になる</p><p class="sub">ミュート・ブックマークでも同じ形で 5 回</p></li>
+          <li><p>返信の e タグが常に reply 1 本。root が付かない</p><p class="sub">NIP-10</p></li>
+          <li><p>kind 6 の e タグにリレー URL がない</p><p class="sub">NIP-18 の MUST</p></li>
+          <li><p>署名を確かめる前に kind 5（削除）を適用</p></li>
+        </ul>
+      </div>
+      <div class="th-col ask">
+        <p class="th-label">いまの頼み方</p>
+        <ol class="asks">
+          <li>実装の前に NIP の本文を読み、MUST / SHOULD を引用させる</li>
+          <li>発行する全 kind を表にして、必須タグと突き合わせる</li>
+          <li>置き換え型の Event は、書く前に最新版を取り直す。<br>取れなければ発行しない</li>
+        </ol>
+      </div>
+    </div>
+    <p class="said"><span class="pr">&gt;</span>「記憶が曖昧なので正しい情報は調べてきてほしい」</p>
+  </section>
+
+  <!-- ========== 8. 見た目 ========== -->
+  <section class="slide theme" data-slide="8">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/ui</div>
+    <p class="kicker"><span>//</span> UI</p>
+    <p class="aside">このスライドも紫です</p>
+    <div class="th-head">
+      <h2 class="section-title">見た目は 1 案で決めない</h2>
+      <p class="stat"><small>フォントサイズ</small><b>17</b>種類</p>
+    </div>
+    <div class="th-cols">
+      <div class="th-col was">
+        <p class="th-label">起きたこと</p>
+        <ul class="ev">
+          <li><p>放っておくと紫のアクセントとグラデーション</p></li>
+          <li><p>1px の区切り線 <b class="num">49</b> か所、枠線 <b class="num">8</b> か所</p></li>
+          <li><p>「トークンにまとめて」と頼んだら、値を名前に置き換えただけ</p><p class="sub">2 コミットを revert</p></li>
+          <li><p>カスタム絵文字が普通の絵文字の <b class="num">77%</b> の大きさ</p></li>
+        </ul>
+      </div>
+      <div class="th-col ask">
+        <p class="th-label">いまの頼み方</p>
+        <ol class="asks">
+          <li>まず今の値を数えて表にさせる</li>
+          <li>モックを 3〜5 案つくらせて並べる。良い点と悪い点を<span class="nobr">取り込んで 1 案にする。</span><br>決めるのは自分</li>
+          <li>確認は日本語、最大の文字サイズ、いちばん狭い幅で</li>
+        </ol>
+      </div>
+    </div>
+    <p class="said"><span class="pr">&gt;</span>「デフォルト表示サイズを小さくしてから悪化しているように感じます」</p>
+  </section>
+
+  <!-- ========== 9. 文言 ========== -->
+  <section class="slide theme" data-slide="9">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/copy</div>
+    <p class="kicker"><span>//</span> COPY</p>
+    <div class="th-head">
+      <h2 class="section-title">文言は、意味が 1 通りに読める言葉に</h2>
+      <p class="stat"><b>4</b>つのプロダクトで<small>同じ指摘</small></p>
+    </div>
+    <div class="th-cols">
+      <div class="th-col was">
+        <p class="th-label">起きたこと</p>
+        <ul class="ev">
+          <li><p>説明が長い</p>
+            <div class="ba">
+              <span class="ba-tag">前</span><p class="ba-before">文字だけでなく、アイコンやボタン・余白を含めた画面全体の大きさを変えられます。「標準」がこれまでのサイズです。</p>
+              <span class="ba-tag">後</span><p class="ba-after">文字・アイコン・余白を含む画面全体の大きさ。</p>
+            </div>
+          </li>
+          <li><p>未実装の画面に「この項目は準備中です」</p></li>
+          <li><p>コミットの題に「強化」「改善」「最適化」</p></li>
+          <li><p>「直して」と言うと反対側に振り切る</p></li>
+        </ul>
+      </div>
+      <div class="th-col ask">
+        <p class="th-label">いまの頼み方</p>
+        <ol class="asks">
+          <li>見出しと短い語は、意味を 1 文で説明できるものだけ。<br>NIP・リレー・署名は<span class="nobr">言い換えない</span></li>
+          <li>画面の文言は、その画面で実際に起きることだけを書く。<br>未定は未定と書く</li>
+          <li>直す点と、残す点を一緒に言う</li>
+        </ol>
+      </div>
+    </div>
+    <p class="said"><span class="pr">&gt;</span>「AIの推論らしさが残ってしまっている」<span class="then">→ 5 分後</span>「一般化しすぎると技術系の登壇っぽさ消える」</p>
+  </section>
+
+  <!-- ========== 10. 確認 ========== -->
+  <section class="slide theme" data-slide="10">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/verify</div>
+    <p class="kicker"><span>//</span> VERIFY</p>
+    <div class="th-head">
+      <h2 class="section-title">「確認しました」を信じない</h2>
+      <p class="stat"><small>落ちたテストが 1 日に</small><b>2</b>回 main へ</p>
+    </div>
+    <div class="th-cols">
+      <div class="th-col was">
+        <p class="th-label">起きたこと</p>
+        <ul class="ev">
+          <li><p>CSS が漏れて本番の画面が崩れた</p><p class="sub">差分のレビューとテストは通っていた</p></li>
+          <li><p>テスト結果を grep で判定していて、落ちたテストが main に入った</p></li>
+          <li><p>仕様を細かく書き続け、本番に出ていたのは全体の <b class="num">5%</b> 未満</p></li>
+        </ul>
+      </div>
+      <div class="th-col ask">
+        <p class="th-label">いまの頼み方</p>
+        <ol class="asks">
+          <li>見た目を変えたら、スクリーンショットを<span class="nobr">見てからマージ</span></li>
+          <li>判定は終了コードで</li>
+          <li>作ったのとは別のモデルにレビューさせる</li>
+        </ol>
+      </div>
+    </div>
+    <p class="said"><span class="pr">&gt;</span>「UI壊れてる。修正がおそらく必要です。ちゃんとOpus, Fableで検証した？」</p>
+  </section>
+
+  <!-- ========== 11. 頼んでいないもの ========== -->
+  <section class="slide theme" data-slide="11">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/scope</div>
+    <p class="kicker"><span>//</span> SCOPE</p>
+    <div class="th-head">
+      <h2 class="section-title">頼んでいないものを足させない</h2>
+      <p class="stat"><b>8</b>つのプロダクトで<small>同じ指摘</small></p>
+    </div>
+    <div class="th-cols">
+      <div class="th-col was">
+        <p class="th-label">起きたこと</p>
+        <ul class="ev">
+          <li><p>フォローが空のとき用に、グローバル表示のフォールバックを足していた</p></li>
+          <li><p>CI のジョブが増え続ける</p></li>
+          <li><p>決まっていない項目を、去年の内容やそれらしい文で埋める</p></li>
+        </ul>
+      </div>
+      <div class="th-col ask">
+        <p class="th-label">いまの頼み方</p>
+        <ol class="asks">
+          <li>足す前に、理由を聞く</li>
+          <li>私が確定と言っていない項目は「未定」と書かせる</li>
+          <li>構成案の段階では実装に進ませない</li>
+        </ol>
+      </div>
+    </div>
+    <p class="said"><span class="pr">&gt;</span>「CIをこんなにぶん回してる理由は何かある？」</p>
+  </section>
+
+  <!-- ========== 12. まとめ ========== -->
+  <section class="slide" data-slide="12">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/wrap-up</div>
     <p class="kicker"><span>//</span> OUTRO</p>
     <h2 class="section-title">まとめ</h2>
     <ol class="agenda">
       <li><span class="no">01</span><span class="head">放っておくと、いちばんよく見る答えになる。<br>既定リレーも、紫も、文言も</span></li>
-      <li><span class="no">02</span><span class="head">NIP は本文を読ませて、MUST を引用させる</span></li>
-      <li><span class="no">03</span><span class="head">「確認しました」は信じない。<br>スクリーンショットと終了コードを見る</span></li>
+      <li><span class="no">02</span><span class="head">仕様と見た目は、読ませる・数えさせる・並べさせる。<br>決めるのは自分</span></li>
+      <li><span class="no">03</span><span class="head">「確認しました」は信じない。<br>別のモデルと、スクリーンショットと、終了コード</span></li>
     </ol>
   </section>
 
-  <!-- ========== 20. Nostrism ========== -->
-  <section class="slide" data-slide="20">
+  <!-- ========== 13. Nostrism ========== -->
+  <section class="slide" data-slide="13">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nostrism</div>
     <p class="kicker"><span>//</span> NOSTRISM</p>
     <h2 class="section-title">Nostrism</h2>
@@ -1290,8 +1006,8 @@
     </div>
   </section>
 
-  <!-- ========== 21. ベータ版に参加してください ========== -->
-  <section class="slide tight" data-slide="21">
+  <!-- ========== 14. ベータ版に参加してください ========== -->
+  <section class="slide tight" data-slide="14">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nostrism</div>
     <p class="kicker"><span>//</span> NOSTRISM</p>
     <div class="qr-head">
@@ -1317,8 +1033,8 @@
     </div>
   </section>
 
-  <!-- ========== 22. おわり ========== -->
-  <section class="slide statement thanks" data-slide="22">
+  <!-- ========== 15. おわり ========== -->
+  <section class="slide statement thanks" data-slide="15">
     <p class="kicker"><span>//</span> OUTRO</p>
     <h1 class="title center"><span class="grad">ありがとうございました</span><span class="cursor" aria-hidden="true"></span></h1>
     <p class="thanks-tags after">#nostrasia2026 #nostrism</p>
