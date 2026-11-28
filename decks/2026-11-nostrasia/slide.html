@@ -426,20 +426,46 @@
   .ledger-note { margin: 14px 0 0; font-size: 22px; color: var(--ink-soft); text-align: right; }
   .intro-line { margin: auto 0 0; font-size: 34px; font-weight: 900; line-height: 1.4; }
 
-  /* ---- 目次（6 行） ---- */
-  .toc { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
-  .toc li {
-    display: grid;
-    grid-template-columns: 64px 290px 1fr;
-    align-items: baseline;
-    padding: 9px 26px;
-    border-radius: 12px;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
+  /* ---- あるあるの壁（12 枚のカード。札の語は 6〜11 枚目のキッカーと同じ）----
+     札の色は 2 テーマずつ 3 色: リレー・NIP = 緑青 / 見た目・文言 = 紫 / 確認・頼んでいないもの = アンバー。
+     ペアの 1 つ目が塗り、2 つ目が白抜き。札はカードの上辺の右にかけて置く（フォルダのタブ） */
+  .slide.wall h2.section-title { font-size: 42px; margin-bottom: 20px; }
+  .wall-grid { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 18px 14px; }
+  .wall-grid li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 14px 16px 6px;
+    border-radius: 14px;
+    background: #fff;
+    border: 2px solid #e4def3;
+    box-shadow: 0 4px 14px rgba(124,58,237,0.07);
   }
-  .toc .no { font-family: var(--font-mono); font-size: 24px; font-weight: 800; color: var(--cyan); }
-  .toc .t { font-size: 30px; font-weight: 900; line-height: 1.35; }
-  .toc .d { font-size: 26px; line-height: 1.35; color: var(--ink-soft); }
+  .wall-grid p { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.25; color: var(--ink); word-break: keep-all; }
+  .wall-grid .big { margin: 0 0.06em; font-family: var(--font-mono); font-size: 1.4em; font-weight: 800; line-height: 1; color: var(--accent-dark); letter-spacing: -0.02em; }
+  .wall-grid .purple { color: var(--accent); }
+  .wall-grid .arw { color: var(--muted); }
+  .tag {
+    position: absolute;
+    top: -12px;
+    right: 14px;
+    padding: 0 8px;
+    border-radius: 6px;
+    border: 2px solid var(--c);
+    background: var(--c);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 18px;
+    letter-spacing: 0.08em;
+  }
+  .tag.relay, .tag.nip { --c: var(--teal); }
+  .tag.ui, .tag.copy { --c: var(--accent-dark); }
+  .tag.verify, .tag.scope { --c: var(--yellow); }
+  .tag.nip, .tag.copy, .tag.scope { background: #fff; color: var(--c); }
+  .wall-next { margin: 12px 0 0; font-size: 24px; font-weight: 900; line-height: 1.35; }
+  .wall-next b { margin: 0 0.08em; font-family: var(--font-mono); font-size: 1.3em; color: var(--accent-dark); }
 
   /* ---- テーマ 1 つ = 1 枚（起きたこと / いまの頼み方 / 自分の言葉）----
      見出しの行・2 カラム・引用の高さは全枚で同じ。どの枚でも同じ位置に同じ段が来る */
@@ -459,7 +485,7 @@
   .th-label { margin: 0 0 8px; font-size: 20px; font-weight: 700; letter-spacing: 0.06em; color: var(--ink-soft); }
   .th-col.ask .th-label { color: var(--accent-dark); }
   .ev { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  .ev li { position: relative; padding-left: 1.1em; font-size: 24px; line-height: 1.42; }
+  .ev li { position: relative; padding-left: 1.1em; font-size: 26px; line-height: 1.38; }
   .ev li::before { content: "▸"; position: absolute; left: 0; color: var(--cyan); }
   .ev p { margin: 0; }
   .ev .sub { margin-top: 2px; font-size: 20px; line-height: 1.4; color: var(--ink-soft); }
@@ -769,22 +795,29 @@
       <p class="total n"><b>2,032</b>コミット</p>
     </div>
     <p class="ledger-note">2025 年以降が全体の 80%。Cursor・Codex・Claude で書いた</p>
-    <p class="intro-line">このうち、何度も作り直させたことの話をします</p>
+    <p class="intro-line">作っているあいだに起きたことを話します</p>
   </section>
 
-  <!-- ========== 5. 何度も言った指示（6〜11 枚目の目次） ========== -->
-  <section class="slide" data-slide="5">
-    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/pattern</div>
-    <p class="kicker"><span>//</span> PATTERN</p>
-    <h2 class="section-title">何度も言った指示</h2>
-    <ol class="toc">
-      <li><span class="no">01</span><span class="t">リレー</span><span class="d">誰かのサーバーとして扱わせる</span></li>
-      <li><span class="no">02</span><span class="t">NIP</span><span class="d">本文を読ませ、MUST を引用させる</span></li>
-      <li><span class="no">03</span><span class="t">見た目</span><span class="d">1 案で決めない。並べて選ぶ</span></li>
-      <li><span class="no">04</span><span class="t">文言</span><span class="d">意味が 1 通りに読める言葉にする</span></li>
-      <li><span class="no">05</span><span class="t">「確認しました」</span><span class="d">別のモデルと実物で確かめる</span></li>
-      <li><span class="no">06</span><span class="t">頼んでいないもの</span><span class="d">足す前に理由を書かせる</span></li>
-    </ol>
+  <!-- ========== 5. こんなことがありました（あるある。札が 6〜11 枚目の目次を兼ねる） ========== -->
+  <section class="slide wall" data-slide="5">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/aruaru</div>
+    <p class="kicker"><span>//</span> ARUARU</p>
+    <h2 class="section-title">こんなことがありました</h2>
+    <ul class="wall-grid">
+      <li><span class="tag nip">NIP</span><p>フォローしたら、<br>フォローリストが<br><span class="big">1</span> 人になった</p></li>
+      <li><span class="tag ui">UI</span><p>放っておくと、<br><span class="purple">紫</span>になる</p></li>
+      <li><span class="tag verify">VERIFY</span><p>テストが、<br>公開リレーに<br>投稿していた</p></li>
+      <li><span class="tag relay">RELAY</span><p>月の通信量が<br><span class="big">7.5</span>GB</p></li>
+      <li><span class="tag scope">SCOPE</span><p>ログインして<br>いないのに、<br>鍵が生成されていた</p></li>
+      <li><span class="tag verify">VERIFY</span><p>「直りました」<br><span class="arw">→</span> 直っていない<br>（<span class="big">5</span> 回）</p></li>
+      <li><span class="tag relay">RELAY</span><p>消したはずの<br>リレーに、<br>つながっている</p></li>
+      <li><span class="tag copy">COPY</span><p>未実装の画面に<br>「この項目は<br>準備中です」</p></li>
+      <li><span class="tag ui">UI</span><p>フォントサイズが<br><span class="big">17</span> 種類あった</p></li>
+      <li><span class="tag copy">COPY</span><p>コミットの題が<br>「強化」「改善」<br>「最適化」</p></li>
+      <li><span class="tag ui">UI</span><p>カスタム絵文字だけ<br><span class="big">77</span>% の大きさ</p></li>
+      <li><span class="tag scope">SCOPE</span><p>テーマストアに、<br>知らないサンプルが<br>入っていた</p></li>
+    </ul>
+    <p class="wall-next">このうち、何度も言ったことが <b>6</b> つあります</p>
   </section>
 
   <!--
@@ -806,7 +839,6 @@
           <li><p>既定リレーが全員共通で <span class="mono">relay.damus.io</span> と <span class="mono">nos.lol</span> の 2 本に固定</p></li>
           <li class="key"><p>設定から消したリレーにつなぎ続ける</p></li>
           <li><p>再接続のたびに全件を取り直す。モバイル通信が<span class="nobr">月 <b class="num">7.5</b>GB</span></p></li>
-          <li><p>動作確認中に、AI が公開リレーへ kind 1 を投稿</p></li>
         </ul>
       </div>
       <div class="th-col ask">
@@ -833,10 +865,9 @@
       <div class="th-col was">
         <p class="th-label">起きたこと</p>
         <ul class="ev">
-          <li class="key"><p>自分の kind 3 を受け取る前にフォローすると、<span class="nobr">p タグ</span> 1 本で上書き。フォローリストが 1 人になる</p><p class="sub">ミュート・ブックマーク・絵文字リストでも同じ形</p></li>
-          <li><p>返信の e タグが常に reply 1 本。root が付かない</p><p class="sub">NIP-10。ほかのクライアントの開発者からの指摘で分かった</p></li>
+          <li class="key"><p>自分の kind 3 を受け取る前にフォローすると、<span class="nobr">p タグ</span> 1 本で上書き。<span class="nobr">フォローリストが 1 人になる</span></p><p class="sub">ミュート・ブックマーク・絵文字リストでも同じ形</p></li>
+          <li><p>返信の e タグが常に reply 1 本。<span class="nobr">root が付かない</span></p><p class="sub">NIP-10。ほかのクライアントの開発者からの指摘で分かった</p></li>
           <li><p>kind 6 の e タグにリレー URL がない</p><p class="sub">NIP-18 の MUST</p></li>
-          <li><p>署名を確かめる前に kind 5（削除）を適用</p></li>
         </ul>
       </div>
       <div class="th-col ask">
@@ -866,8 +897,7 @@
         <ul class="ev">
           <li><p>放っておくと紫のアクセントとグラデーション</p></li>
           <li><p>1px の区切り線 <b class="num">49</b> か所、枠線 <b class="num">8</b> か所</p></li>
-          <li class="key"><p>フォントサイズが <b class="num">17</b> 種類。「トークンにまとめて」と頼んだら、値を名前に置き換えただけ</p><p class="sub">2 コミットを revert</p></li>
-          <li><p>カスタム絵文字が普通の絵文字の <b class="num">77%</b> の大きさ</p></li>
+          <li class="key"><p>フォントサイズが <b class="num">17</b> 種類。<span class="nobr">「トークンにまとめて」</span>と頼んだら、値を名前に置き換えただけ</p><p class="sub">2 コミットを revert</p></li>
         </ul>
       </div>
       <div class="th-col ask">
@@ -897,7 +927,7 @@
           <li><p>説明が長い</p>
             <div class="ba">
               <span class="ba-tag">前</span><p class="ba-before">文字だけでなく、アイコンやボタン・余白を含めた画面全体の大きさを変えられます。「標準」がこれまでのサイズです。</p>
-              <span class="ba-tag">後</span><p class="ba-after">文字・アイコン・余白を含む画面全体の大きさ。</p>
+              <span class="ba-tag">後</span><p class="ba-after">文字・アイコン・余白を含む<span class="nobr">画面全体の大きさ。</span></p>
             </div>
           </li>
           <li class="key"><p>意味を聞くと説明できない見出し</p><p class="sub">14 PIECES → 1 OSTRICH</p></li>
