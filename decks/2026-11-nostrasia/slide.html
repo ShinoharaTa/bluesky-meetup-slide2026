@@ -463,6 +463,7 @@
   .ev li::before { content: "▸"; position: absolute; left: 0; color: var(--cyan); }
   .ev p { margin: 0; }
   .ev .sub { margin-top: 2px; font-size: 20px; line-height: 1.4; color: var(--ink-soft); }
+  .ev li.key > p:first-child { font-weight: 800; color: var(--ink); }   /* 右上の数字に対応する 1 行 */
   .num { font-family: var(--font-mono); font-size: 1.2em; font-weight: 800; line-height: 1; color: var(--accent-dark); }
   .asks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; counter-reset: ask; }
   .asks li { position: relative; padding-left: 46px; font-size: 24px; font-weight: 700; line-height: 1.42; counter-increment: ask; }
@@ -482,6 +483,8 @@
     line-height: 32px;
     text-align: center;
   }
+  /* ① は AI に送る文そのもの。かぎ括弧つきで、地色を変えて引用に見せる */
+  .asks .q { display: block; padding: 2px 8px; border-radius: 8px; background: #fff; }
   /* 前 / 後 の言い回し */
   .ba { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 4px 12px; margin-top: 6px; }
   .ba p { margin: 0; }
@@ -493,7 +496,7 @@
   .said .pr { margin-right: 0.6em; font-family: var(--font-mono); font-weight: 800; color: var(--lime); }
   .said .then { margin: 0 0.8em; font-size: 20px; color: var(--muted); }
   .nobr { white-space: nowrap; }
-  .aside { position: absolute; top: 80px; right: 80px; margin: 0; font-size: 24px; color: var(--ink-soft); }
+  .aside { position: absolute; top: 76px; right: 80px; margin: 0; font-size: 22px; line-height: 1.3; color: var(--ink-soft); }
 
   /* =========================================================
      ツールバー（印刷時は消える）
@@ -709,7 +712,7 @@
     <p class="kicker"><span>//</span> BUILT</p>
     <div class="built-head">
       <h2 class="section-title">作ったもの</h2>
-      <p class="gh">github.com/ShinoharaTa</p>
+      <p class="gh">github.com/ShinoharaTa ほか</p>
     </div>
     <ol class="repo-top">
         <li><span class="nm">Nostrism</span><span class="ct">956</span></li>
@@ -763,7 +766,7 @@
       <p class="total sl">/</p>
       <p class="total n"><b>2,196</b>コミット</p>
     </div>
-    <p class="ledger-note">2025 年以降は 1,653 コミット。Cursor・Codex・Claude で書いた</p>
+    <p class="ledger-note">2025 年以降が全体の 75%。Cursor・Codex・Claude で書いた</p>
     <p class="intro-line">このうち、何度も作り直させたことの話をします</p>
   </section>
 
@@ -778,7 +781,7 @@
       <li><span class="no">03</span><span class="t">見た目</span><span class="d">1 案で決めない。並べて選ぶ</span></li>
       <li><span class="no">04</span><span class="t">文言</span><span class="d">意味が 1 通りに読める言葉にする</span></li>
       <li><span class="no">05</span><span class="t">「確認しました」</span><span class="d">別のモデルと実物で確かめる</span></li>
-      <li><span class="no">06</span><span class="t">頼んでいないもの</span><span class="d">足す前に理由を聞く</span></li>
+      <li><span class="no">06</span><span class="t">頼んでいないもの</span><span class="d">足す前に理由を書かせる</span></li>
     </ol>
   </section>
 
@@ -792,23 +795,23 @@
     <p class="kicker"><span>//</span> RELAY</p>
     <div class="th-head">
       <h2 class="section-title">リレーは誰かのサーバー</h2>
-      <p class="stat"><small>同じ問題が 3 か月で</small><b>3</b>回</p>
+      <p class="stat"><small>消したリレーへの再接続が 3 か月で</small><b>3</b>回</p>
     </div>
     <div class="th-cols">
       <div class="th-col was">
         <p class="th-label">起きたこと</p>
         <ul class="ev">
-          <li><p>既定リレーが <span class="mono">relay.damus.io</span> と <span class="mono">nos.lol</span> の直書き</p><p class="sub">フォロー 0 人だと全リレーの kind 1 を流す</p></li>
-          <li><p>設定から消したリレーにつなぎ続ける</p><p class="sub">Nostrism で 3 回</p></li>
+          <li><p>既定リレーが全員共通で <span class="mono">relay.damus.io</span> と <span class="mono">nos.lol</span> の 2 本に固定</p></li>
+          <li class="key"><p>設定から消したリレーにつなぎ続ける</p></li>
           <li><p>authors が約 <b class="num">1,000</b> 件を超え、リレーによっては REQ ごと拒否</p></li>
-          <li><p>動作確認中に、AI が本番のリレーへ kind 1 を投稿</p></li>
+          <li><p>動作確認中に、AI が公開リレーへ kind 1 を投稿</p></li>
         </ul>
       </div>
       <div class="th-col ask">
         <p class="th-label">いまの頼み方</p>
         <ol class="asks">
-          <li>直書きのリレーを全部列挙させる。<br>既定は利用者の言語で分ける</li>
-          <li>REQ を閉じたら接続も閉じる。<br>authors は 500 件ずつ</li>
+          <li><span class="q">「直書きのリレーを全部列挙して」</span></li>
+          <li>常設と一時の接続を分ける。<br>一時接続は REQ を閉じたら切る</li>
           <li>テストと確認は、手元に立てたリレーでやる</li>
         </ol>
       </div>
@@ -822,13 +825,13 @@
     <p class="kicker"><span>//</span> NIP</p>
     <div class="th-head">
       <h2 class="section-title">NIP は本文を読ませる</h2>
-      <p class="stat"><small>フォローリストの上書き</small><b>5</b>回</p>
+      <p class="stat"><small>リストを空から上書き</small><b>5</b>回</p>
     </div>
     <div class="th-cols">
       <div class="th-col was">
         <p class="th-label">起きたこと</p>
         <ul class="ev">
-          <li><p>フォローすると kind 3 を p タグ 1 本で上書き。フォローリストが 1 人になる</p><p class="sub">ミュート・ブックマークでも同じ形で 5 回</p></li>
+          <li class="key"><p>自分の kind 3 を受け取る前にフォローすると、<span class="nobr">p タグ</span> 1 本で上書き。フォローリストが 1 人になる</p><p class="sub">ミュート・ブックマーク・絵文字リストでも同じ形</p></li>
           <li><p>返信の e タグが常に reply 1 本。root が付かない</p><p class="sub">NIP-10</p></li>
           <li><p>kind 6 の e タグにリレー URL がない</p><p class="sub">NIP-18 の MUST</p></li>
           <li><p>署名を確かめる前に kind 5（削除）を適用</p></li>
@@ -837,13 +840,13 @@
       <div class="th-col ask">
         <p class="th-label">いまの頼み方</p>
         <ol class="asks">
-          <li>実装の前に NIP の本文を読み、MUST / SHOULD を引用させる</li>
+          <li><span class="q">「実装の前に NIP の本文を読んで、MUST / SHOULD を引用して」</span></li>
           <li>発行する全 kind を表にして、必須タグと突き合わせる</li>
-          <li>置き換え型の Event は、書く前に最新版を取り直す。<br>取れなければ発行しない</li>
+          <li>replaceable な Event は、書く前に最新版を取り直す。取れなければ発行しない</li>
         </ol>
       </div>
     </div>
-    <p class="said"><span class="pr">&gt;</span>「記憶が曖昧なので正しい情報は調べてきてほしい」</p>
+    <p class="said"><span class="pr">※</span>返信タグの誤りは、ほかのクライアントの開発者からの指摘で分かった</p>
   </section>
 
   <!-- ========== 8. 見た目 ========== -->
@@ -853,7 +856,7 @@
     <p class="aside">このスライドも紫です</p>
     <div class="th-head">
       <h2 class="section-title">見た目は 1 案で決めない</h2>
-      <p class="stat"><small>フォントサイズ</small><b>17</b>種類</p>
+      <p class="stat"><b>12</b>のプロジェクトで<small>同じ指示</small></p>
     </div>
     <div class="th-cols">
       <div class="th-col was">
@@ -861,20 +864,20 @@
         <ul class="ev">
           <li><p>放っておくと紫のアクセントとグラデーション</p></li>
           <li><p>1px の区切り線 <b class="num">49</b> か所、枠線 <b class="num">8</b> か所</p></li>
-          <li><p>「トークンにまとめて」と頼んだら、値を名前に置き換えただけ</p><p class="sub">2 コミットを revert</p></li>
+          <li class="key"><p>フォントサイズが <b class="num">17</b> 種類。「トークンにまとめて」と頼んだら、値を名前に置き換えただけ</p><p class="sub">2 コミットを revert</p></li>
           <li><p>カスタム絵文字が普通の絵文字の <b class="num">77%</b> の大きさ</p></li>
         </ul>
       </div>
       <div class="th-col ask">
         <p class="th-label">いまの頼み方</p>
         <ol class="asks">
-          <li>まず今の値を数えて表にさせる</li>
+          <li><span class="q">「まず今の値を数えて表にして」</span></li>
           <li>モックを 3〜5 案つくらせて並べる。良い点と悪い点を<span class="nobr">取り込んで 1 案にする。</span><br>決めるのは自分</li>
           <li>確認は日本語、最大の文字サイズ、いちばん狭い幅で</li>
         </ol>
       </div>
     </div>
-    <p class="said"><span class="pr">&gt;</span>「デフォルト表示サイズを小さくしてから悪化しているように感じます」</p>
+    <p class="said"><span class="pr">&gt;</span>「デザインを練る必要があります。10パターンぐらい広く考えてほしい。」</p>
   </section>
 
   <!-- ========== 9. 文言 ========== -->
@@ -883,7 +886,7 @@
     <p class="kicker"><span>//</span> COPY</p>
     <div class="th-head">
       <h2 class="section-title">文言は、意味が 1 通りに読める言葉に</h2>
-      <p class="stat"><b>4</b>つのプロダクトで<small>同じ指摘</small></p>
+      <p class="stat"><b>4</b>つのプロジェクトで<small>同じ指摘</small></p>
     </div>
     <div class="th-cols">
       <div class="th-col was">
@@ -895,16 +898,15 @@
               <span class="ba-tag">後</span><p class="ba-after">文字・アイコン・余白を含む画面全体の大きさ。</p>
             </div>
           </li>
-          <li><p>未実装の画面に「この項目は準備中です」</p></li>
+          <li class="key"><p>意味を聞くと説明できない見出し</p><p class="sub">14 PIECES → 1 OSTRICH</p></li>
           <li><p>コミットの題に「強化」「改善」「最適化」</p></li>
-          <li><p>「直して」と言うと反対側に振り切る</p></li>
         </ul>
       </div>
       <div class="th-col ask">
         <p class="th-label">いまの頼み方</p>
         <ol class="asks">
-          <li>見出しと短い語は、意味を 1 文で説明できるものだけ。<br>NIP・リレー・署名は<span class="nobr">言い換えない</span></li>
-          <li>画面の文言は、その画面で実際に起きることだけを書く。<br>未定は未定と書く</li>
+          <li><span class="q">「見出しと短い語は、意味を<span class="nobr"> 1 文で</span>説明できるものだけにして」</span></li>
+          <li>NIP・リレー・署名などの語は言い換えない</li>
           <li>直す点と、残す点を一緒に言う</li>
         </ol>
       </div>
@@ -924,15 +926,14 @@
       <div class="th-col was">
         <p class="th-label">起きたこと</p>
         <ul class="ev">
-          <li><p>CSS が漏れて本番の画面が崩れた</p><p class="sub">差分のレビューとテストは通っていた</p></li>
-          <li><p>テスト結果を grep で判定していて、落ちたテストが main に入った</p></li>
-          <li><p>仕様を細かく書き続け、本番に出ていたのは全体の <b class="num">5%</b> 未満</p></li>
+          <li class="key"><p>テスト結果を grep で判定していて、落ちたテストが main に入った</p></li>
+          <li><p>紹介ページの CSS がアプリに漏れて、本番の画面が崩れた</p><p class="sub">差分のレビューとテストは通っていた</p></li>
         </ul>
       </div>
       <div class="th-col ask">
         <p class="th-label">いまの頼み方</p>
         <ol class="asks">
-          <li>見た目を変えたら、スクリーンショットを<span class="nobr">見てからマージ</span></li>
+          <li><span class="q">「スクリーンショットを撮って、見てからマージして」</span></li>
           <li>判定は終了コードで</li>
           <li>作ったのとは別のモデルにレビューさせる</li>
         </ol>
@@ -947,23 +948,23 @@
     <p class="kicker"><span>//</span> SCOPE</p>
     <div class="th-head">
       <h2 class="section-title">頼んでいないものを足させない</h2>
-      <p class="stat"><b>8</b>つのプロダクトで<small>同じ指摘</small></p>
+      <p class="stat"><b>8</b>つのプロジェクトで<small>同じ指摘</small></p>
     </div>
     <div class="th-cols">
       <div class="th-col was">
         <p class="th-label">起きたこと</p>
         <ul class="ev">
-          <li><p>フォローが空のとき用に、グローバル表示のフォールバックを足していた</p></li>
+          <li class="key"><p>フォロー 0 人のとき、全リレーに kind 1 を要求するフォールバックを足していた</p></li>
           <li><p>CI のジョブが増え続ける</p></li>
-          <li><p>決まっていない項目を、去年の内容やそれらしい文で埋める</p></li>
+          <li><p>未実装の画面を「この項目は準備中です」で埋めて出す。サイトには去年の内容が残る</p></li>
         </ul>
       </div>
       <div class="th-col ask">
         <p class="th-label">いまの頼み方</p>
         <ol class="asks">
-          <li>足す前に、理由を聞く</li>
+          <li><span class="q">「頼んでいない仕組みを足すときは、先に理由を 1 行で書いて」</span></li>
           <li>私が確定と言っていない項目は「未定」と書かせる</li>
-          <li>構成案の段階では実装に進ませない</li>
+          <li>前の版の内容を引き継がせない</li>
         </ol>
       </div>
     </div>
@@ -976,9 +977,9 @@
     <p class="kicker"><span>//</span> OUTRO</p>
     <h2 class="section-title">まとめ</h2>
     <ol class="agenda">
-      <li><span class="no">01</span><span class="head">放っておくと、いちばんよく見る答えになる。<br>既定リレーも、紫も、文言も</span></li>
-      <li><span class="no">02</span><span class="head">仕様と見た目は、読ませる・数えさせる・並べさせる。<br>決めるのは自分</span></li>
-      <li><span class="no">03</span><span class="head">「確認しました」は信じない。<br>別のモデルと、スクリーンショットと、終了コード</span></li>
+      <li><span class="no">01</span><span class="head">リレーは誰かのサーバー。<br>確認は手元に立てたリレーで</span></li>
+      <li><span class="no">02</span><span class="head">NIP は本文を読ませる。<br>見た目は案を並べさせて、自分で決める</span></li>
+      <li><span class="no">03</span><span class="head">「確認しました」は、<br>スクリーンショットと終了コードで確かめる</span></li>
     </ol>
   </section>
 
