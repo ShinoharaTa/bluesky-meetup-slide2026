@@ -451,7 +451,7 @@
   .ledger-note { margin: 14px 0 0; font-size: 22px; color: var(--ink-soft); text-align: right; }
   .intro-line { margin: auto 0 0; font-size: 34px; font-weight: 900; line-height: 1.4; }
 
-  /* ---- あるあるの壁（12 枚のカード。札の語は 6〜11 枚目のキッカーと同じ）----
+  /* ---- あるあるの壁（12 枚のカード。札の語は 9〜14 枚目のキッカーと同じ）----
      札の色は 2 テーマずつ 3 色: リレー・NIP = 緑青 / 見た目・文言 = 紫 / 確認・頼んでいないもの = アンバー。
      ペアの 1 つ目が塗り、2 つ目が白抜き。札はカードの上辺の右にかけて置く（フォルダのタブ） */
   .slide.wall h2.section-title { font-size: 42px; margin-bottom: 20px; }
@@ -550,6 +550,40 @@
   .said .cnt { margin-left: 0.8em; font-size: 20px; color: var(--muted); }   /* 同じ文を送った回数 */
   .nobr { white-space: nowrap; }
   .aside { position: absolute; top: 62px; right: 80px; margin: 0; font-size: 28px; font-weight: 700; line-height: 1.3; color: var(--accent); }
+
+  /* ---- 扉（章の区切り）----
+     題字は 1 行・濃い色。窓のバーを残し、背景に章の英字を薄い輪郭で敷く。
+     グラデーションの題字（結論・おわり）とは色で見分ける */
+  .slide.statement > .win { position: absolute; }   /* 上の > * の relative に負けないように */
+  .slide.statement.divider h1.title { font-size: 84px; color: var(--ink); }
+  .slide.statement.divider .kicker { margin-bottom: 26px; }
+  .slide.statement > .bg-word {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 0;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 176px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(124,58,237,0.07);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ---- Nostr とは？（配布したシートの紹介。左に文、右に QR）---- */
+  .sheet-col { display: grid; grid-template-columns: 1fr auto; gap: 64px; flex: 1; align-items: center; }
+  .sheet-col .lead { margin: 0 0 6px; font-size: 32px; color: var(--ink-soft); }
+  .sheet-name { margin: 0 0 26px; font-size: 54px; font-weight: 900; line-height: 1.3; white-space: nowrap; }
+  .sheet-col .list { font-size: 24px; line-height: 1.6; color: var(--ink); }
+  .sheet-col .list p { margin: 0 0 6px; }
+  .sheet-col .cmd { margin: 22px 0 0; font-size: 24px; }
+  .sheet-col .qr-box { width: 320px; }
 
   /* =========================================================
      ツールバー（印刷時は消える）
@@ -759,8 +793,28 @@
     </div>
   </section>
 
-  <!-- ========== 3. 作ったもの（自分が作者のコミット数の多い順） ========== -->
+  <!-- ========== 3. Nostr とは？（説明は書かず、技術書典で配ったシートを紹介する） ========== -->
   <section class="slide" data-slide="3">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nostr</div>
+    <p class="kicker"><span>//</span> NOSTR</p>
+    <h2 class="section-title">Nostr とは？</h2>
+    <div class="sheet-col">
+      <div>
+        <p class="lead">説明は、ここに書きました</p>
+        <p class="sheet-name"><span class="grad">分散型SNSってなんですか？</span></p>
+        <div class="list">
+          <p>A3 両面シート・無料（紙＋電子版）</p>
+          <p>四谷ラボ / 技術書典21 で配布</p>
+          <p>裏面は Nostr / Bluesky / ActivityPub の比較</p>
+        </div>
+        <p class="cmd"><span class="prompt">$</span><span class="verb">open</span><span class="url">books.428lab.net/book/tbf21-sheet</span></p>
+      </div>
+      <div class="qr-box"><img src="images/qr-sheet.png" alt="シート「分散型SNSってなんですか？」の QR コード"></div>
+    </div>
+  </section>
+
+  <!-- ========== 4. 作ったもの（自分が作者のコミット数の多い順） ========== -->
+  <section class="slide" data-slide="4">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/built</div>
     <p class="kicker"><span>//</span> BUILT</p>
     <div class="built-head">
@@ -800,8 +854,8 @@
     <p class="repo-note">自分が作者のコミット数（マージを除く）。2026-11-28 時点</p>
   </section>
 
-  <!-- ========== 4. 合計 ========== -->
-  <section class="slide" data-slide="4">
+  <!-- ========== 5. 合計 ========== -->
+  <section class="slide" data-slide="5">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/built</div>
     <p class="kicker"><span>//</span> BUILT</p>
     <h2 class="section-title">合計</h2>
@@ -824,8 +878,16 @@
     <p class="intro-line">作っているあいだに起きたことを話します</p>
   </section>
 
-  <!-- ========== 5. こんなことがありました（あるある。札が 6〜11 枚目の目次を兼ねる） ========== -->
-  <section class="slide wall" data-slide="5">
+  <!-- ========== 6. 扉: AI 開発だから起こること ========== -->
+  <section class="slide statement divider" data-slide="6">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/aruaru</div>
+    <span class="bg-word" aria-hidden="true">ARUARU</span>
+    <p class="kicker"><span>//</span> ARUARU</p>
+    <h1 class="title center">AI 開発だから起こること<span class="cursor" aria-hidden="true"></span></h1>
+  </section>
+
+  <!-- ========== 7. こんなことがありました（あるある。札が 9〜14 枚目の目次を兼ねる） ========== -->
+  <section class="slide wall" data-slide="7">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/aruaru</div>
     <p class="kicker"><span>//</span> ARUARU</p>
     <h2 class="section-title">こんなことがありました</h2>
@@ -846,12 +908,20 @@
     <p class="wall-next">分けると、何度も言ったことは <b>6</b> つでした</p>
   </section>
 
+  <!-- ========== 8. 扉: 何度も言ったこと ========== -->
+  <section class="slide statement divider" data-slide="8">
+    <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/pattern</div>
+    <span class="bg-word" aria-hidden="true">PATTERN</span>
+    <p class="kicker"><span>//</span> PATTERN</p>
+    <h1 class="title center">何度も言ったこと<span class="cursor" aria-hidden="true"></span></h1>
+  </section>
+
   <!--
-    6〜11 枚目は「テーマ 1 つ = 1 枚」。同じ型:
+    9〜14 枚目は「テーマ 1 つ = 1 枚」。同じ型:
     見出し + 右に数字（.th-head）/ 左「起きたこと」・右「いまの頼み方」（.th-cols）/ 下に自分の言葉（.said）
   -->
-  <!-- ========== 6. リレー ========== -->
-  <section class="slide theme" data-slide="6">
+  <!-- ========== 9. リレー ========== -->
+  <section class="slide theme" data-slide="9">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/relay</div>
     <p class="kicker"><span>//</span> RELAY</p>
     <div class="th-head">
@@ -880,8 +950,8 @@
     <p class="said"><span class="who">私</span><span class="pr">&gt;</span>「リレーの本数削減よりもlimitとsinceで対応できるならそのほうが良さそう」</p>
   </section>
 
-  <!-- ========== 7. NIP ========== -->
-  <section class="slide theme" data-slide="7">
+  <!-- ========== 10. NIP ========== -->
+  <section class="slide theme" data-slide="10">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nip</div>
     <p class="kicker"><span>//</span> NIP</p>
     <div class="th-head">
@@ -909,8 +979,8 @@
     <p class="said"><span class="who">私</span><span class="pr">&gt;</span>「最新のNIPを確認してください」<span class="cnt">同じ趣旨で 6 回</span></p>
   </section>
 
-  <!-- ========== 8. 見た目 ========== -->
-  <section class="slide theme" data-slide="8">
+  <!-- ========== 11. 見た目 ========== -->
+  <section class="slide theme" data-slide="11">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/ui</div>
     <p class="kicker"><span>//</span> UI</p>
     <p class="aside">このスライドも紫です</p>
@@ -939,8 +1009,8 @@
     <p class="said"><span class="who">私</span><span class="pr">&gt;</span>「モック設計がいまのままだとダサいので3パターンぐらい用意しておいてね」</p>
   </section>
 
-  <!-- ========== 9. 文言 ========== -->
-  <section class="slide theme" data-slide="9">
+  <!-- ========== 12. 文言 ========== -->
+  <section class="slide theme" data-slide="12">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/copy</div>
     <p class="kicker"><span>//</span> COPY</p>
     <div class="th-head">
@@ -973,8 +1043,8 @@
     <p class="said"><span class="who">私</span><span class="pr">&gt;</span>「AIの推論らしさが残ってしまっている」<span class="then">→ 5 分後</span>「一般化しすぎると技術系の登壇っぽさ消える」</p>
   </section>
 
-  <!-- ========== 10. 確認 ========== -->
-  <section class="slide theme" data-slide="10">
+  <!-- ========== 13. 確認 ========== -->
+  <section class="slide theme" data-slide="13">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/verify</div>
     <p class="kicker"><span>//</span> VERIFY</p>
     <div class="th-head">
@@ -1002,8 +1072,8 @@
     <p class="said"><span class="who">私</span><span class="pr">&gt;</span>「実機で検証しましたが治っていないようです。何を修正したの？」</p>
   </section>
 
-  <!-- ========== 11. 頼んでいないもの ========== -->
-  <section class="slide theme" data-slide="11">
+  <!-- ========== 14. 頼んでいないもの ========== -->
+  <section class="slide theme" data-slide="14">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/scope</div>
     <p class="kicker"><span>//</span> SCOPE</p>
     <div class="th-head">
@@ -1032,8 +1102,8 @@
     <p class="said"><span class="who">私</span><span class="pr">&gt;</span>「ログインしていない場合に勝手に鍵を生成していますが、それは禁止です」</p>
   </section>
 
-  <!-- ========== 12. 結論 ========== -->
-  <section class="slide conclusion" data-slide="12">
+  <!-- ========== 15. 結論 ========== -->
+  <section class="slide conclusion" data-slide="15">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/conclusion</div>
     <p class="kicker"><span>//</span> 結論</p>
     <h1 class="title"><span class="grad">NIPs と NIP-01 は<br>守りましょう。</span></h1>
@@ -1041,8 +1111,8 @@
     <p class="conclusion-sub">環境構築は AI 駆動で一瞬！</p>
   </section>
 
-  <!-- ========== 13. Nostrism ========== -->
-  <section class="slide" data-slide="13">
+  <!-- ========== 16. Nostrism ========== -->
+  <section class="slide" data-slide="16">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nostrism</div>
     <p class="kicker"><span>//</span> NOSTRISM</p>
     <h2 class="section-title">Nostrism</h2>
@@ -1065,8 +1135,8 @@
     </div>
   </section>
 
-  <!-- ========== 14. ベータ版に参加してください ========== -->
-  <section class="slide tight" data-slide="14">
+  <!-- ========== 17. ベータ版に参加してください ========== -->
+  <section class="slide tight" data-slide="17">
     <div class="win" aria-hidden="true"><i></i><i></i><i></i>~/nostrasia-2026/nostrism</div>
     <p class="kicker"><span>//</span> NOSTRISM</p>
     <div class="qr-head">
@@ -1092,8 +1162,8 @@
     </div>
   </section>
 
-  <!-- ========== 15. おわり ========== -->
-  <section class="slide statement thanks" data-slide="15">
+  <!-- ========== 18. おわり ========== -->
+  <section class="slide statement thanks" data-slide="18">
     <p class="kicker"><span>//</span> OUTRO</p>
     <h1 class="title center"><span class="grad">ありがとうございました</span><span class="cursor" aria-hidden="true"></span></h1>
     <p class="thanks-tags after">#nostrasia2026 #nostrism</p>
